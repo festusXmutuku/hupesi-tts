@@ -13,7 +13,7 @@ function Say([string]$t = "") {
 }
 
 Say "================================================================"
-Say " CIT VOICE STUDIO - KET QUA CHAN DOAN"
+Say " HUPESI TTS - KET QUA CHAN DOAN"
 Say " $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
 Say "================================================================"
 Say ""
@@ -119,7 +119,7 @@ Say " Gui file do cho nguoi ho tro."
 Say ""
 Say " Muon xem loi JavaScript ben trong cua so trang, chay lenh sau"
 Say " trong cua so nay (DevTools se mo kem, xem tab Console):"
-Say "   `$env:CIT_DEBUG=1; .\Hupesi-TTS.exe"
+Say "   `$env:HUPESI_DEBUG=1; .\Hupesi-TTS.exe"
 Say "================================================================"
 
 $lines | Set-Content -Path $out -Encoding UTF8

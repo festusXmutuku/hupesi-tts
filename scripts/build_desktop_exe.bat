@@ -4,7 +4,7 @@ title Build Hupesi TTS Standalone Desktop App (.exe)
 cd /d "%~dp0.."
 
 echo ================================================================
-echo       DONG GOI CIT VOICE STUDIO THANH FILE DESKTOP .EXE
+echo       DONG GOI HUPESI TTS THANH FILE DESKTOP .EXE
 echo       Tac gia: Festus Mutuku (https://github.com/festusxmutukugithub)
 echo ================================================================
 echo.
@@ -43,9 +43,9 @@ if %errorlevel% neq 0 (
 )
 
 :: Kem cong cu nho gon; torch/CUDA chi tai khi nguoi dung chon GPU.
-set "CIT_UV_EXE="
-for /f "delims=" %%U in ('where uv.exe') do if not defined CIT_UV_EXE set "CIT_UV_EXE=%%U"
-if not defined CIT_UV_EXE (
+set "HUPESI_UV_EXE="
+for /f "delims=" %%U in ('where uv.exe') do if not defined HUPESI_UV_EXE set "HUPESI_UV_EXE=%%U"
+if not defined HUPESI_UV_EXE (
     echo [ERROR] Khong tim thay uv.exe de dong goi bo cai GPU.
     exit /b 1
 )
@@ -82,7 +82,7 @@ if not exist "build\Hupesi-TTS" mkdir "build\Hupesi-TTS"
 ".venv\Scripts\pyinstaller.exe" --clean --noconfirm --onedir --windowed ^
     --name "Hupesi-TTS" ^
     --paths "src" ^
-    --add-binary "%CIT_UV_EXE%;tools" ^
+    --add-binary "%HUPESI_UV_EXE%;tools" ^
     --exclude-module "torch" ^
     --exclude-module "torchaudio" ^
     --exclude-module "transformers" ^

@@ -34,7 +34,7 @@ interface DesktopApi {
   ) => Promise<SaveSettings & { error?: string; success: boolean }>;
 }
 
-const SAVED_EVENT = "cit:file-saved";
+const SAVED_EVENT = "hupesi:file-saved";
 
 function currentApi(): DesktopApi | null {
   // biome-ignore lint/suspicious/noExplicitAny: the PyWebView bridge is untyped

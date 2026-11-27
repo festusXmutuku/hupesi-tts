@@ -94,7 +94,7 @@ _DEVANAGARI_RE = re.compile(r"[\u0900-\u097f]")
 _SENTENCE_RE = re.compile(r"(?<=[.!?…])\s+|" + NON_LATIN_STOP_PATTERN)
 # espeak inserts language-switch flags around loanwords, e.g. "(en)vˈɔɪs(fr)"; the model would read them as noise.
 _LANG_FLAG_RE = re.compile(r"\([a-z]{2,3}(?:-[a-z]+)?\)")
-# Latin segments inside Japanese/Chinese sentences ("CIT", "AI"): read with English espeak.
+# Latin segments inside Japanese/Chinese sentences ("HUPESI", "AI"): read with English espeak.
 _LATIN_RE = re.compile(r"[A-Za-z][A-Za-z0-9'\-]*(?:\s+[A-Za-z][A-Za-z0-9'\-]*)*")
 
 

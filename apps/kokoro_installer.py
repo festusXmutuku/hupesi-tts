@@ -193,7 +193,7 @@ def _verify_pack_in_process(code: str) -> None:
 
 def run_selftest() -> Path:
     """Diagnostics for the .exe build: load the phonemizer in the app process and write the
-    result to `kokoro-selftest.txt` next to the app. Enable with `CIT_KOKORO_SELFTEST=1`.
+    result to `kokoro-selftest.txt` next to the app. Enable with `HUPESI_KOKORO_SELFTEST=1`.
 
     A successful install in a standalone Python does not guarantee it loads in the packaged
     build (missing stdlib modules or submodules of bundled packages, e.g. `numpy.typing`)."""
@@ -202,7 +202,7 @@ def run_selftest() -> Path:
     out = app_root() / "kokoro-selftest.txt"
     packs = [c for c in PACK_PACKAGES if pack_ready(c)]
     lines = [f"deps_ready={deps_ready()} activate={activate()} packs={packs} venv={venv_dir()}"]
-    lines.append(f"torch_kokoro_device={os.getenv('CIT_KOKORO_TORCH_DEVICE', 'cuda')}")
+    lines.append(f"torch_kokoro_device={os.getenv('HUPESI_KOKORO_TORCH_DEVICE', 'cuda')}")
     mods = ["phonemizer", "espeakng_loader", "joblib", "numpy.typing",
             "kokoro_onnx", "kokoro_onnx.tokenizer", "apps.kokoro_engine"]
     if "ja" in packs:

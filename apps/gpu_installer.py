@@ -415,7 +415,7 @@ def activate_gpu_venv() -> bool:
 
 def run_gpu_selftest() -> Path:
     """Diagnostic: import the GPU stack IN THE APP PROCESS and write results to `gpu-selftest.txt`
-    next to the app. Enable with `CIT_GPU_SELFTEST=1`.
+    next to the app. Enable with `HUPESI_GPU_SELFTEST=1`.
 
     Verification in the standalone Python process (`install_gpu_deps`) can pass while loading in the
     .exe still fails - e.g. missing `unittest.mock` - so a test at the actual load site is needed.

@@ -615,7 +615,7 @@ def _run_in_browser(reason=None) -> None:
         log("[Desktop App] Stopped.")
 
 
-_RESTART_WAIT_ENV = "CIT_RESTART_WAIT_PID"
+_RESTART_WAIT_ENV = "HUPESI_RESTART_WAIT_PID"
 
 
 def _restart_app() -> None:
@@ -806,9 +806,9 @@ def main():
 
         window.events.loaded += reveal_window
         threading.Thread(target=reveal_fallback, daemon=True).start()
-        # CIT_DEBUG=1 enables devtools to inspect JavaScript errors - the only way to diagnose
+        # HUPESI_DEBUG=1 enables devtools to inspect JavaScript errors - the only way to diagnose
         # a "window opens but stays blank" issue on user machines.
-        debug = os.environ.get("CIT_DEBUG", "") not in ("", "0")
+        debug = os.environ.get("HUPESI_DEBUG", "") not in ("", "0")
         log(f"[Diagnostics] Opening window (devtools={debug})...")
         # Windows forces WebView2 (see 4b). macOS: None = default Cocoa/WebKit backend.
         webview.start(gui="edgechromium" if sys.platform == "win32" else None, debug=debug)

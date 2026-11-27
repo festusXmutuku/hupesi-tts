@@ -37,7 +37,7 @@ DOC_PATHS = frozenset({"/hupesi-tts.md", "/docs", "/docs/oauth2-redirect", "/ope
 
 _FORWARD_HEADERS = (b"x-forwarded-for", b"forwarded", b"x-real-ip", b"cf-connecting-ip", b"x-forwarded-host")
 _LOCAL_HOSTNAMES = {"127.0.0.1", "localhost", "::1"}
-LISTEN_ENV = "CIT_LISTEN_HOST"
+LISTEN_ENV = "HUPESI_LISTEN_HOST"
 
 _lock = threading.Lock()
 _state: dict | None = None
@@ -48,7 +48,7 @@ def config_path() -> Path:
 
 
 def new_key() -> str:
-    return "cit_" + secrets.token_urlsafe(24)
+    return "hupesi_" + secrets.token_urlsafe(24)
 
 
 def _write(state: dict) -> None:

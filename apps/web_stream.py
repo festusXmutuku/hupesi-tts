@@ -76,9 +76,9 @@ _mime_fixed = fix_web_mime_types()
 # in the process, anywhere (including inside `vieneu`).
 from apps.gpu_installer import activate_gpu_venv, run_gpu_selftest
 activate_gpu_venv()
-if os.getenv("CIT_GPU_SELFTEST") == "1":
+if os.getenv("HUPESI_GPU_SELFTEST") == "1":
     run_gpu_selftest()
-if os.getenv("CIT_KOKORO_SELFTEST") == "1":
+if os.getenv("HUPESI_KOKORO_SELFTEST") == "1":
     from apps.kokoro_installer import run_selftest as run_kokoro_selftest
     run_kokoro_selftest()
 
@@ -285,9 +285,9 @@ def _load_kokoro(gpu: bool = False):
             "The Kokoro phonemizer is not installed. Open Settings and click Download on the Kokoro model "
             "so the app can install it automatically."
         )
-    # Dev machines without a GPU: CIT_KOKORO_TORCH_DEVICE=cpu runs the PyTorch path on CPU
+    # Dev machines without a GPU: HUPESI_KOKORO_TORCH_DEVICE=cpu runs the PyTorch path on CPU
     # to test the full flow (download, load, synthesize) - slow, for testing only.
-    device = os.getenv("CIT_KOKORO_TORCH_DEVICE", "cuda")
+    device = os.getenv("HUPESI_KOKORO_TORCH_DEVICE", "cuda")
     if gpu and device == "cuda" and not cuda_is_available():
         raise RuntimeError(
             "No usable NVIDIA GPU was found, or PyTorch/CUDA has not finished loading. "
@@ -541,10 +541,10 @@ def _startup_load() -> None:
 #
 # Now the server opens the port immediately, /health reports "loading", and the UI shows a real loading screen.
 model_status: Dict[str, str] = {"state": "loading", "message": "Starting..."}
-# Tests set CIT_SKIP_MODEL_AUTOLOAD=1 (tests/conftest.py): this thread would load the REAL model
+# Tests set HUPESI_SKIP_MODEL_AUTOLOAD=1 (tests/conftest.py): this thread would load the REAL model
 # and overwrite the `vieneu` variable mocked by tests - breaking tests intermittently mid-run;
 # on machines without cache it would also download ~300 MB.
-if os.getenv("CIT_SKIP_MODEL_AUTOLOAD") != "1":
+if os.getenv("HUPESI_SKIP_MODEL_AUTOLOAD") != "1":
     threading.Thread(target=_startup_load, name="model-loader", daemon=True).start()
 
 
@@ -817,7 +817,7 @@ wav_file_to_mp3 = history_store.wav_file_to_mp3
 
 
 def _temp_audio_path(suffix: str = ".wav") -> Path:
-    fd, name = tempfile.mkstemp(prefix="cit-tts-", suffix=suffix)
+    fd, name = tempfile.mkstemp(prefix="hupesi-tts-", suffix=suffix)
     os.close(fd)
     return Path(name)
 
@@ -875,7 +875,7 @@ async def ui():
 
 @app.get("/favicon.ico", include_in_schema=False)
 async def favicon():
-    # CIT logo: Vite copies public/favicon.ico into dist/, but only /assets is mounted so we must serve it manually.
+    # Hupesi logo: Vite copies public/favicon.ico into dist/, but only /assets is mounted so we must serve it manually.
     ico = DIST_DIR / "favicon.ico"
     if ico.exists():
         return FileResponse(ico, media_type="image/x-icon")

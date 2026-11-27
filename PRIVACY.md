@@ -31,7 +31,7 @@ your content:
 | You click a link inside the app | That website, opened in your browser | Only when you click |
 
 As with any Internet connection, these servers can see your IP address and the
-software name (`CIT-Voice-Studio/<version>`). The app does not include your text,
+software name (`hupesi-tts/<version>`). The app does not include your text,
 audio, or any personal information.
 
 ## Recording a microphone sample or importing audio to create a voice
@@ -64,6 +64,6 @@ HTTP, so enable this only on networks you trust.
 
 ## Generated audio
 
-WAV/MP3 files exported by the app include the note "AI-generated speech … CIT
-Voice Studio" in the file metadata (to label AI-generated content). This note
+WAV/MP3 files exported by the app include the note "AI-generated speech … Hupesi
+TTS" in the file metadata (to label AI-generated content). This note
 does not contain any personal information.

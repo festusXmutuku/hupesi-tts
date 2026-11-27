@@ -17,10 +17,10 @@ services:
     # works correctly only on Docker Engine on Linux.
     network_mode: host
     volumes:
-      - cit-data:/data
+      - hupesi-data:/data
     # environment:
     #   PORT: "9000"   # change port (default 8001)
 
 volumes:
   # Models, history, settings, API key, and cloned voices.
-  cit-data:
+  hupesi-data:

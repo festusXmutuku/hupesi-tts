@@ -87,7 +87,7 @@ def _slug(text: str, limit: int = 48) -> str:
     """Readable filename component: keep letters/numbers/spaces and common text marks; strip the rest."""
     text = re.sub(r"[^\w\s\-]+", "", (text or ""), flags=re.UNICODE).strip()
     text = re.sub(r"\s+", " ", text)[:limit].strip().rstrip(".")
-    return text or "cit-voice"
+    return text or "hupesi"
 
 
 def _unique_name(stem: str, fmt: str) -> str:

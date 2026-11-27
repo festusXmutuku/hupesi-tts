@@ -432,9 +432,9 @@ def test_engine_tieng_nhat_trung_dung_misaki(engine):
 
 
 def test_engine_chu_latin_trong_cau_trung_doc_bang_tieng_anh(engine):
-    # misaki v1.0 giữ nguyên chữ Latin, mô hình sẽ bỏ qua -> "CIT" biến mất.
-    engine.infer("欢迎使用CIT语音。", voice="Xiaoxiao (ZH)")
-    assert _cuoi(engine) == "zh<欢迎使用> en-us:CIT zh<语音。>"
+    # misaki v1.0 giữ nguyên chữ Latin, mô hình sẽ bỏ qua -> "HUPESI" biến mất.
+    engine.infer("欢迎使用HUPESI语音。", voice="Xiaoxiao (ZH)")
+    assert _cuoi(engine) == "zh<欢迎使用> en-us:HUPESI zh<语音。>"
 
 
 def test_engine_bo_the_cam_xuc_thay_vi_doc_to_len(engine):
@@ -679,23 +679,23 @@ def test_danh_sach_giong_kem_ngon_ngu_va_vung(ws, monkeypatch):
 
 
 def test_tu_dien_phat_am_tieng_viet_khong_ap_len_kokoro(ws, monkeypatch):
-    """Từ điển viết cách đọc bằng chính tả tiếng Việt ("CIT" -> "cường ai ti"): đưa
+    """Từ điển viết cách đọc bằng chính tả tiếng Việt ("HUPESI" -> "hu pe si"): đưa
     cho Kokoro thì nó đọc thành tiếng lạ. Đo thật trên máy dev trước khi sửa."""
     from apps import pronunciation_settings
 
-    monkeypatch.setattr(pronunciation_settings, "apply", lambda t: t.replace("CIT", "cường ai ti"))
+    monkeypatch.setattr(pronunciation_settings, "apply", lambda t: t.replace("HUPESI", "hu pe si"))
     doc = []
     infer = lambda seg: (doc.append(seg), np.ones(10, dtype=np.float32))[1]
 
     monkeypatch.setattr(ws, "current_model_info", dict(KOKORO_INFO))
-    ws._synthesize("Welcome to CIT.", 24_000, infer)
-    ws._synthesize_with_cues("Welcome to CIT.", 24_000, infer)
-    assert doc and all("CIT" in s and "cường" not in s for s in doc)
+    ws._synthesize("Welcome to HUPESI.", 24_000, infer)
+    ws._synthesize_with_cues("Welcome to HUPESI.", 24_000, infer)
+    assert doc and all("HUPESI" in s and "hu pe si" not in s for s in doc)
 
     doc.clear()
     monkeypatch.setattr(ws, "current_model_info", {"name": "VieNeu-TTS-v3-Turbo (int8)"})
-    ws._synthesize("Chào CIT.", 48_000, infer)
-    assert "cường ai ti" in doc[0]
+    ws._synthesize("Chào HUPESI.", 48_000, infer)
+    assert "hu pe si" in doc[0]
 
 
 # ---------------------------------------------------------------------------

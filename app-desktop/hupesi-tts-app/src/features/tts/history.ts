@@ -97,7 +97,7 @@ export function hasSubtitles(entry: HistoryEntry): boolean {
 
 /** Unified download file name base for audio and subtitles of the same item. */
 export function entryFileBase(entry: HistoryEntry): string {
-  return `cit_tts_${entry.voiceName || "voice"}_${entry.timestamp}`;
+  return `hupesi_tts_${entry.voiceName || "voice"}_${entry.timestamp}`;
 }
 
 export function srtBlob(srt: string): Blob {

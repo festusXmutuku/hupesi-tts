@@ -630,7 +630,7 @@ export const TtsStudio: React.FC = () => {
       return entryFileBase(currentAudioEntry);
     }
     const selectedVoice = voices.find((v) => v.id === selectedVoiceId);
-    return `cit_tts_${selectedVoice ? selectedVoice.name : "voice"}_${Date.now()}`;
+    return `hupesi_tts_${selectedVoice ? selectedVoice.name : "voice"}_${Date.now()}`;
   };
 
   // Item saved on disk: download directly from file, not through the browser.

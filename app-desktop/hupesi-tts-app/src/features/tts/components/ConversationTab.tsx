@@ -29,7 +29,7 @@ interface ConversationTabProps {
 const SAMPLE_SCRIPTS = [
   {
     title: "AI Podcast Interview",
-    script: `[Host]: [clears throat] Welcome back to the CIT Technology Podcast! Today we're joined by an AI expert.
+    script: `[Host]: [clears throat] Welcome back to the Hupesi Technology Podcast! Today we're joined by an AI expert.
 [Guest]: Hello, Host, and hello to all our listeners. [laughs] I'm excited to share more about VieNeu-TTS v3 Turbo voice technology.
 [Host]: Could you tell us about the biggest breakthrough in this version?
 [Guest]: It's the ability to run in real time on a regular CPU and clone a voice in just a few seconds!`,
@@ -60,7 +60,7 @@ const SAMPLE_SCRIPTS = [
 const SAMPLE_SCRIPTS_FOREIGN = [
   {
     title: "AI Podcast Interview",
-    script: `[Host]: Welcome back to the CIT Tech Podcast! Today we are joined by an AI expert.
+    script: `[Host]: Welcome back to the Hupesi Tech Podcast! Today we are joined by an AI expert.
 [Guest]: Thanks for having me. <laugh> I'm happy to talk about AI voice technology.
 [Host]: What is the biggest breakthrough in this new version?
 [Guest]: It runs in real time on an ordinary computer, with no graphics card needed!`,
@@ -301,7 +301,7 @@ export const ConversationTab: React.FC<ConversationTabProps> = ({
     if (!outputBlob) {
       return;
     }
-    await downloadBlobAsFile(outputBlob, `cit_podcast_${Date.now()}.wav`);
+    await downloadBlobAsFile(outputBlob, `hupesi_podcast_${Date.now()}.wav`);
   };
 
   // Download MP3
@@ -311,7 +311,7 @@ export const ConversationTab: React.FC<ConversationTabProps> = ({
     }
     try {
       const mp3Blob = await convertToMp3(apiUrl, outputBlob);
-      await downloadBlobAsFile(mp3Blob, `cit_podcast_${Date.now()}.mp3`);
+      await downloadBlobAsFile(mp3Blob, `hupesi_podcast_${Date.now()}.mp3`);
     } catch {
       handleDownloadWav();
     }

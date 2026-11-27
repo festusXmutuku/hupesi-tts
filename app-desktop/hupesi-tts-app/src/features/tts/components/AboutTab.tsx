@@ -14,7 +14,7 @@ import type { AppUpdateInfo } from "../api";
 import { UpdateCheckButton } from "./AppUpdate";
 
 // Hupesi TTS source repository (used in both source and footer links).
-const REPO_CIT = "https://github.com/festusxmutukugithub/hupesi-tts";
+const REPO_HUPESI = "https://github.com/festusxmutukugithub/hupesi-tts";
 
 interface AboutTabProps {
   apiUrl: string;
@@ -170,8 +170,8 @@ export const AboutTab: React.FC<AboutTabProps> = ({
           </li>
         </ul>
         <p className="mt-3 border-amber-500/30 border-t pt-2 text-muted-foreground text-xs leading-relaxed">
-          Users are responsible for the content they create. The authors of CIT
-          Voice Studio, VieNeu-TTS, Supertone, and Kokoro are not responsible
+          Users are responsible for the content they create. The authors of
+          Hupesi TTS, VieNeu-TTS, Supertone, and Kokoro are not responsible
           for misuse.
         </p>
       </div>
@@ -197,7 +197,7 @@ export const AboutTab: React.FC<AboutTabProps> = ({
             </span>
             <a
               className="inline-flex items-center gap-1 font-bold text-sky-500 transition-colors hover:text-sky-400"
-              href={REPO_CIT}
+              href={REPO_HUPESI}
               rel="noreferrer"
               target="_blank"
             >
@@ -306,7 +306,7 @@ export const AboutTab: React.FC<AboutTabProps> = ({
       <div className="pt-1 text-center">
         <a
           className="inline-flex items-center gap-1.5 font-bold text-muted-foreground text-xs transition-colors hover:text-sky-500"
-          href={REPO_CIT}
+          href={REPO_HUPESI}
           rel="noreferrer"
           target="_blank"
         >

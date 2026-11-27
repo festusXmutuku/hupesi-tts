@@ -84,7 +84,7 @@ def effective_folder(settings: Optional[Dict[str, Any]] = None) -> Path:
 def unique_path(folder: Path, filename: str) -> Path:
     """Path that does not yet exist: "name.wav" -> "name (1).wav"... When saving directly without
     prompting, we must not overwrite a file the user already has."""
-    name = Path(filename).name or "cit-voice.wav"
+    name = Path(filename).name or "hupesi.wav"
     target = folder / name
     stem, suffix = target.stem, target.suffix
     n = 1

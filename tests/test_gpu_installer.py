@@ -247,14 +247,14 @@ def test_ban_exe_thieu_module_con_thu_vien_chuan_thi_lay_tu_python_goc(monkeypat
     """Lỗi thật: bộ GPU cài xong nhưng nạp torch báo "No module named 'unittest.mock'".
     Gói `unittest` đã nạp từ bản .exe nên Python chỉ tìm `mock` trong
     `unittest.__path__` (thư mục `_internal`), không tra `sys.path`."""
-    bundled = tmp_path / "_internal" / "cit_fakestd"
+    bundled = tmp_path / "_internal" / "hupesi_fakestd"
     bundled.mkdir(parents=True)
     (bundled / "__init__.py").write_text("", encoding="utf-8")
     base_home = tmp_path / "base-python" / "python"
     lib = base_home / ("Lib" if sys.platform == "win32" else f"lib/python{gi._runtime_tag()}")
-    (lib / "cit_fakestd").mkdir(parents=True)
-    (lib / "cit_fakestd" / "__init__.py").write_text("", encoding="utf-8")
-    (lib / "cit_fakestd" / "mock.py").write_text("OK = 'tu python goc'", encoding="utf-8")
+    (lib / "hupesi_fakestd").mkdir(parents=True)
+    (lib / "hupesi_fakestd" / "__init__.py").write_text("", encoding="utf-8")
+    (lib / "hupesi_fakestd" / "mock.py").write_text("OK = 'tu python goc'", encoding="utf-8")
     venv = tmp_path / "venv"
     venv.mkdir()
     (venv / "pyvenv.cfg").write_text(f"home = {base_home}" + chr(10), encoding="utf-8")
@@ -262,16 +262,16 @@ def test_ban_exe_thieu_module_con_thu_vien_chuan_thi_lay_tu_python_goc(monkeypat
     monkeypatch.syspath_prepend(str(bundled.parent))
     monkeypatch.setattr(sys, "frozen", True, raising=False)
     monkeypatch.setattr(sys, "meta_path", list(sys.meta_path))
-    for name in ("cit_fakestd", "cit_fakestd.mock"):
+    for name in ("hupesi_fakestd", "hupesi_fakestd.mock"):
         monkeypatch.delitem(sys.modules, name, raising=False)
-    import cit_fakestd
+    import hupesi_fakestd
     with pytest.raises(ModuleNotFoundError):
-        import cit_fakestd.mock  # noqa: F401  # đúng như trong bản .exe
+        import hupesi_fakestd.mock  # noqa: F401  # đúng như trong bản .exe
 
     gi._append_base_stdlib(venv)
-    import cit_fakestd.mock as m
+    import hupesi_fakestd.mock as m
     assert m.OK == "tu python goc"
-    assert cit_fakestd.__file__.startswith(str(bundled))  # gói của bản .exe vẫn thắng
+    assert hupesi_fakestd.__file__.startswith(str(bundled))  # gói của bản .exe vẫn thắng
 
 
 def test_chay_tu_source_khong_dung_toi_meta_path(monkeypatch, tmp_path):

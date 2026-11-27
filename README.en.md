@@ -57,10 +57,10 @@ Full history: [Releases](../../releases).
 
 | Your machine | File | Size |
 |---|---|---|
-| Windows 10/11 64-bit | `CIT-Voice-Studio-v1.0.6-win-x86_64.exe` | ~367 MB |
-| Linux 64-bit: Ubuntu, Debian, Linux Mint… | `CIT-Voice-Studio-v1.0.6-amd64.deb` | ~460 MB |
-| Mac with Apple chip (M1, M2, M3…, arm64), macOS 14 or later | `CIT-Voice-Studio-v1.0.6-macos-arm64.dmg` | ~428 MB |
-| Mac with Intel chip (x86_64), macOS 13 or later | `CIT-Voice-Studio-v1.0.6-macos-x86_64.dmg` | ~443 MB |
+| Windows 10/11 64-bit | `Hupesi-TTS-v1.0.6-win-x86_64.exe` | ~367 MB |
+| Linux 64-bit: Ubuntu, Debian, Linux Mint… | `Hupesi-TTS-v1.0.6-amd64.deb` | ~460 MB |
+| Mac with Apple chip (M1, M2, M3…, arm64), macOS 14 or later | `Hupesi-TTS-v1.0.6-macos-arm64.dmg` | ~428 MB |
+| Mac with Intel chip (x86_64), macOS 13 or later | `Hupesi-TTS-v1.0.6-macos-x86_64.dmg` | ~443 MB |
 
 Every package ships with the voice model: it works right after install, with no Internet, and all data stays on your machine.
 
@@ -80,7 +80,7 @@ Measured speed: on an 8th-gen Intel Core i7 (4 cores), 10 minutes of audio takes
 
 ### Windows
 
-1. Download `CIT-Voice-Studio-v1.0.6-win-x86_64.exe`.
+1. Download `Hupesi-TTS-v1.0.6-win-x86_64.exe`.
 2. Double-click it and follow the steps. The installer does not need administrator rights.
 3. Open the app from the Desktop shortcut or the Start Menu.
 
@@ -93,7 +93,7 @@ Measured speed: on an 8th-gen Intel Core i7 (4 cores), 10 minutes of audio takes
 Install the `.deb` package (Ubuntu, Debian, Linux Mint and other Debian-based distributions):
 
 ```bash
-sudo apt install ./CIT-Voice-Studio-v1.0.6-amd64.deb
+sudo apt install ./Hupesi-TTS-v1.0.6-amd64.deb
 ```
 
 Open **Hupesi TTS** from the application menu, or run `hupesi-tts` in a terminal. Uninstall: `sudo apt remove hupesi-tts`.

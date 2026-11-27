@@ -119,7 +119,7 @@ Exported audio includes an "AI-generated" note in metadata. Do not remove it. Wh
 - Keys are sent over unencrypted HTTP: use only on trusted networks. For Internet exposure, use an HTTPS tunnel instead of opening a router port.
 
 ```bash
-curl.exe -H "X-API-Key: cit_xxxxxxxx" http://192.168.1.5:8001/health
+curl.exe -H "X-API-Key: hupesi_xxxxxxxx" http://192.168.1.5:8001/health
 ```
 
 This document lists APIs intended for external software to generate speech. Other APIs (history, model management, settings, dictionary, cloning, file reading, etc.) are internal to Hupesi TTS and may change between versions.

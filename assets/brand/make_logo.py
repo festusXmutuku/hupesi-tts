@@ -1,4 +1,4 @@
-"""Ve logo Hupesi TTS: nen bo goc gradient emerald, chu CIT + song am."""
+"""Ve logo Hupesi TTS: nen bo goc gradient emerald, chu HUPESI + song am."""
 import sys
 from PIL import Image, ImageDraw, ImageFont
 
@@ -25,13 +25,13 @@ img = Image.new("RGBA", (W, W), (0, 0, 0, 0))
 img.paste(grad, (0, 0), mask)
 d = ImageDraw.Draw(img)
 
-# Chu CIT
-font = ImageFont.truetype("C:/Windows/Fonts/seguibl.ttf", 330 * K)
-text = "CIT"
+# Chu HUPESI
+font = ImageFont.truetype("C:/Windows/Fonts/seguibl.ttf", 210 * K)
+text = "HUPESI"
 bbox = d.textbbox((0, 0), text, font=font)
 tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
 tx = (W - tw) / 2 - bbox[0]
-ty = 250 * K - bbox[1]
+ty = 290 * K - bbox[1]
 d.text((tx, ty), text, font=font, fill="white")
 
 # Song am: cac thanh bo tron, cao dan vao giua

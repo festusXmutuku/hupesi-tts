@@ -39,7 +39,7 @@ SKIP_SUFFIXES = {".pyc", ".pyo", ".spec", ".zip", ".log"}
 # chan-doan.txt: diagnostic report from the build machine.
 SKIP_NAMES = {".env", "Hupesi-TTS.spec", "CLAUDE.md", "chan-doan.txt"}
 
-HUONG_DAN = """CIT VOICE STUDIO - USER GUIDE
+HUONG_DAN = """HUPESI TTS - USER GUIDE
 ====================================================================
 
 REQUIREMENTS: Windows 10/11 + Internet connection (only needed for the first run).

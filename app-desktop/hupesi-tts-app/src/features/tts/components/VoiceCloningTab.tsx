@@ -294,7 +294,7 @@ export const VoiceCloningTab: React.FC<VoiceCloningTabProps> = ({
       await downloadHistoryAudio(
         apiUrl,
         outputEntryId,
-        `cit_${savedVoice || "voice"}_${Date.now()}.${fmt}`,
+        `hupesi_${savedVoice || "voice"}_${Date.now()}.${fmt}`,
         fmt
       );
     } catch (err) {
