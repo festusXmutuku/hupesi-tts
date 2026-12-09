@@ -65,23 +65,26 @@ export class StreamingAudioEngine {
         window.AudioContext ||
         (window as unknown as { webkitAudioContext: typeof AudioContext })
           .webkitAudioContext;
-      this.audioCtx = new AudioCtxClass();
+      const audioCtx = new AudioCtxClass();
+      const analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 128;
+      analyser.smoothingTimeConstant = 0.8;
 
-      this.analyser = this.audioCtx.createAnalyser();
-      this.analyser.fftSize = 128;
-      this.analyser.smoothingTimeConstant = 0.8;
+      const gainNode = audioCtx.createGain();
+      gainNode.gain.setValueAtTime(this.volume, audioCtx.currentTime);
+      gainNode.connect(analyser);
+      analyser.connect(audioCtx.destination);
 
-      this.gainNode = this.audioCtx.createGain();
-      this.gainNode.gain.setValueAtTime(this.volume, this.audioCtx.currentTime);
-
-      this.gainNode.connect(this.analyser);
-      this.analyser.connect(this.audioCtx.destination);
+      this.audioCtx = audioCtx;
+      this.analyser = analyser;
+      this.gainNode = gainNode;
+      return { audioCtx, analyser, gainNode };
     }
-    return {
-      audioCtx: this.audioCtx,
-      analyser: this.analyser!,
-      gainNode: this.gainNode!,
-    };
+    const { audioCtx, analyser, gainNode } = this;
+    if (!(audioCtx && analyser && gainNode)) {
+      throw new Error("Audio context initialization failed.");
+    }
+    return { audioCtx, analyser, gainNode };
   }
 
   public async prepare(): Promise<void> {
@@ -287,19 +290,25 @@ export async function downloadBlobAsFile(
   const safeFilename = sanitizeFilename(filename);
 
   // 1. PyWebView Desktop App Bridge (Windows Native Save As Dialog)
-  const pywebview = (window as any).pywebview;
-  if (
-    pywebview &&
-    pywebview.api &&
-    typeof pywebview.api.save_file === "function"
-  ) {
+  const pywebviewWindow = window as unknown as {
+    pywebview?: {
+      api?: {
+        save_file?: (
+          filename: string,
+          data: string
+        ) => Promise<{ cancelled?: boolean; success?: boolean }>;
+      };
+    };
+  };
+  const api = pywebviewWindow.pywebview?.api;
+  if (typeof api?.save_file === "function") {
     try {
       const base64Data = await blobToBase64(blob);
-      const res = await pywebview.api.save_file(safeFilename, base64Data);
-      if (res && res.cancelled) {
+      const res = await api.save_file(safeFilename, base64Data);
+      if (res?.cancelled) {
         return false;
       }
-      if (res && res.success) {
+      if (res?.success) {
         notifySaved(res);
         return true;
       }

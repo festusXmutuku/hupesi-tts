@@ -539,9 +539,9 @@ function DictionaryPreview({
       <div className="dictionary-guide">
         <h4>How to use the dictionary</h4>
         <p>
-          <strong>KTX → dormitory</strong>
+          <strong>KTX → ký túc xá</strong>
           <br />
-          Helps the app read the intended meaning instead of spelling it out.
+          Helps the app read the intended wording instead of spelling it out.
         </p>
         <p>
           <strong>Replace whole words only</strong>

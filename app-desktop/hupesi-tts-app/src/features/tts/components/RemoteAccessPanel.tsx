@@ -126,10 +126,11 @@ export const RemoteAccessPanel: React.FC<RemoteAccessPanelProps> = ({
           <Wifi size={18} />
         </span>
         <span className="settings-toggle-text">
-          <span>Allow access from other devices (LAN)</span>
+          <strong>Allow speech API access from other devices (LAN)</strong>
           <span>
-            Lets other devices open the UI and use the server on your network.
-            Use only on trusted networks.
+            Other devices can call permitted speech + documentation endpoints
+            with an API key. History, settings + model controls remain
+            local-only. Use only trusted networks.
           </span>
         </span>
         <input

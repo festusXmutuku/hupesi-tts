@@ -248,7 +248,7 @@
   margin-top: 2px;
   color: var(--primary);
 }
-.model-operation-heading sin {
+.model-operation-heading span {
   font-size: 15px;
 }
 .model-operation-name {
@@ -289,7 +289,7 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.model-operation-details sin {
+.model-operation-details span {
   color: var(--foreground);
 }
 .model-operation-button {
@@ -650,7 +650,7 @@
   gap: 3px;
   min-width: 0;
 }
-.settings-toggle-text sin {
+.settings-toggle-text strong {
   font-size: 15px;
   font-weight: 700;
   color: var(--foreground);

@@ -314,9 +314,9 @@ export const UpdateCheckToggle: React.FC<{
         <span className="settings-toggle-text">
           <strong>Automatically check for updates on startup</strong>
           <span>
-            Checks GitHub once per day and does not send text, audio, or
-            machine information. When off, the app stays fully offline; you can
-            still check manually in the About tab.
+            Checks GitHub once per day without sending text, audio, or machine
+            information. When off, no automatic checks run; manual checks in
+            About can still contact GitHub.
           </span>
         </span>
         <input

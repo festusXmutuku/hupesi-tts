@@ -263,7 +263,7 @@
 .dictionary-guide p + p {
   margin-top: 12px;
 }
-.dictionary-guide sin {
+.dictionary-guide strong {
   font-weight: 500;
   color: var(--foreground);
 }

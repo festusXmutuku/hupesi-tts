@@ -582,16 +582,20 @@ export const TtsStudio: React.FC = () => {
       });
 
       setPlaybackStatus("idle");
-    } catch (err: any) {
+    } catch (err) {
       if (abortControllerRef.current !== controller) {
         return;
       }
-      if (err.name === "AbortError") {
+      if (err instanceof Error && err.name === "AbortError") {
         setPlaybackStatus("idle");
       } else {
         console.error("[TTS Error]", err);
         setPlaybackStatus("error");
-        setErrorMessage(err.message || "Error during speech generation");
+        setErrorMessage(
+          err instanceof Error
+            ? err.message || "Error during speech generation"
+            : String(err)
+        );
       }
     } finally {
       // A cancelled request must not clear the progress of a newer request.
