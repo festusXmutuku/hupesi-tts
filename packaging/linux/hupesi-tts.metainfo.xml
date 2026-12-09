@@ -6,20 +6,16 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>Apache-2.0</project_license>
   <name>Hupesi TTS</name>
-  <summary>Vietnamese text-to-speech and voice cloning, offline</summary>
+  <summary>Offline text-to-speech, multilingual</summary>
   <description>
     <p>
-      Hupesi TTS turns Vietnamese text into natural speech and clones a voice
-      from a short sample. It is built on VieNeu-TTS and runs entirely on your
-      computer: models are included, no Internet connection is needed, and your text
-      and audio never leave the machine.
+      Hupesi TTS turns text into speech offline on your computer. Optional model
+      downloads run locally; your text and audio stay on your machine.
     </p>
     <ul>
-      <li>25 built-in Vietnamese voices, emotion and pause tags</li>
-      <li>Voice cloning from a 3-8 second sample</li>
-      <li>Optional foreign-language voices, downloaded on demand (Supertonic 3, Kokoro)</li>
-      <li>Long texts, subtitles (SRT), batch generation and podcasts</li>
-      <li>Runs on the CPU; optional NVIDIA GPU support</li>
+      <li>Multiple languages via selectable models (Kokoro, Supertonic)</li>
+      <li>Pause control and model-dependent emotion tags</li>
+      <li>WAV/MP3 output and in-app tools</li>
     </ul>
   </description>
   <launchable type="desktop-id">hupesi-tts.desktop</launchable>

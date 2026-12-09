@@ -1,19 +1,11 @@
-"""Copy into the release package EXACTLY the files for the bundled model (VieNeu-TTS v3 Turbo int8
-+ MOSS codec), according to the list in apps/model_catalog.py.
-
-Previously build_desktop_exe.bat used robocopy to copy the entire models/ directory except for a
-few known folders, so anything else in the dev machine's cache also ended up in the release: build
-1.0.1 almost shipped ~650 MB of Kokoro models from another branch. Copying by list ensures only the
-files the app needs are included, and cloned voices (custom_voices_*.json, real-person voices) from
-the dev machine are never included.
+"""Copy into the release package exactly the files listed by the app model catalog
+(for the currently bundled/default model set), excluding blobs where offline
+snapshots suffice. Cloned voice files from a dev machine are never included.
 
 Usage (called by build_desktop_exe.bat):
     python copy_release_models.py dist/Hupesi-TTS/models
 
-Copies into huggingface_hub's cache layout (refs/main + snapshots/<sha>/...), excluding blobs:
-offline reads only need files in the snapshot. shutil.copy2 follows symlinks, so machines with
-Developer Mode (where snapshots are symlinks to blobs) still produce real files.
-Exits with code 1 if the cache is missing files - run `python fetch_models.py` first.
+Exits with code 1 if required cache files are missing - run `python fetch_models.py` first.
 """
 from __future__ import annotations
 

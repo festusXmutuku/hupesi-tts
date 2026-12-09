@@ -146,7 +146,7 @@ sed -e "s/@VERSION@/${VERSION}/" -e "s/@DATE@/$(date +%Y-%m-%d)/" \
     echo "Section: sound"
     echo "Priority: optional"
     echo "Homepage: https://github.com/festusXmutuku/hupesi-tts"
-    echo "Description: Vietnamese text-to-speech and voice cloning (VieNeu-TTS)"
+    echo "Description: Offline text-to-speech desktop app (Hupesi TTS)"
     echo " Hupesi TTS turns Vietnamese text into natural speech and clones a"
     echo " voice from a short sample. Runs offline on the CPU, models included;"
     echo " optional NVIDIA GPU support can be installed from the app."

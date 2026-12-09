@@ -52,11 +52,8 @@ HOW TO RUN
 
 2. Double-click:  run_desktop_app.bat
 
-3. The first run may take a while (5-15 minutes) because the machine needs to download:
-   - The uv tool and Python 3.12
-   - Required libraries
-   - Voice models (several hundred MB)
-   Subsequent runs take only a few seconds.
+3. The first run may take a while because the machine may download required tools and model files.
+   Subsequent runs start faster.
 
 4. The app opens in its own window (or in a browser; see COMMON ISSUES).
 
@@ -68,55 +65,26 @@ OTHER LAUNCH FILES
 --------------------------------------------------------------------
 run_desktop_app.bat Desktop app (dedicated window)
 run_stream.bat      Server only, open in a browser - port 8001
-run_gpu.bat         GPU version - ONLY for machines with an NVIDIA GPU
+run_gpu.bat         GPU launcher if available for your setup
 stop.bat            Stop all running processes
-
-MACHINES WITH AN NVIDIA GPU
---------------------------------------------------------------------
-The default build runs on the CPU and is already about ~2x real time, so
-MOST USERS DO NOT NEED THE GPU BUILD.
-
-Only use run_gpu.bat if you work with long scripts or produce podcasts in
-many passes: the GPU build processes the whole script in one pass and can
-be much faster in that mode.
-
-Before running run_gpu.bat:
-  - The first setup must download about 3.5 GB (torch CUDA libraries).
-  - At least 12 GB of free disk space is required.
-  - A recent NVIDIA driver is required. The script will check and ask before downloading.
-  - If the machine does not have an NVIDIA GPU, use run_desktop_app.bat.
 
 COMMON ISSUES
 --------------------------------------------------------------------
+* If the app opens in a browser instead of its own window:
+  This is normal on some Windows setups. Use the browser page like a normal app.
+
 * Windows blocks .bat files downloaded from the Internet:
   Right-click the .zip file BEFORE extracting it > Properties > check Unblock > OK.
 
-* "uv sync failed":
-  Check your network connection, temporarily disable VPN/proxy, and try again.
+* "uv sync failed": check network/VPN/proxy and try again.
 
-* "DLL load failed while importing onnxruntime_pybind11_state":
-  Your machine is missing Microsoft Visual C++ Redistributable. Download and install
-  the x64 version (free, from Microsoft), then run again:
-  https://aka.ms/vs/17/release/vc_redist.x64.exe
-  The packaged .exe build does not have this issue because it includes those files.
+* "DLL load failed while importing onnxruntime_pybind11_state": install Microsoft Visual C++ Redistributable (x64)
+  then retry: https://aka.ms/vs/17/release/vc_redist.x64.exe
 
-* The app opens in a BROWSER instead of its own window:
-  This is not an error. Microsoft Edge WebView2 Runtime is missing, so the app
-  automatically falls back to the browser. All features still work normally.
-  To get a dedicated window, install WebView2 Runtime (free, from Microsoft):
-  https://go.microsoft.com/fwlink/p/?LinkId=2124703
-
-* The window opens but shows a BLANK page:
-  Fixed in this release. The cause was a Windows registry entry incorrectly set by
-  other software (.js registered as "text/plain"), causing the browser to refuse to
-  run the UI code. The app now enforces the correct type at startup.
-
-* "Port is already in use":
-  Run stop.bat first, then run run_desktop_app.bat again.
+* "Port is already in use": run stop.bat first, then run_desktop_app.bat again.
 
 ====================================================================
 Author: Festus Mutuku (https://github.com/festusXmutuku)
-Developed based on VieNeu-TTS (Pham Nguyen Ngoc Bao) - Apache 2.0
 """
 
 

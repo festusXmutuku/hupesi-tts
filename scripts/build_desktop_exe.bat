@@ -142,17 +142,17 @@ if %errorlevel% neq 0 (
 ::    dung tai trong Cai dat.
 if exist "models\hf_cache" (
     echo.
-    echo [+] Dang chep mo hinh VieNeu-TTS-v3-Turbo int8 vao ban dong goi...
+    echo [+] Copying bundled model files into the package...
     ".venv\Scripts\python.exe" scripts\copy_release_models.py "dist\Hupesi-TTS\models"
     if !errorlevel! neq 0 (
-        echo [ERROR] Chep mo hinh that bai.
+        echo [ERROR] Failed to copy model files.
         if not "%1"=="--no-pause" pause
         exit /b 1
     )
 ) else (
     echo.
-    echo [!] Khong thay models\hf_cache - ban dong goi se phai tai mo hinh lan dau.
-    echo     Muon kem san: chay "python scripts\fetch_models.py" roi build lai.
+    echo [!] models\hf_cache not found - the package may need to download models on first run.
+    echo     To bundle models: run "python scripts\fetch_models.py" then rebuild.
 )
 
 :: 4b. Chep cong cu chan doan sang canh .exe
@@ -160,11 +160,10 @@ if exist "models\hf_cache" (
 ::     nhat lay duoc thong tin ve.
 copy /y "packaging\windows\chan-doan.bat" "dist\Hupesi-TTS\" >nul 2>&1
 copy /y "packaging\windows\chan-doan.ps1" "dist\Hupesi-TTS\" >nul 2>&1
-:: Apache 2.0 buoc kem ban LICENSE khi PHAT HANH LAI, ke ca phat hanh dang nhi
-:: phan (dieu 4a). NOTICE ghi cong tac gia goc VieNeu-TTS (dieu 4d).
+:: Apache-2.0: include LICENSE/NOTICE when redistributing (including binaries).
 copy /y "LICENSE" "dist\Hupesi-TTS\" >nul 2>&1
 copy /y "NOTICE" "dist\Hupesi-TTS\" >nul 2>&1
-:: Giay phep cac thu vien di kem (co LGPL cua bo ma MP3) va tuyen bo quyen rieng tu.
+:: Third-party notices, privacy, and terms.
 copy /y "THIRD-PARTY-NOTICES.md" "dist\Hupesi-TTS\" >nul 2>&1
 copy /y "PRIVACY.md" "dist\Hupesi-TTS\" >nul 2>&1
 copy /y "DIEU-KHOAN.md" "dist\Hupesi-TTS\" >nul 2>&1

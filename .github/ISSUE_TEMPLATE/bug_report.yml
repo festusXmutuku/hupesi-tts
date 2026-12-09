@@ -28,15 +28,13 @@ body:
     attributes:
       label: App version
       description: See Settings → Update & information.
-      placeholder: "1.0.6"
-    validations:
-      required: true
   - type: dropdown
-    id: he-dieu-hanh
+    id: os
     attributes:
       label: Operating system
       options:
-        - Windows
+        - Windows 10
+        - Windows 11
         - macOS
         - Linux
     validations:
@@ -46,11 +44,8 @@ body:
     attributes:
       label: Model in use
       options:
-        - VieNeu-TTS v3 Turbo (CPU)
-        - VieNeu-TTS v3 Turbo (GPU)
-        - VieNeu-TTS v3 Nano
-        - Supertonic 3
-        - Kokoro
+        - "Kokoro (CPU/GPU)"
+        - "Supertonic 3 (CPU)"
         - Not sure
   - type: textarea
     id: chan-doan

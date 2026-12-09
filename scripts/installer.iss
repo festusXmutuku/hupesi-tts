@@ -10,7 +10,7 @@
 ; Phien ban SAN PHAM Hupesi TTS - day la so khach nhin thay trong
 ; Add/Remove Programs va phai khop voi so tren GitHub Release.
 ; KHAC voi `version` trong pyproject.toml: cai do la phien ban goi Python
-; `vieneu`, bam theo engine VieNeu-TTS cua tac gia goc (dang 3.3.0).
+; Bundled/packaged app version metadata (see project version files).
 #define AppVersion     "1.0.6"
 #define AppPublisher   "Festus Mutuku"
 #define AppURL         "https://github.com/festusXmutuku"
