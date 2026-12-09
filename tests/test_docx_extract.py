@@ -103,7 +103,7 @@ def test_oversized_document_rejected(monkeypatch):
     import vieneu_utils.docx_extract as m
 
     monkeypatch.setattr(m, "MAX_XML_BYTES", 10)
-    with pytest.raises(DocxError, match="quá lớn"):
+    with pytest.raises(DocxError, match="too large"):
         extract_docx(make_docx(p(r("dài hơn mười byte"))))
     assert MAX_XML_BYTES > 10
 
@@ -141,4 +141,4 @@ def test_endpoint_bad_or_empty_docx(client):
     assert upload(client, "hong.docx", b"xyz").status_code == 400
     empty = upload(client, "trong.docx", make_docx(p()))
     assert empty.status_code == 400
-    assert "không có chữ" in empty.json()["detail"]
+    assert "no readable text" in empty.json()["detail"]

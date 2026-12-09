@@ -2,8 +2,10 @@
 
 Rules:
 - Requests from this machine (loopback, no proxy forwarding headers) are unaffected.
-- Requests from other machines, or with proxy/tunnel forwarding headers, are allowed
-  when remote access is enabled (full UI and API access). When disabled, they get 403.
+- Requests from other machines, or with proxy/tunnel forwarding headers, need
+  remote access + a valid API key + an allowed speech/documentation path when
+  remote access is enabled. When disabled, they get 403. Full UI + settings
+  remain local-only or available through a local SSH tunnel.
 - Disabling takes effect immediately. Enabling may require a restart so the server
   listens on 0.0.0.0 (all interfaces) instead of 127.0.0.1 (local only).
 """
@@ -29,7 +31,7 @@ PUBLIC_PATHS = frozenset({
     "/voices",
     "/stream",
     "/api/tts/generate",
-    "/api/tts/generate-with-subtitless",
+    "/api/tts/generate-with-subtitles",
     "/api/tts/conversation",
 })
 # Documentation describes the public API and can be read without a key (Swagger fetches openapi.json itself).
@@ -206,7 +208,21 @@ class RemoteAccessMiddleware:
                 "Remote access is disabled. Enable it in Hupesi TTS settings.",
             )
             return
-        # Remote access enabled: allow the full UI and API to be used from other machines.
+        # CORS preflight cannot carry credentials; CORSMiddleware answers it.
+        if scope.get("method", "").upper() == "OPTIONS":
+            await self.app(scope, receive, send)
+            return
+        supplied = _key_from(scope)
+        expected = str(state.get("api_key") or "")
+        if not supplied or not expected or not hmac.compare_digest(supplied, expected):
+            await _deny(scope, send, 401, "Missing or invalid API key.")
+            return
+        # Only speech + documentation paths are exposed remotely. Settings,
+        # history, voice editing + internal endpoints remain local-only.
+        path = scope.get("path", "")
+        if path not in PUBLIC_PATHS and path not in DOC_PATHS:
+            await _deny(scope, send, 404, "Not found.")
+            return
         await self.app(scope, receive, send)
 
 

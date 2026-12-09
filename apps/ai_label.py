@@ -50,6 +50,30 @@ class AiHeaderMiddleware:
         await self.app(scope, receive, send_with_header)
 
 
+def wav_open(file, mode="w", samplerate=None, channels=None, format=None, **kwargs):
+    """Open audio output + return a SoundFile, choosing WAV / MP3 safely.
+
+    ``soundfile.SoundFile`` cannot infer a container format from an in-memory
+    stream; callers can pass ``format="MP3"``. File paths ending in `.mp3`
+    select MP3 automatically. `format="WAV"` selects WAV. Extra keyword
+    arguments (for example `subtype`) are passed through unchanged.
+    """
+    import soundfile as sf
+
+    if format is None:
+        name = getattr(file, "name", file if isinstance(file, (str, bytes)) else "")
+        name = name.decode("utf-8", errors="replace") if isinstance(name, bytes) else str(name or "")
+        format = "MP3" if name.lower().endswith(".mp3") else "WAV"
+    return sf.SoundFile(
+        file,
+        mode,
+        samplerate=samplerate,
+        channels=channels,
+        format=format,
+        **kwargs,
+    )
+
+
 def label(sound_file) -> None:
     """Attach tags to a ``soundfile.SoundFile`` just opened for WRITING, before writing any samples:
     the MP3 encoder writes the ID3 tag at the start, so setting it later loses it. Formats that do

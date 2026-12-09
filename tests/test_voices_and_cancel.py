@@ -126,7 +126,7 @@ def test_conversation_never_exports_partial_audio(api, monkeypatch, failure):
         {"speaker": "MC", "text": "Hẹn gặp lại."},
     ]})
     assert response.status_code == 500
-    assert "lượt 2" in response.json()["detail"]
+    assert "turn 2" in response.json()["detail"].lower()
     assert "Khách" in response.json()["detail"]
     assert len(calls) == 2
 

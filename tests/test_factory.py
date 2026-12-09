@@ -19,5 +19,5 @@ def test_factory_v3nano(mock_nano):
 
 @pytest.mark.parametrize("mode", ["standard", "fast", "turbo", "remote", "xpu", "unknown"])
 def test_factory_che_do_cu_bao_loi(mode):
-    with pytest.raises(ValueError, match="Chế độ không hỗ trợ"):
+    with pytest.raises(ValueError, match="Unsupported mode"):
         Vieneu(mode=mode)

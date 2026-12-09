@@ -141,7 +141,7 @@ def test_mo_thu_muc_duong_dan_co_dau_cach_dung_cu_phap_explorer(monkeypatch):
 def test_dat_cai_dat_qua_api(tmp_path):
     api = _api(_Window(None))
     bad = api.set_save_settings({"folder": str(tmp_path / "khong-co")})
-    assert bad["success"] is False and "Không tìm thấy" in bad["error"]
+    assert bad["success"] is False and "Folder not found" in bad["error"]
     ok = api.set_save_settings({"ask": False, "open_after": True})
     assert ok["success"] and ok["ask"] is False and ok["open_after"] is True
     assert ok["effective_folder"] == str(tmp_path / "Downloads")

@@ -78,7 +78,7 @@ def test_local_requests_untouched_without_key(cfg):
 def test_remote_blocked_when_disabled(cfg):
     r = _client(LAN).get("/health")
     assert r.status_code == 403
-    assert "đang tắt" in r.json()["detail"]
+    assert "Remote access is disabled" in r.json()["detail"]
 
 
 def test_remote_needs_key(cfg):

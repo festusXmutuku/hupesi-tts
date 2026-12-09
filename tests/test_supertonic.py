@@ -181,7 +181,7 @@ def test_health_bao_ngon_ngu_va_khong_nhan_ban(api):
     client, _ = api
     h = client.get("/health").json()
     assert h["supports_cloning"] is False
-    assert {"code": "ja", "name": "Tiếng Nhật"} in h["languages"]
+    assert {"code": "ja", "name": "Japanese"} in h["languages"]
     assert client.post("/api/voices/custom", data={"name": "x"},
                        files={"ref_audio": ("a.wav", b"RIFF", "audio/wav")}).status_code == 400
 

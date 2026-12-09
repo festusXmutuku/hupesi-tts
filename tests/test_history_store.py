@@ -78,11 +78,16 @@ def test_never_deletes_automatically(client, monkeypatch):
     assert info["count"] == 3 and info["bytes"] == 45 and info["warn"] is True
 
 
-def test_info_reports_size_folder_and_disk(client, tmp_path):
+def test_info_reports_size_folder_and_disk(client, tmp_path, monkeypatch):
+    monkeypatch.setattr(hs, "WARN_BYTES", 1 << 62)
+    monkeypatch.setattr(hs, "LOW_DISK_BYTES", 1)
     info = client.get("/api/history/info").json()
-    assert info == {"count": 0, "bytes": 0, "folder": str(tmp_path / "history"),
-                    "disk_free": info["disk_free"], "warn": False}
+    assert info["count"] == 0 and info["bytes"] == 0 and info["warn"] is False
+    assert info["folder"] == str(tmp_path / "history")
     assert info["disk_free"] > 0
+    assert info["total_bytes"] == info["bytes"]
+    assert info["directory"] == info["folder"]
+    assert info["free_bytes"] == info["disk_free"]
     add(client, audio=b"x" * 10)
     info = client.get("/api/history/info").json()
     assert info["count"] == 1 and info["bytes"] == 10

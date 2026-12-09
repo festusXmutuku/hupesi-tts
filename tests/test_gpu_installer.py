@@ -118,7 +118,7 @@ def test_failed_validation_never_marks_ready(monkeypatch, setup_env):
 
 def test_retry_keeps_downloaded_runtime_when_current_process_needs_restart(monkeypatch, setup_env):
     monkeypatch.setattr(gi, "_verify_cuda", Mock(side_effect=ImportError("module already loaded")))
-    with pytest.raises(RuntimeError, match="Khởi động lại"):
+    with pytest.raises(RuntimeError, match="Restart the application"):
         gi.install_gpu_deps()
     assert gi.gpu_deps_ready()
 

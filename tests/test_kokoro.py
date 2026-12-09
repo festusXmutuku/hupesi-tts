@@ -253,7 +253,7 @@ def test_thieu_uv_thi_bao_loi_tieng_viet(ki, monkeypatch):
     from apps import gpu_installer
 
     monkeypatch.setattr(gpu_installer, "find_uv", lambda: None)
-    with pytest.raises(RuntimeError, match="công cụ cài"):
+    with pytest.raises(RuntimeError, match="missing the tool required"):
         ki.install_deps()
 
 
@@ -337,17 +337,17 @@ def test_engine_liet_ke_giong_kem_gioi_tinh_ngon_ngu_va_vung(engine):
     assert len(ids) == len(GIONG)            # "af.bin" bị bỏ qua
     george = engine._preset_voices["George"]
     assert (george["gender"], george["language"]) == ("male", "en")
-    assert george["description"] == "Nam · Kokoro · Tiếng Anh (Anh)"
-    assert engine._preset_voices["Heart"]["description"] == "Nữ · Kokoro · Tiếng Anh (Mỹ)"
+    assert george["description"] == "Male · Kokoro · English (UK)"
+    assert engine._preset_voices["Heart"]["description"] == "Female · Kokoro · English (US)"
     assert engine._preset_voices["Alpha (JA)"]["language"] == "ja"
-    assert engine._preset_voices["Xiaoxiao (ZH)"]["description"] == "Nữ · Kokoro · Tiếng Trung"
+    assert engine._preset_voices["Xiaoxiao (ZH)"]["description"] == "Female · Kokoro · Chinese"
     assert all(" - " in label for label, _ in engine.list_preset_voices())
 
 
 def test_engine_bao_ngon_ngu_kieu_supertonic_khong_co_tieng_viet(engine):
     # Thứ tự theo LANGUAGES, chỉ những tiếng có giọng.
     assert list(engine.languages) == ["en", "es", "fr", "pt", "hi", "ja", "zh"]
-    assert engine.languages["fr"] == "Tiếng Pháp"
+    assert engine.languages["fr"] == "French"
     assert "vi" not in engine.languages
     from apps import kokoro_engine as ke
     assert set(ke.PREVIEW_TEXTS) == set(ke.LANGUAGES)
@@ -596,7 +596,7 @@ def test_kokoro_tu_choi_van_ban_tieng_viet_thay_vi_doc_sai(ws, monkeypatch, path
     engine = _kokoro_dang_chay(ws, monkeypatch)
     r = TestClient(ws.app).post(path, json=body)
     assert r.status_code == 400
-    assert "tiếng Việt" in r.json()["detail"]
+    assert "Vietnamese" in r.json()["detail"]
     engine.infer.assert_not_called()
 
 
@@ -661,7 +661,7 @@ def test_danh_sach_giong_kem_ngon_ngu_va_vung(ws, monkeypatch):
     from fastapi.testclient import TestClient
 
     presets = {
-        "Heart": {"gender": "female", "language": "en", "description": "Nữ · Kokoro · Tiếng Anh (Mỹ)"},
+        "Heart": {"gender": "female", "language": "en", "description": "Female · Kokoro · English (US)"},
         "Alpha (JA)": {"gender": "female", "language": "ja", "description": "Nữ · Kokoro · Tiếng Nhật"},
     }
     fake = Mock(spec=["list_preset_voices", "_preset_voices"])
@@ -675,7 +675,7 @@ def test_danh_sach_giong_kem_ngon_ngu_va_vung(ws, monkeypatch):
     assert (voices["Heart"]["language"], voices["Heart"]["region"]) == ("en", None)
     assert (voices["Alpha (JA)"]["language"], voices["Alpha (JA)"]["region"]) == ("ja", None)
     assert voices["Heart"]["gender"] == "female"
-    assert voices["Heart"]["description"] == "Nữ · Kokoro · Tiếng Anh (Mỹ) · 24 kHz"
+    assert voices["Heart"]["description"] == "Female · Kokoro · English (US) · 24 kHz"
 
 
 def test_tu_dien_phat_am_tieng_viet_khong_ap_len_kokoro(ws, monkeypatch):
@@ -738,7 +738,7 @@ def test_tai_goi_sai_mo_hinh_hoac_sai_ma_bi_tu_choi():
     from apps import model_downloader as md
 
     ok, ly_do = md.start("VieNeu-TTS-v3-Turbo (int8)", pack="ja")
-    assert ok is False and "gói ngôn ngữ" in ly_do
+    assert ok is False and "language pack" in ly_do
     ok, _ = md.start(KOKORO_ID, pack="fr")
     assert ok is False
 
@@ -780,7 +780,7 @@ def test_tai_goi_khi_chua_co_kokoro_bao_loi():
     with patch.object(mc, "is_downloaded", return_value=False):
         md._chay_pack(mc.get(KOKORO_ID), mc.kokoro_pack("zh"), True, None)
     st = md.get_state()
-    assert st["state"] == "error" and "Kokoro trước" in st["message"]
+    assert st["state"] == "error" and "download the Kokoro model" in st["message"]
 
 
 def test_mo_ta_model_kokoro_liet_ke_goi_ngon_ngu(ws):
@@ -796,7 +796,7 @@ def test_mo_ta_model_kokoro_liet_ke_goi_ngon_ngu(ws):
     goi = {g["code"]: g for g in d["packs"]}
     assert goi["ja"]["installed"] is True       # đủ cả giọng lẫn bộ tách âm
     assert goi["zh"]["installed"] is False      # thiếu file giọng
-    assert goi["ja"]["approx_bytes"] > 0 and goi["ja"]["name"] == "Tiếng Nhật"
+    assert goi["ja"]["approx_bytes"] > 0 and goi["ja"]["name"] == "Japanese"
     assert khac["packs"] == []
 
 
@@ -946,7 +946,7 @@ def test_nap_kokoro_gpu_khi_khong_co_cuda_bao_loi_tieng_viet(ws, monkeypatch):
 
     monkeypatch.setattr(kokoro_installer, "activate", lambda: True)
     monkeypatch.setattr(ws, "cuda_is_available", lambda: False)
-    with pytest.raises(RuntimeError, match="GPU NVIDIA"):
+    with pytest.raises(RuntimeError, match="NVIDIA GPU"):
         ws._load_kokoro(gpu=True)
 
 
@@ -1190,7 +1190,7 @@ def test_cai_goi_xong_nhung_nap_lai_hong_thi_bao_ro(monkeypatch):
         md._chay_pack(mc.get(KOKORO_ID), mc.kokoro_pack("ja"), True, nap_lai)
     st = md.get_state()
     assert st["state"] == "error"
-    assert "Đã cài xong tiếng Nhật" in st["message"] and "nạp lại" in st["message"]
+    assert "Finished installing japanese" in st["message"] and "restart" in st["message"].lower()
     assert "hết bộ nhớ" in st["message"]
 
 

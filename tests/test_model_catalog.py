@@ -82,7 +82,7 @@ def test_ly_do_thieu_torch_khac_ly_do_thieu_gpu():
     _, thieu_torch = mc.compatible(spec, has_torch=False, has_cuda=False)
     _, thieu_gpu = mc.compatible(spec, has_torch=True, has_cuda=False)
     assert thieu_torch != thieu_gpu
-    assert "bộ hỗ trợ GPU" in thieu_torch
+    assert "GPU support" in thieu_torch
     assert ".bat" not in thieu_torch
 
 
@@ -91,7 +91,7 @@ def test_can_autoinstall_torch_bo_qua_thieu_torch_nhung_van_doi_cuda():
     spec = mc.get("VieNeu-TTS-v3-Turbo (GPU)")
     ok, ly_do = mc.compatible(spec, has_torch=False, has_cuda=False, can_autoinstall_torch=True)
     assert ok is False
-    assert "GPU NVIDIA" in ly_do  # chặn vì thiếu cuda, không phải vì thiếu torch
+    assert "NVIDIA GPU" in ly_do  # blocked by missing CUDA, not missing torch
 
     ok, ly_do = mc.compatible(spec, has_torch=False, has_cuda=True, can_autoinstall_torch=True)
     assert ok is True

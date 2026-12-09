@@ -107,7 +107,7 @@ def test_progress_tqdm_nem_cancelled_khi_co_huy_bat():
 
 def test_chuoi_loi_mang_ra_tieng_viet_khong_phai_traceback():
     msg = md._chuoi_loi_mang(ConnectionError("Max retries exceeded with url: ..."))
-    assert "HuggingFace" in msg or "mạng" in msg
+    assert "Hugging Face" in msg or "network" in msg.lower()
     assert "Traceback" not in msg
     assert "Max retries" not in msg
 
@@ -191,7 +191,7 @@ def test_worker_bao_loi_tieng_viet_khi_mat_mang():
     st = md.get_state()
     assert st["state"] == "error"
     assert "Max retries" not in st["message"]
-    assert "HuggingFace" in st["message"] or "mạng" in st["message"]
+    assert "Hugging Face" in st["message"] or "network" in st["message"].lower()
 
 
 def test_huy_giua_chung_cho_ra_trang_thai_cancelled():

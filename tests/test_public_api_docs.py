@@ -26,10 +26,12 @@ def test_openapi_lists_only_public_endpoints():
 
 
 def test_internal_endpoints_still_routed():
-    routes = {r.path for r in ws.app.routes}
+    # FastAPI's _IncludedRouter is lazy; probe matching rather than assume `.path`.
+    client = TestClient(ws.app)
     for internal in ("/api/history", "/api/pronunciations", "/api/models",
                      "/api/settings/server-port", "/api/pdf/extract", "/api/voices/custom"):
-        assert internal in routes, internal
+        response = client.get(internal)
+        assert response.status_code != 404, (internal, response.text)
 
 
 def test_openapi_version_and_audio_response_types():

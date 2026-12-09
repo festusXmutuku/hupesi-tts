@@ -143,7 +143,7 @@ def test_invalid_save_rejected_and_file_kept(client):
     client.put("/api/pronunciations", json={"entries": [AI]})
     r = client.put("/api/pronunciations", json={"entries": [AI, AI]})
     assert r.status_code == 400
-    assert "trùng" in r.json()["detail"]
+    assert "more than once" in r.json()["detail"]
     assert ps.apply("AI") == "ây ai"
 
 

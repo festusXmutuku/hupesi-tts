@@ -967,6 +967,8 @@ async def voices():
 
             if preset.get("language"):
                 region = None  # Kokoro voice: each voice is a single language, no regional accent
+            elif str(current_model_info.get("name") or "") == model_catalog.SUPERTONIC_ID:
+                region = None  # Supertonic voice: no Vietnamese regional accent
             elif vung in ("nam", "mi\u1ec1n nam"):
                 region = "South"
             elif vung in ("b\u1eafc", "mi\u1ec1n b\u1eafc"):
@@ -1315,7 +1317,7 @@ def _generate_to_history(req: TtsToHistoryReq, cancelled: Optional[threading.Eve
         entry = history_store.add_file(
             wav_path, "wav", text=text, voice_id=req.voice_id or "",
             voice_name=req.voice_name or req.voice_id or "",
-            duration_sec=duration_sec, subtitle_srt=srt,
+            duration_sec=duration_sec, subtitle_srt=srt, mode=req.mode,
         )
     except (HTTPException, _ClientGone):
         _remove_quietly(wav_path)
@@ -1429,7 +1431,7 @@ def _dub_srt_to_history(req: DubSrtReq, cancelled: Optional[threading.Event] = N
         entry = history_store.add_file(
             wav_path, "wav", text="\n".join(c.text for c in cues), voice_id=req.voice_id or "",
             voice_name=req.voice_name or req.voice_id or "",
-            duration_sec=duration_sec, subtitle_srt=srt,
+            duration_sec=duration_sec, subtitle_srt=srt, mode="pdf",
         )
     except (HTTPException, _ClientGone):
         _remove_quietly(wav_path)
