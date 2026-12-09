@@ -28,7 +28,7 @@ models/
 chan-doan.txt
 
 /work
-# Ban clone repo public (github.com/festusxmutukugithub/hupesi-tts), khong thuoc repo nay
+# Ban clone repo public (github.com/festusXmutuku/hupesi-tts), khong thuoc repo nay
 /public/
 
 # Ghi chu noi bo cho Claude Code - giu tren may, khong dua len repo

@@ -49,4 +49,4 @@ Exported audio files include an "AI-generated" note in file metadata; **do not r
 You may use the application free of charge for personal and commercial purposes within these terms. The "Hupesi TTS" name and logo belong to the author. These terms may be updated; if so, the application will ask you to accept them again.
 
 **See also** privacy, third-party component licenses, and bug reporting at:
-https://github.com/festusxmutukugithub/hupesi-tts
+https://github.com/festusXmutuku/hupesi-tts

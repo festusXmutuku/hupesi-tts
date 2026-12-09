@@ -1,5 +1,5 @@
 Hupesi TTS
-Copyright 2026 Festus Mutuku (https://github.com/festusxmutukugithub)
+Copyright 2026 Festus Mutuku (https://github.com/festusXmutuku)
 
 This software is developed based on VieNeu-TTS.
 
@@ -10,7 +10,7 @@ This software is developed based on VieNeu-TTS.
 Both are released under the Apache License 2.0.
 See the full license text in the accompanying LICENSE file.
 The source code for Hupesi TTS is publicly available at
-https://github.com/festusxmutukugithub/hupesi-tts
+https://github.com/festusXmutuku/hupesi-tts
 The name and logo "Hupesi TTS" are not covered by the Apache-2.0 license
 (section 6).
 
@@ -47,3 +47,14 @@ Kokoro multilingual model (optional, downloaded on demand - not included in the 
     from hexgrad/kokoro 0.9.4 (Apache-2.0) into apps/_kokoro_torch/, which
     carries that project's LICENSE; modifications are noted at the top of
     each file.
+
+Modifications in this version (2026-12-09):
+    Hupesi TTS branding + rendered copy + documentation + package + repository
+    references were cleaned + simplified. Legacy product references were removed.
+    README + app readme + contact + contribution + licensing attribution were
+    checked. Rendered corrections include multilingual copy + accurate Kokoro
+    speech-phonemizer labeling + source links. First-launch terms acceptance
+    keyword bugs were corrected. Stale tests + rendered-output tests were updated.
+    Original Festus Mutuku + VieNeu-TTS + Supertonic + Kokoro + all third-party
+    copyright + attribution + license notices remain; no third-party notice was
+    removed.

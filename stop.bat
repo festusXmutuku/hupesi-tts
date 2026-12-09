@@ -5,7 +5,7 @@ cd /d "%~dp0"
 
 echo ================================================================
 echo         Hupesi TTS - Free Vietnamese Text-to-Speech
-echo         Tac gia: Festus Mutuku (https://github.com/festusxmutukugithub)
+echo         Tac gia: Festus Mutuku (https://github.com/festusXmutuku)
 echo         Phat trien dua tren: VieNeu-TTS (Pham Nguyen Ngoc Bao)
 echo ================================================================
 echo.

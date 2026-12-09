@@ -35,14 +35,16 @@ function titleFor(status: DownloadState, cancelling: boolean): string {
       return "Installing GPU support…";
     }
     if (status.phase === "addon_setup") {
-      return "Installing audio separation add-on…";
+      return "Installing speech phonemizer…";
     }
     return status.pack ? "Downloading language pack…" : "Downloading model…";
   }
   if (status.state === "ready") {
     return status.pack ? "Language added" : "Model is ready";
   }
-  return status.state === "cancelled" ? "Download cancelled" : "Operation incomplete";
+  return status.state === "cancelled"
+    ? "Download cancelled"
+    : "Operation incomplete";
 }
 
 function helpFor(status: DownloadState, measured: boolean): string {
@@ -53,7 +55,7 @@ function helpFor(status: DownloadState, measured: boolean): string {
     return "Preparing GPU libraries. The first time may take a few minutes.";
   }
   if (status.phase === "addon_setup") {
-    return "Downloading and installing the audio separation add-on from PyPI into a separate folder. The first time may take a few minutes.";
+    return "Downloading + installing Kokoro's speech phonemizer from PyPI into a separate folder. First use may take a few minutes.";
   }
   return measured
     ? "Download complete. The app will apply the model automatically."
@@ -172,9 +174,7 @@ function OperationProgress({
       <div className="model-operation-details">
         <span className="model-operation-file" title={status.current_file}>
           {status.current_file ||
-            (status.state === "applying"
-              ? "Initializing model"
-              : "Preparing…")}
+            (status.state === "applying" ? "Initializing model" : "Preparing…")}
         </span>
         {measured && (
           <span>

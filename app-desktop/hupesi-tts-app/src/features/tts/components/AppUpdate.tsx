@@ -243,7 +243,7 @@ export const SidebarFooter: React.FC<{
         by{" "}
         <a
           className="rounded-sm font-bold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-current focus-visible:outline-offset-2"
-          href="https://github.com/festusxmutukugithub"
+          href="https://github.com/festusXmutuku"
           rel="noopener noreferrer"
           target="_blank"
           title="Festus Mutuku personal page (opens in a new tab)"

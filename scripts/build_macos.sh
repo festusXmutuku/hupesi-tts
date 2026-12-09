@@ -85,7 +85,7 @@ echo "[+] 4/5 Packaging with PyInstaller (.app)..."
 uv run pyinstaller --clean --noconfirm --onedir --windowed \
     --name "$APP_NAME" \
     --icon "assets/icons/icon.icns" \
-    --osx-bundle-identifier "com.festusxmutukugithub.hupesitts" \
+    --osx-bundle-identifier "com.festusXmutuku.hupesitts" \
     --paths src \
     --exclude-module torch --exclude-module torchaudio --exclude-module transformers \
     --add-data "docs/hupesi-tts.md:." \

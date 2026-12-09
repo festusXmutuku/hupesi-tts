@@ -70,8 +70,8 @@ test("Nạp mô hình không hiển thị 100% tải thành tiến độ áp d�
     percent: 100,
     total_bytes: 100,
   });
-  assert.match(applying, /Đang áp dụng mô hình/);
-  assert.doesNotMatch(applying, /aria-valuenow|100%|Huỷ tải|vừa tải/);
+  assert.match(applying, /Applying model…/);
+  assert.doesNotMatch(applying, /aria-valuenow|100%|Cancel download|vừa tải/);
 });
 
 test("GPU và huỷ tải dùng trạng thái không xác định, khoá nút khi đang huỷ", () => {
@@ -81,10 +81,10 @@ test("GPU và huỷ tải dùng trạng thái không xác định, khoá nút kh
     percent: 100,
     total_bytes: 100,
   });
-  assert.match(gpu, /Đang cài bộ hỗ trợ GPU/);
+  assert.match(gpu, /Installing GPU support…/);
   assert.doesNotMatch(gpu, /aria-valuenow/);
   const cancelling = render({ state: "downloading" }, { cancelling: true });
-  assert.match(cancelling, /Đang huỷ/);
+  assert.match(cancelling, /Cancelling…/);
   assert.match(cancelling, /disabled/);
 });
 
@@ -92,10 +92,10 @@ test("Hiện thông báo thành công, lỗi khôi phục từ server và nút t
   assert.equal(render({ state: "idle" }), "");
   assert.match(
     render({ state: "ready", message: "Đã áp dụng" }),
-    /Mô hình đã sẵn sàng/
+    /Model is ready/
   );
   const failure = render({ state: "error", message: "Không đủ bộ nhớ" });
   assert.match(failure, /role="alert"/);
   assert.match(failure, /Không đủ bộ nhớ/);
-  assert.match(failure, /Thử lại/);
+  assert.match(failure, /Retry/);
 });

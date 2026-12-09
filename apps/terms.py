@@ -48,7 +48,7 @@ def accepted() -> bool:
 
 def accept() -> None:
     path = terms_path()
-    path.parent.mkdir(parents=True, exist_OK=True)
+    path.parent.mkdir(parents=True, exist_ok=True)
     tmp = None
     try:
         with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as f:
@@ -57,7 +57,7 @@ def accept() -> None:
         os.replace(tmp, path)
     finally:
         if tmp is not None:
-            tmp.unlink(missing_OK=True)
+            tmp.unlink(missing_ok=True)
 
 
 router = APIRouter()

@@ -83,7 +83,7 @@ export interface ModelOption {
   downloaded?: boolean;
   id: string;
   name: string;
-  /** Model downloaded but the audio separation add-on is not installed yet (Kokoro). */
+  /** Model downloaded but the speech phonemizer is not installed yet (Kokoro). */
   needs_addon_setup?: boolean;
   needs_gpu_setup?: boolean;
   /** Additional note, for example FP32 requires downloading ~453 MB more on first selection. */

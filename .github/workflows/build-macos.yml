@@ -74,13 +74,13 @@ jobs:
 
       # Upload directly to Release {VERSION} in the public repo (Release assets do not count
       # against the private repo's 500 MB artifact quota). Requires secret
-      # PUBLIC_RELEASE_TOKEN: fine-grained token, scoped to festusxmutukugithub/hupesi-tts only,
+      # PUBLIC_RELEASE_TOKEN: fine-grained token, scoped to festusXmutuku/hupesi-tts only,
       # with Contents: Read and write permission. If the Release does not exist, create a draft
       # for the maintainer to publish; if it exists, replace files with the same name (--clobber).
       - name: Upload to public repo Release
         env:
           GH_TOKEN: ${{ secrets.PUBLIC_RELEASE_TOKEN }}
-          REPO: festusxmutukugithub/hupesi-tts
+          REPO: festusXmutuku/hupesi-tts
         run: |
           if [ -z "$GH_TOKEN" ]; then
             echo "Secret PUBLIC_RELEASE_TOKEN is not set, skipping Release upload."

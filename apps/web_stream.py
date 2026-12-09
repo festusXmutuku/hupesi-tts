@@ -109,7 +109,7 @@ Only send synthesis requests when `/health` returns `status: "ok"`. `/stream` re
 """
 
 app = FastAPI(
-    title="Hupesi TTS TTS API",
+    title="Hupesi TTS API",
     version=APP_VERSION,
     description=DOCS_DESCRIPTION,
 )

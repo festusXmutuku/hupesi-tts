@@ -1,7 +1,7 @@
 {
   "name": "hupesi-tts-app",
   "version": "1.0.0",
-  "description": "",
+  "description": "Hupesi TTS — offline multilingual text-to-speech desktop + web UI",
   "type": "module",
   "scripts": {
     "dev": "vite",

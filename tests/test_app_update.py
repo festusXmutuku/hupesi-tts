@@ -18,7 +18,7 @@ def client(tmp_path, monkeypatch):
 
     def fake_fetch():
         calls.append(1)
-        return {"version": "9.0.0", "url": "https://github.com/festusxmutukugithub/hupesi-tts/releases/tag/9.0.0",
+        return {"version": "9.0.0", "url": "https://github.com/festusXmutuku/hupesi-tts/releases/tag/9.0.0",
                 "published_at": "2026-10-01T00:00:00Z"}
 
     monkeypatch.setattr(au, "fetch_latest", fake_fetch)
@@ -118,7 +118,7 @@ def test_update_endpoints_are_internal():
 
     paths = web_stream.app.openapi()["paths"]
     assert "/api/app/update" not in paths and "/api/app/update-check" not in paths
-    assert any(getattr(r, "path", "") == "/api/app/update" for r in web_stream.app.routes)
+    assert web_stream.app.url_path_for("get_update") == "/api/app/update"
 
 
 def test_https_context_tin_ca_bo_chung_chi_certifi(monkeypatch):

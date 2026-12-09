@@ -115,7 +115,7 @@ COMMON ISSUES
   Run stop.bat first, then run run_desktop_app.bat again.
 
 ====================================================================
-Author: Festus Mutuku (https://github.com/festusxmutukugithub)
+Author: Festus Mutuku (https://github.com/festusXmutuku)
 Developed based on VieNeu-TTS (Pham Nguyen Ngoc Bao) - Apache 2.0
 """
 

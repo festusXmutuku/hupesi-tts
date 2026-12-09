@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
   <head>
     <meta charset="UTF-8">
     <link rel="icon" href="/favicon.ico">
@@ -138,11 +138,11 @@
           </svg>
         </div>
         <h1 class="bootstrap-title">Hupesi TTS</h1>
-        <p class="bootstrap-subtitle">Chuẩn bị không gian sáng tạo giọng nói</p>
+        <p class="bootstrap-subtitle">Offline + multilingual text-to-speech</p>
         <div class="bootstrap-track">
           <div class="bootstrap-progress"></div>
         </div>
-        <p class="bootstrap-status">Đang mở giao diện...</p>
+        <p class="bootstrap-status">Opening Hupesi TTS…</p>
         <button
           class="bootstrap-retry"
           id="bootstrap-retry"
@@ -150,7 +150,7 @@
           hidden
           onclick="location.reload()"
         >
-          Tải lại giao diện
+          Reload
         </button>
       </div>
     </div>
@@ -160,7 +160,7 @@
     setTimeout(() => {
       if (document.getElementById("bootstrap-screen")) {
         document.querySelector(".bootstrap-status").textContent =
-          "Giao diện khởi động lâu hơn dự kiến. Bạn có thể thử tải lại.";
+          "Opening is taking longer than expected. You can reload.";
         document.getElementById("bootstrap-retry").hidden = false;
       }
     }, 15_000);

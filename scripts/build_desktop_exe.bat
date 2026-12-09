@@ -5,7 +5,7 @@ cd /d "%~dp0.."
 
 echo ================================================================
 echo       DONG GOI HUPESI TTS THANH FILE DESKTOP .EXE
-echo       Tac gia: Festus Mutuku (https://github.com/festusxmutukugithub)
+echo       Tac gia: Festus Mutuku (https://github.com/festusXmutuku)
 echo ================================================================
 echo.
 

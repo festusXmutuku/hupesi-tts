@@ -2,7 +2,7 @@
 <!-- AppStream metadata: Ubuntu App Center / GNOME Software doc ten, mo ta, giay phep,
      icon tu file nay. build_linux.sh thay @VERSION@ va @DATE@. -->
 <component type="desktop-application">
-  <id>com.festusxmutukugithub.HupesiTTS</id>
+  <id>com.festusXmutuku.HupesiTTS</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>Apache-2.0</project_license>
   <name>Hupesi TTS</name>
@@ -24,9 +24,9 @@
   </description>
   <launchable type="desktop-id">hupesi-tts.desktop</launchable>
   <icon type="stock">hupesi-tts</icon>
-  <url type="homepage">https://github.com/festusxmutukugithub/hupesi-tts</url>
-  <url type="bugtracker">https://github.com/festusxmutukugithub/hupesi-tts/issues</url>
-  <developer id="com.festusxmutukugithub">
+  <url type="homepage">https://github.com/festusXmutuku/hupesi-tts</url>
+  <url type="bugtracker">https://github.com/festusXmutuku/hupesi-tts/issues</url>
+  <developer id="com.festusXmutuku">
     <name>Festus Mutuku</name>
   </developer>
   <categories>

@@ -102,7 +102,7 @@ const DEFAULT_SETTINGS: AppSettings = {
 };
 
 const DEFAULT_TEXT =
-  "Hello everyone! Welcome to Hupesi TTS. This is an AI text-to-speech solution for Vietnamese with studio-quality 48kHz audio, supporting voice cloning, multi-speaker podcasts, and document/PDF reading.";
+  "Welcome to Hupesi TTS. Convert Vietnamese or another supported language into natural speech, clone permitted voices, dub subtitles, or make podcasts. Choose a voice and press Generate speech.";
 // Doan mau khi dang dung mo hinh giong nuoc ngoai (Supertonic, mac dinh tieng Anh).
 const DEFAULT_TEXT_FOREIGN =
   "Hello and welcome to Hupesi TTS. This voice runs entirely on your computer, with no internet connection needed. Choose a language and a voice, then press the button to listen.";
@@ -518,9 +518,7 @@ export const TtsStudio: React.FC = () => {
   // Handle full audio generation (play after generation completes, no stuttering)
   const handleGenerateOrPlay = async () => {
     if (!text.trim()) {
-      setErrorMessage(
-        "Please enter text to convert to speech!"
-      );
+      setErrorMessage("Please enter text to convert to speech!");
       return;
     }
 
@@ -926,12 +924,16 @@ export const TtsStudio: React.FC = () => {
                           <span className="flex items-center gap-1">
                             Stable (keep voice consistent)
                             <InfoTip label="Stable">
-                              <strong>Enabled: regenerate the exact same result</strong>
+                              <strong>
+                                Enabled: regenerate the exact same result
+                              </strong>
                               <span>
-                                Including any mispronunciations — if that happens, turn it off and regenerate.
+                                Including any mispronunciations — if that
+                                happens, turn it off and regenerate.
                               </span>
                               <span>
-                                Disabled (default): intonation varies slightly each time.
+                                Disabled (default): intonation varies slightly
+                                each time.
                               </span>
                             </InfoTip>
                           </span>

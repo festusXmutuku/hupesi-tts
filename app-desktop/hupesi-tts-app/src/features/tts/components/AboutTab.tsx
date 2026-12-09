@@ -14,7 +14,7 @@ import type { AppUpdateInfo } from "../api";
 import { UpdateCheckButton } from "./AppUpdate";
 
 // Hupesi TTS source repository (used in both source and footer links).
-const REPO_HUPESI = "https://github.com/festusxmutukugithub/hupesi-tts";
+const REPO_HUPESI = "https://github.com/festusXmutuku/hupesi-tts";
 
 interface AboutTabProps {
   apiUrl: string;
@@ -54,8 +54,9 @@ export const AboutTab: React.FC<AboutTabProps> = ({
                 </span>
               </div>
               <p className="mt-1.5 max-w-2xl text-muted-foreground text-sm leading-relaxed">
-                An AI solution for high-quality Vietnamese text-to-speech (TTS)
-                and voice cloning, processed entirely on-device and offline.
+                Offline, private Hupesi TTS. Convert Vietnamese + 30+ supported
+                languages into natural speech, clone permitted voices, dub
+                subtitles, make podcasts, and generate batch audio.
               </p>
               <div className="mt-3">
                 <UpdateCheckButton
@@ -73,7 +74,7 @@ export const AboutTab: React.FC<AboutTabProps> = ({
               <Cpu className="h-4 w-4 text-brand-500" />
               <div>
                 <div className="font-semibold text-[12px] text-muted-foreground uppercase">
-                  Models AI
+                  Active model
                 </div>
                 <div className="font-bold text-foreground">{engineName}</div>
               </div>
@@ -85,7 +86,7 @@ export const AboutTab: React.FC<AboutTabProps> = ({
                   Audio
                 </div>
                 <div className="font-bold text-foreground">
-                  {sampleRate / 1000} kHz Hi-Fi
+                  {sampleRate / 1000} kHz output
                 </div>
               </div>
             </div>
@@ -101,10 +102,11 @@ export const AboutTab: React.FC<AboutTabProps> = ({
           </div>
           <div>
             <h4 className="font-bold text-foreground text-xs uppercase tracking-wide">
-              {sampleRate / 1000} kHz Hi-Fi Quality
+              {sampleRate / 1000} kHz audio
             </h4>
             <p className="mt-1 text-muted-foreground text-xs leading-relaxed">
-              Natural, clear voices powered by VieNeu-Codec technology.
+              Output sample rate reported by the active model. Sound quality
+              depends on the model, voice, and source.
             </p>
           </div>
         </div>
@@ -115,11 +117,11 @@ export const AboutTab: React.FC<AboutTabProps> = ({
           </div>
           <div>
             <h4 className="font-bold text-foreground text-xs uppercase tracking-wide">
-              100% Local & Private
+              On-device speech + privacy
             </h4>
             <p className="mt-1 text-muted-foreground text-xs leading-relaxed">
-              Runs on-device on your computer and never sends text or audio
-              outside.
+              Speech + cloned voices stay on this machine. Network is used only
+              for explicit downloads + optional update checks.
             </p>
           </div>
         </div>
@@ -130,7 +132,7 @@ export const AboutTab: React.FC<AboutTabProps> = ({
           </div>
           <div>
             <h4 className="font-bold text-foreground text-xs uppercase tracking-wide">
-              Your Voice Cloning
+              Voice cloning
             </h4>
             <p className="mt-1 text-muted-foreground text-xs leading-relaxed">
               Record from a microphone or import audio files (MP3, WAV, M4A)
@@ -156,9 +158,9 @@ export const AboutTab: React.FC<AboutTabProps> = ({
             not verify identity or proof of ownership.
           </li>
           <li>
-            <strong>No impersonation:</strong> do not mimic other people
-            (family members, celebrities, officials, organizations, or
-            businesses) to scam, solicit money, defame, insult, or mislead.
+            <strong>No impersonation:</strong> do not mimic other people (family
+            members, celebrities, officials, organizations, or businesses) to
+            scam, solicit money, defame, insult, or mislead.
           </li>
           <li>
             <strong>Respect copyright:</strong> text content (books, stories,
@@ -171,8 +173,8 @@ export const AboutTab: React.FC<AboutTabProps> = ({
         </ul>
         <p className="mt-3 border-amber-500/30 border-t pt-2 text-muted-foreground text-xs leading-relaxed">
           Users are responsible for the content they create. The authors of
-          Hupesi TTS, VieNeu-TTS, Supertone, and Kokoro are not responsible
-          for misuse.
+          Hupesi TTS, VieNeu-TTS, Supertone, and Kokoro are not responsible for
+          misuse.
         </p>
       </div>
 
@@ -180,8 +182,8 @@ export const AboutTab: React.FC<AboutTabProps> = ({
       <div className="space-y-3 rounded-xl border border-border/80 bg-card p-5 shadow-xs">
         <p className="text-foreground/90 text-sm leading-relaxed">
           <strong>Hupesi TTS</strong> is developed by{" "}
-          <strong>Festus Mutuku</strong>, based on <strong>VieNeu-TTS</strong> by{" "}
-          <strong>Pham Nguyen Ngoc Bao</strong> (Vietnamese voices).
+          <strong>Festus Mutuku</strong>, based on <strong>VieNeu-TTS</strong>{" "}
+          by <strong>Phạm Nguyễn Ngọc Bảo</strong> (Vietnamese voices).
           Non-Vietnamese voices use <strong>Supertonic 3</strong> by{" "}
           <strong>Supertone Inc.</strong> and <strong>Kokoro-82M</strong> by{" "}
           <strong>hexgrad</strong>, downloaded separately when selected. This is
@@ -202,17 +204,17 @@ export const AboutTab: React.FC<AboutTabProps> = ({
               target="_blank"
             >
               <Code2 className="h-3.5 w-3.5" />
-              <span>festusxmutukugithub/hupesi-tts</span>
+              <span>festusXmutuku/hupesi-tts</span>
               <ExternalLink className="h-3 w-3 opacity-70" />
             </a>
             <a
               className="inline-flex items-center gap-1 font-bold text-sky-500 transition-colors hover:text-sky-400"
-              href="https://github.com/festusxmutukugithub"
+              href="https://github.com/festusXmutuku"
               rel="noreferrer"
               target="_blank"
             >
               <Globe className="h-3.5 w-3.5" />
-              <span>github.com/festusxmutukugithub</span>
+              <span>github.com/festusXmutuku</span>
               <ExternalLink className="h-3 w-3 opacity-70" />
             </a>
           </div>
@@ -297,8 +299,8 @@ export const AboutTab: React.FC<AboutTabProps> = ({
         <p className="border-border/50 border-t pt-1 text-[12px] text-muted-foreground">
           App: open source, Apache 2.0 · VieNeu-TTS: Apache 2.0 · Supertonic 3:
           OpenRAIL-M (prohibits impersonation, fraud, and undisclosed AI
-          content) · Kokoro-82M: Apache 2.0 (optional audio separation add-on
-          includes GPL-3.0 components, not included in the installer).
+          content) · Kokoro-82M: Apache 2.0 (optional Kokoro phonemizer
+          downloads include GPL-3.0 components, not included in the installer).
         </p>
       </div>
 

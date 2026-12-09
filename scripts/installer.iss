@@ -13,7 +13,7 @@
 ; `vieneu`, bam theo engine VieNeu-TTS cua tac gia goc (dang 3.3.0).
 #define AppVersion     "1.0.6"
 #define AppPublisher   "Festus Mutuku"
-#define AppURL         "https://github.com/festusxmutukugithub"
+#define AppURL         "https://github.com/festusXmutuku"
 #define AppExeName     "Hupesi-TTS.exe"
 #define AppDir         "dist\Hupesi-TTS"
 

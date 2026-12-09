@@ -52,11 +52,11 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
         <h2 className="mb-1.5 flex items-center gap-2 font-bold text-foreground text-xl tracking-tight">
           <span>Hupesi TTS</span>
           <span className="rounded-full border border-brand-500/20 bg-brand-500/10 px-2 py-0.5 font-bold text-[12px] text-brand-600 uppercase dark:text-brand-400">
-            v3 Turbo
+            Offline
           </span>
         </h2>
         <p className="mb-6 text-muted-foreground text-xs">
-          Vietnamese text-to-speech system running on your computer
+          Multilingual text-to-speech running on your computer
         </p>
 
         {/* Step Checklist */}
@@ -126,9 +126,9 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
           <div className="flex items-start gap-2 text-left text-muted-foreground text-xs leading-relaxed">
             <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-500" />
             <span>
-              Each time the app opens it needs to load the model into memory. Downloaded
-              model files are kept on your machine for reuse; they are only downloaded
-              from the Internet if missing.
+              Each time the app opens it needs to load the model into memory.
+              Downloaded model files are kept on your machine for reuse; they
+              are only downloaded from the Internet if missing.
             </span>
           </div>
         )}

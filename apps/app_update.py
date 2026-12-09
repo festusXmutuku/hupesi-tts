@@ -30,7 +30,7 @@ from apps.app_version import APP_VERSION
 from apps.remote_access import require_this_machine
 from apps.runtime_paths import https_context
 
-RELEASES_REPO = "festusxmutukugithub/hupesi-tts"
+RELEASES_REPO = "festusXmutuku/hupesi-tts"
 RELEASES_PAGE = f"https://github.com/{RELEASES_REPO}/releases/latest"
 LATEST_API = f"https://api.github.com/repos/{RELEASES_REPO}/releases/latest"
 CHECK_INTERVAL_SECONDS = 24 * 3600

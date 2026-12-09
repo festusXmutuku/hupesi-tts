@@ -50,14 +50,23 @@ function trangThai(m: ModelOption): TrangThai {
   }
   if (m.downloaded) {
     if (m.needs_gpu_setup) {
-      return { kind: "setup", text: "Model downloaded · GPU support not installed" };
+      return {
+        kind: "setup",
+        text: "Model downloaded · GPU support not installed",
+      };
     }
     if (m.needs_addon_setup) {
-      return { kind: "setup", text: "Model downloaded · Audio separation add-on not installed" };
+      return {
+        kind: "setup",
+        text: "Model downloaded · Speech phonemizer not installed",
+      };
     }
     return { kind: "ready", text: "Downloaded" };
   }
-  return { kind: "missing", text: `Not downloaded · ${docGon(m.approx_bytes ?? 0)}` };
+  return {
+    kind: "missing",
+    text: `Not downloaded · ${docGon(m.approx_bytes ?? 0)}`,
+  };
 }
 
 // Highlight labels in model names; other parts in parentheses are regular specs.
@@ -98,7 +107,7 @@ function bieuTuong(m: ModelOption) {
   return Cpu;
 }
 
-/** Missing libraries (GPU or Kokoro's audio separation add-on): clicking will start the download path;
+/** Missing libraries (GPU or Kokoro's speech phonemizer): clicking will start the download path;
  * the server skips files already in cache and installs only what's missing. */
 function canCai(m: ModelOption): boolean {
   return Boolean(m.needs_gpu_setup || m.needs_addon_setup);
@@ -165,7 +174,7 @@ function nhanNut(
   if (!model.downloaded) {
     return "Download & Apply";
   }
-  return model.needs_addon_setup ? "Install audio separation" : "Apply";
+  return model.needs_addon_setup ? "Install speech phonemizer" : "Apply";
 }
 
 function ModelRow({
@@ -186,7 +195,7 @@ function ModelRow({
       ? "Installs additional GPU libraries; requires network access and at least 12 GB of free space."
       : "",
     model.needs_addon_setup && !khongChayDuoc
-      ? "Installs the audio separation add-on (about 22 MB, downloaded from PyPI)."
+      ? "Installs the Kokoro speech phonemizer (about 22 MB, downloaded from PyPI)."
       : "",
     model.note ?? "",
   ]
@@ -372,9 +381,7 @@ export const ModelManager: React.FC<ModelManagerProps> = ({
               busy={busy}
               cancelling={cancelling}
               error={error}
-              modelName={
-                operationModel?.name ?? status.model_id ?? "Models AI"
-              }
+              modelName={operationModel?.name ?? status.model_id ?? "Models AI"}
               onCancel={cancel}
               onRetry={coTheThuLai ? thuLai : undefined}
               status={status}
