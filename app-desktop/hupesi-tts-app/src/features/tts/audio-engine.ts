@@ -246,8 +246,8 @@ export class StreamingAudioEngine {
 
     // Write PCM samples
     let index = 44;
-    for (let i = 0; i < samples.length; i++) {
-      view.setInt16(index, samples[i], true);
+    for (const sample of samples) {
+      view.setInt16(index, sample, true);
       index += 2;
     }
 
@@ -318,7 +318,16 @@ export async function downloadBlobAsFile(
   }
 
   // 2. Modern Browser File System Access API (Native Save File Dialog)
-  if (typeof (window as any).showSaveFilePicker === "function") {
+  const pickerWindow = window as unknown as {
+    showSaveFilePicker?: (options: {
+      suggestedName: string;
+      types?: Array<{
+        description: string;
+        accept: Record<string, string[]>;
+      }>;
+    }) => Promise<FileSystemFileHandle>;
+  };
+  if (typeof pickerWindow.showSaveFilePicker === "function") {
     try {
       const isMp3 = safeFilename.toLowerCase().endsWith(".mp3");
       const isWav = safeFilename.toLowerCase().endsWith(".wav");
@@ -335,7 +344,7 @@ export async function downloadBlobAsFile(
           ? "Audio WAV (*.wav)"
           : "Audio file";
 
-      const handle = await (window as any).showSaveFilePicker({
+      const handle = await pickerWindow.showSaveFilePicker({
         suggestedName: safeFilename,
         types: ext
           ? [
@@ -353,8 +362,12 @@ export async function downloadBlobAsFile(
       await writable.write(blob);
       await writable.close();
       return true;
-    } catch (err: any) {
-      if (err && (err.name === "AbortError" || err.code === 20)) {
+    } catch (err) {
+      const error =
+        err && typeof err === "object"
+          ? (err as { code?: unknown; name?: unknown })
+          : {};
+      if (error.name === "AbortError" || error.code === 20) {
         // User clicked Cancel / dismissed the dialog
         return false;
       }
@@ -522,8 +535,8 @@ export async function convertAudioToWav(
     view.setUint32(40, int16Samples.length * 2, true);
 
     let index = 44;
-    for (let i = 0; i < int16Samples.length; i++) {
-      view.setInt16(index, int16Samples[i], true);
+    for (const sample of int16Samples) {
+      view.setInt16(index, sample, true);
       index += 2;
     }
 

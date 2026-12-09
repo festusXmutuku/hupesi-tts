@@ -38,7 +38,8 @@ export function DefaultVoicePicker({
     <fieldset className="space-y-3">
       <legend className="settings-card-title">Default voice</legend>
       <p className="settings-help">
-        You can still choose a different voice while reading; it will reset to this voice next time you open the app.
+        You can still choose a different voice while reading; it will reset to
+        this voice next time you open the app.
       </p>
       <div
         className="relative max-h-64 overflow-y-auto rounded-xl border border-border p-1"
@@ -52,9 +53,7 @@ export function DefaultVoicePicker({
             onChange={() => onChange("")}
             type="radio"
           />
-          <span className="font-medium text-sm">
-            Default voice of model
-          </span>
+          <span className="font-medium text-sm">Default voice of model</span>
         </label>
         {voices.map((voice) => (
           <label className={ROW_CLASS} key={voice.id}>

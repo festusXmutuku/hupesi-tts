@@ -113,8 +113,9 @@ export const UpdateDialog: React.FC<{
         </div>
 
         <p className="mt-4 text-foreground/80 text-sm">
-          Version <strong>{info.latest}</strong> is available with new features and bug fixes.
-          Installing over the old version keeps your cloned voices, generated audio, and settings.
+          Version <strong>{info.latest}</strong> is available with new features
+          and bug fixes. Installing over the old version keeps your cloned
+          voices, generated audio, and settings.
         </p>
         {info.highlights && info.highlights.length > 0 && (
           <ul className="update-dialog-list">

@@ -78,9 +78,10 @@ export function GpuMemoryPanel({ apiUrl, enabled }: GpuMemoryPanelProps) {
         VRAM limit (GPU)
       </label>
       <p className="settings-help">
-        {info.gpu_name} · {gb(total)} GB. Currently using {gb(info.used_gb)} GB, cap{" "}
-        {gb(info.effective_limit_gb)} GB. If your machine slows down or freezes on
-        long text, choose a lower level - the app will still work, just a bit slower.
+        {info.gpu_name} · {gb(total)} GB. Currently using {gb(info.used_gb)} GB,
+        cap {gb(info.effective_limit_gb)} GB. If your machine slows down or
+        freezes on long text, choose a lower level - the app will still work,
+        just a bit slower.
       </p>
       <select
         className="w-full rounded-xl border border-border bg-secondary/50 px-3 py-2"

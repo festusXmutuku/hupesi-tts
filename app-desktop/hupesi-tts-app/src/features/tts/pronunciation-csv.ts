@@ -8,8 +8,27 @@ export const MAX_ENTRIES = 2000;
 const HEADER = ["Source word", "Pronunciation", "Case sensitive"];
 
 // Third column: empty = case sensitive (same as the "Add word" default).
-const YES = new Set(["c\u00f3", "co", "c", "x", "1", "true", "yes", "y", "enable"]);
-const NO = new Set(["kh\u00f4ng", "khong", "k", "0", "false", "no", "n", "disable"]);
+const YES = new Set([
+  "c\u00f3",
+  "co",
+  "c",
+  "x",
+  "1",
+  "true",
+  "yes",
+  "y",
+  "enable",
+]);
+const NO = new Set([
+  "kh\u00f4ng",
+  "khong",
+  "k",
+  "0",
+  "false",
+  "no",
+  "n",
+  "disable",
+]);
 
 /** Sample file: each row illustrates one use case; an empty third column means "yes". */
 export const SAMPLE_DICTIONARY_ROWS: string[][] = [
@@ -148,7 +167,10 @@ export function parseDictionaryCsv(text: string): CsvImportResult {
       return;
     }
     if (word.length > MAX_WORD_LEN) {
-      skipped.push({ line, reason: `source word exceeds ${MAX_WORD_LEN} characters` });
+      skipped.push({
+        line,
+        reason: `source word exceeds ${MAX_WORD_LEN} characters`,
+      });
       return;
     }
     if (reading.length > MAX_READING_LEN) {

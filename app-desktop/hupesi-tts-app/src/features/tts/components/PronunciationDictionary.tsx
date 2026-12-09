@@ -422,7 +422,9 @@ function closeDictionary(dirty: boolean, ready: boolean, onClose: () => void) {
     dirty &&
     ready &&
     // biome-ignore lint/suspicious/noAlert: keep the existing discard-changes confirmation.
-    !window.confirm("The dictionary has unsaved changes. Close and discard them?")
+    !window.confirm(
+      "The dictionary has unsaved changes. Close and discard them?"
+    )
   ) {
     return;
   }
@@ -488,7 +490,10 @@ function DictionaryPreview({
   onPlay,
 }: DictionaryPreviewProps) {
   return (
-    <aside aria-label="Pronunciation preview and guide" className="dictionary-aside">
+    <aside
+      aria-label="Pronunciation preview and guide"
+      className="dictionary-aside"
+    >
       <div className="dictionary-aside-title">
         <Volume2 size={18} />
         <h3>Try pronunciation</h3>
@@ -545,22 +550,24 @@ function DictionaryPreview({
         </p>
         <p>
           <strong>Replace whole words only</strong>
-          <br />
-          A word inside a longer word will not be replaced.
+          <br />A word inside a longer word will not be replaced.
         </p>
         <p>
           <strong>Case sensitive (Aa)</strong>
           <br />
-          On: match exact casing only, for example “AI” but not “ai”. Off: match regardless of casing.
+          On: match exact casing only, for example “AI” but not “ai”. Off: match
+          regardless of casing.
         </p>
         <p>
           <strong>Import/export CSV files</strong>
           <br />
-          Prepare many entries in Excel: download the "Sample file", add one entry per row (Source word,
-          Pronunciation, Case sensitive: yes/no), save as CSV, then click "Import CSV".
-          Existing words will be updated.
+          Prepare many entries in Excel: download the "Sample file", add one
+          entry per row (Source word, Pronunciation, Case sensitive: yes/no),
+          save as CSV, then click "Import CSV". Existing words will be updated.
         </p>
-        <p>After saving, the dictionary applies to the next speech generation.</p>
+        <p>
+          After saving, the dictionary applies to the next speech generation.
+        </p>
       </div>
       {filePath && (
         <details className="dictionary-file">
@@ -568,7 +575,10 @@ function DictionaryPreview({
           <p>
             <code>{filePath}</code>
           </p>
-          <p>You can edit the file directly. The app will reload changes automatically.</p>
+          <p>
+            You can edit the file directly. The app will reload changes
+            automatically.
+          </p>
         </details>
       )}
     </aside>
@@ -824,7 +834,10 @@ export const PronunciationDictionaryModal: React.FC<
             </span>
             <div>
               <h2 id={titleId}>Pronunciation Dictionary</h2>
-              <p>Customize how abbreviations, proper names, and terms are pronounced</p>
+              <p>
+                Customize how abbreviations, proper names, and terms are
+                pronounced
+              </p>
             </div>
           </div>
           <button
@@ -886,7 +899,8 @@ export const PronunciationDictionaryModal: React.FC<
             </label>
             {ready && (
               <p className="dictionary-list-hint">
-                {listHint(visible.length, rows.length, shown)} · Toggle Aa for case sensitivity.
+                {listHint(visible.length, rows.length, shown)} · Toggle Aa for
+                case sensitivity.
               </p>
             )}
             {status === "loading" && (
@@ -955,7 +969,9 @@ export const PronunciationDictionaryModal: React.FC<
               disabled={locked || defaults.length === 0}
               onClick={() => {
                 setRows(toRows(defaults));
-                notify('Loaded default entries. Click "Save dictionary" to apply.');
+                notify(
+                  'Loaded default entries. Click "Save dictionary" to apply.'
+                );
               }}
               type="button"
             >

@@ -47,7 +47,11 @@ const API_ENDPOINTS = [
   { method: "GET", path: "/health", desc: "Server status and model name" },
   { method: "GET", path: "/voices", desc: "List available voices" },
   { method: "POST", path: "/stream", desc: "Real-time streaming (PCM)" },
-  { method: "POST", path: "/api/tts/generate", desc: "Convert text to WAV/MP3" },
+  {
+    method: "POST",
+    path: "/api/tts/generate",
+    desc: "Convert text to WAV/MP3",
+  },
   {
     method: "POST",
     path: "/api/tts/generate-with-subtitles",
@@ -82,7 +86,8 @@ const SETTINGS_SECTIONS = [
     id: "files",
     label: "File saving",
     icon: FolderOpen,
-    description: "Save folder for audio, subtitles, and opening files after saving.",
+    description:
+      "Save folder for audio, subtitles, and opening files after saving.",
   },
   {
     id: "connection",
@@ -94,7 +99,8 @@ const SETTINGS_SECTIONS = [
     id: "network",
     label: "LAN network",
     icon: Wifi,
-    description: "Manage API access permissions from other machines on the same network.",
+    description:
+      "Manage API access permissions from other machines on the same network.",
   },
   {
     id: "updates",
@@ -448,7 +454,8 @@ with urllib.request.urlopen(req) as r:
                     Voice service address
                   </label>
                   <p className="settings-help">
-                    Keep the default address if the service runs on this machine.
+                    Keep the default address if the service runs on this
+                    machine.
                   </p>
                   <div className="settings-field-row">
                     <input
@@ -515,8 +522,8 @@ with urllib.request.urlopen(req) as r:
                 </label>
                 <p className="settings-help">
                   Default 8001
-                  {activePort === null ? "" : ` · Running: ${activePort}`}.
-                  If the port is busy, the app selects the next available port.
+                  {activePort === null ? "" : ` · Running: ${activePort}`}. If
+                  the port is busy, the app selects the next available port.
                 </p>
                 <div className="settings-field-row">
                   <input
@@ -563,7 +570,8 @@ with urllib.request.urlopen(req) as r:
                     className="font-medium text-amber-700 dark:text-amber-300"
                     role="status"
                   >
-                    Restarting… the window will close and reopen automatically in a few seconds.
+                    Restarting… the window will close and reopen automatically
+                    in a few seconds.
                   </p>
                 ) : pendingPort === null ? null : (
                   <RestartNotice
@@ -635,7 +643,8 @@ with urllib.request.urlopen(req) as r:
                     API documentation
                   </h4>
                   <p className="settings-help">
-                    Full parameter reference and the ability to try calls directly in your browser.
+                    Full parameter reference and the ability to try calls
+                    directly in your browser.
                   </p>
                 </div>
                 <div className="settings-docs-actions">
@@ -663,18 +672,19 @@ with urllib.request.urlopen(req) as r:
               <div className="settings-card">
                 <div className="space-y-4">
                   <p className="settings-help">
-                    While the app is running, it exposes a local API server. Other software{" "}
+                    While the app is running, it exposes a local API server.
+                    Other software{" "}
                     <span className="text-foreground">
                       on this same machine
                     </span>{" "}
-                    can call it to generate speech without an API key. For other machines
-                    on the LAN: enable{" "}
+                    can call it to generate speech without an API key. For other
+                    machines on the LAN: enable{" "}
                     <span className="text-foreground">
                       Allow other machines to access the API
                     </span>{" "}
                     in the LAN network section, replace{" "}
-                    <code className="font-mono">127.0.0.1</code> with this machine's IP address,
-                    and include the{" "}
+                    <code className="font-mono">127.0.0.1</code> with this
+                    machine's IP address, and include the{" "}
                     <code className="font-mono">X-API-Key</code> header.
                   </p>
 

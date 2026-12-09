@@ -102,5 +102,7 @@ export function entryFileBase(entry: HistoryEntry): string {
 
 export function srtBlob(srt: string): Blob {
   // UTF-8 BOM: some older players/video editors misread Vietnamese text without it.
-  return new Blob([`\uFEFF${srt}`], { type: "application/x-subrip;charset=utf-8" });
+  return new Blob([`\uFEFF${srt}`], {
+    type: "application/x-subrip;charset=utf-8",
+  });
 }

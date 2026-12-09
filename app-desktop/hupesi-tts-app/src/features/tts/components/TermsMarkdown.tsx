@@ -46,7 +46,7 @@ function addLine(blocks: Block[], raw: string, open: boolean): boolean {
     });
     return false;
   }
-  const last = open ? blocks[blocks.length - 1] : undefined;
+  const last = open ? blocks.at(-1) : undefined;
   const kind = listKind(line);
   if (kind) {
     const item = line.replace(kind === "ul" ? BULLET : NUMBERED, "");

@@ -187,9 +187,7 @@ export const SrtDubbing: React.FC<SrtDubbingProps> = ({
           <div className="grid grid-cols-2 gap-3 text-xs">
             <LanguageSelect className="col-span-2" disabled={running} />
             <label className="col-span-2 space-y-1">
-              <span className="font-semibold text-foreground/90">
-                Voice
-              </span>
+              <span className="font-semibold text-foreground/90">Voice</span>
               <select
                 className="w-full rounded-lg border border-border/80 bg-background px-2.5 py-1.5 outline-none focus:border-brand-500"
                 disabled={running}
@@ -225,9 +223,10 @@ export const SrtDubbing: React.FC<SrtDubbingProps> = ({
           </div>
 
           <p className="text-[12px] text-muted-foreground leading-relaxed">
-            Each cue is placed at its subtitle timestamp. Cues longer than their slot are
-            read faster (up to 1.5x); if they still don't fit, they extend into silence
-            or push the next cue back without cutting off text.
+            Each cue is placed at its subtitle timestamp. Cues longer than their
+            slot are read faster (up to 1.5x); if they still don't fit, they
+            extend into silence or push the next cue back without cutting off
+            text.
           </p>
 
           {running ? (
@@ -264,8 +263,8 @@ export const SrtDubbing: React.FC<SrtDubbingProps> = ({
               <div className="flex items-start gap-2 text-brand-700 dark:text-brand-300">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>
-                  {describeStats(result.stats)} Saved to History and playing in the
-                  bottom bar.
+                  {describeStats(result.stats)} Saved to History and playing in
+                  the bottom bar.
                 </span>
               </div>
               <div className="flex flex-wrap gap-1.5">

@@ -78,8 +78,9 @@ export function SaveSettingsPanel({ isOpen }: SaveSettingsPanelProps) {
     return (
       <div className="settings-card">
         <p className="settings-help">
-          Choosing a save folder and auto-opening files are only available in the desktop app.
-          In a browser, files are saved according to the browser's download settings.
+          Choosing a save folder and auto-opening files are only available in
+          the desktop app. In a browser, files are saved according to the
+          browser's download settings.
         </p>
       </div>
     );
@@ -103,8 +104,8 @@ export function SaveSettingsPanel({ isOpen }: SaveSettingsPanelProps) {
         </p>
         {settings.folder && settings.folder !== settings.effective_folder && (
           <p className="text-amber-700 text-xs dark:text-amber-300">
-            The previously selected folder ({settings.folder}) was not found. Using the
-            default folder instead.
+            The previously selected folder ({settings.folder}) was not found.
+            Using the default folder instead.
           </p>
         )}
         <div className="settings-field-row">
@@ -138,11 +139,13 @@ export function SaveSettingsPanel({ isOpen }: SaveSettingsPanelProps) {
             type="checkbox"
           />
           <span>
-            <span className="settings-card-title">Ask where to save each time</span>
+            <span className="settings-card-title">
+              Ask where to save each time
+            </span>
             <span className="settings-help block">
-              On: show a Save dialog, starting in the folder above. Off: save directly
-              to the folder above; if a file name already exists, a number like (1), (2) is added
-              instead of overwriting.
+              On: show a Save dialog, starting in the folder above. Off: save
+              directly to the folder above; if a file name already exists, a
+              number like (1), (2) is added instead of overwriting.
             </span>
           </span>
         </label>
@@ -158,8 +161,9 @@ export function SaveSettingsPanel({ isOpen }: SaveSettingsPanelProps) {
           <span>
             <span className="settings-card-title">Open file after saving</span>
             <span className="settings-help block">
-              Opens the file with your system's default application. Even when disabled,
-              the "Saved" notification still includes Open file and Open folder buttons.
+              Opens the file with your system's default application. Even when
+              disabled, the "Saved" notification still includes Open file and
+              Open folder buttons.
             </span>
           </span>
         </label>

@@ -29,18 +29,7 @@ interface DropzoneProps {
 /** Drop zone: the entire area acts as a file picker button (the input covers it and is transparent). */
 function DocDropzone({ busy, onFile }: DropzoneProps) {
   return (
-    <div
-      className="doc-dropzone"
-      data-busy={busy || undefined}
-      onDragOver={(e) => e.preventDefault()}
-      onDrop={(e) => {
-        e.preventDefault();
-        const file = e.dataTransfer.files?.[0];
-        if (file) {
-          onFile(file);
-        }
-      }}
-    >
+    <label className="doc-dropzone" data-busy={busy || undefined}>
       <input
         accept=".pdf,.docx,.doc,.txt,.srt,.vtt"
         aria-label="Select a document or subtitle file"
@@ -52,6 +41,14 @@ function DocDropzone({ busy, onFile }: DropzoneProps) {
             onFile(file);
           }
           e.target.value = "";
+        }}
+        onDragOver={(e) => e.preventDefault()}
+        onDrop={(e) => {
+          e.preventDefault();
+          const file = e.dataTransfer.files?.[0];
+          if (file) {
+            onFile(file);
+          }
         }}
         type="file"
       />
@@ -75,7 +72,7 @@ function DocDropzone({ busy, onFile }: DropzoneProps) {
           <span key={f}>{f}</span>
         ))}
       </div>
-    </div>
+    </label>
   );
 }
 
@@ -154,7 +151,9 @@ export const PdfReaderTab: React.FC<PdfReaderTabProps> = ({
         setSrtFile({ ...parsed, name: file.name, text });
       } catch (err) {
         setErrorMessage(
-          err instanceof Error ? err.message : "Unable to read the subtitle file."
+          err instanceof Error
+            ? err.message
+            : "Unable to read the subtitle file."
         );
       } finally {
         setIsExtracting(false);
@@ -168,9 +167,11 @@ export const PdfReaderTab: React.FC<PdfReaderTabProps> = ({
       const res = await extractPdfText(apiUrl, file, file.name);
       setExtractResult(res);
       setCleanedText(res.text);
-    } catch (err: any) {
+    } catch (err) {
       setErrorMessage(
-        err.message || "Unable to extract text from this document."
+        err instanceof Error
+          ? err.message || "Unable to extract text from this document."
+          : String(err)
       );
     } finally {
       setIsExtracting(false);

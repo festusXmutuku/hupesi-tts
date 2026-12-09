@@ -42,8 +42,12 @@ function render(status, props = {}) {
       cancelling: false,
       error: null,
       modelName: "Turbo FP32",
-      onCancel() {},
-      onRetry() {},
+      onCancel() {
+        return undefined;
+      },
+      onRetry() {
+        return undefined;
+      },
       status: { ...initial, ...status },
       ...props,
     })

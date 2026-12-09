@@ -136,7 +136,7 @@ export const AudioPlayerBar: React.FC<AudioPlayerBarProps> = ({
     if (audioElRef.current) {
       audioElRef.current.volume = volume;
     }
-  }, [volume]);
+  }, [volume, audioElRef.current]);
 
   // Handle audio element events
   const handleTimeUpdate = () => {
@@ -253,7 +253,9 @@ export const AudioPlayerBar: React.FC<AudioPlayerBarProps> = ({
         onTimeUpdate={handleTimeUpdate}
         ref={audioElRef}
         src={audioBlobUrl ?? undefined}
-      />
+      >
+        <track kind="captions" label="Captions" srcLang="en" />
+      </audio>
 
       <button
         aria-label={isPlaying ? "Pause" : "Play"}
@@ -463,7 +465,9 @@ export const AudioPlayerBar: React.FC<AudioPlayerBarProps> = ({
               disabled={!downloadable}
               onClick={onDownload}
               title={
-                downloadable ? "Download WAV file" : "No audio available to download"
+                downloadable
+                  ? "Download WAV file"
+                  : "No audio available to download"
               }
               type="button"
             >

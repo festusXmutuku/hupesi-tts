@@ -93,9 +93,11 @@ export function cleanExtractedText(input: string): CleanupResult {
 /** User-facing result summary; "" if nothing changed. */
 export function describeCleanup(stats: CleanupStats): string {
   const parts = [
-    stats.blankLines && `${stats.blankLines} blank line${stats.blankLines === 1 ? "" : "s"}`,
+    stats.blankLines &&
+      `${stats.blankLines} blank line${stats.blankLines === 1 ? "" : "s"}`,
     stats.bullets && `${stats.bullets} bullet${stats.bullets === 1 ? "" : "s"}`,
-    stats.placeholders && `${stats.placeholders} fill-in placeholder${stats.placeholders === 1 ? "" : "s"}`,
+    stats.placeholders &&
+      `${stats.placeholders} fill-in placeholder${stats.placeholders === 1 ? "" : "s"}`,
   ].filter(Boolean);
   const joined = stats.joinedLines
     ? `joined ${stats.joinedLines} line${stats.joinedLines === 1 ? "" : "s"} broken mid-sentence`

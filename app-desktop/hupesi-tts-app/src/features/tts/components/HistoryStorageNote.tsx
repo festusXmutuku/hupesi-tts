@@ -81,7 +81,8 @@ export const HistoryStorageNote: React.FC<{
       </div>
       <p className="leading-relaxed">
         {reason}
-        History is not deleted automatically. Download the recordings you want to keep and delete old ones to free up disk space.
+        History is not deleted automatically. Download the recordings you want
+        to keep and delete old ones to free up disk space.
       </p>
       {error && (
         <p className="text-rose-600 dark:text-rose-400" role="alert">

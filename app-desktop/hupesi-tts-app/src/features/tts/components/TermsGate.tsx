@@ -47,9 +47,7 @@ export const TermsGate: React.FC<{ apiUrl: string }> = ({ apiUrl }) => {
       <div className="flex max-h-[90vh] w-full max-w-2xl flex-col rounded-2xl border border-border bg-card shadow-md">
         <div className="flex items-center gap-2 border-border/60 border-b px-5 py-4">
           <FileText className="h-5 w-5 text-brand-500" />
-          <h2 className="font-bold text-base text-foreground">
-            Terms of Use
-          </h2>
+          <h2 className="font-bold text-base text-foreground">Terms of Use</h2>
         </div>
         <div className="flex-1 select-text overflow-y-auto px-5 py-4">
           <TermsMarkdown text={info.text} />

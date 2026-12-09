@@ -51,7 +51,8 @@ export const HistoryList: React.FC<HistoryListProps> = ({
         <History className="h-6 w-6 stroke-1 text-muted-foreground/60" />
         <span>No recordings yet</span>
         <span className="text-[12px] text-muted-foreground/60">
-          Audio recordings you generate are saved on your device and remain available when you reopen the app
+          Audio recordings you generate are saved on your device and remain
+          available when you reopen the app
         </span>
       </div>
     );

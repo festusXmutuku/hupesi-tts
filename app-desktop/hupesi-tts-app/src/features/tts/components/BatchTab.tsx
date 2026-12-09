@@ -319,7 +319,9 @@ export const BatchTab: React.FC<BatchTabProps> = ({
     setNotice(
       controller.signal.aborted
         ? { text: 'Stopped. Click "Continue" to generate the remaining items.' }
-        : { text: "Generation complete. Download files individually or download all (.zip)." }
+        : {
+            text: "Generation complete. Download files individually or download all (.zip).",
+          }
     );
   };
 
@@ -394,9 +396,7 @@ export const BatchTab: React.FC<BatchTabProps> = ({
           <div className="studio-section-heading flex items-center justify-between gap-2 border-border/60 border-b pb-3">
             <div className="flex items-center gap-2">
               <Layers className="h-5 w-5 text-brand-500" />
-              <h3 className="font-bold text-foreground text-sm">
-                Batch
-              </h3>
+              <h3 className="font-bold text-foreground text-sm">Batch</h3>
             </div>
             <div className="flex flex-wrap items-center justify-end gap-1">
               <input
@@ -445,12 +445,14 @@ export const BatchTab: React.FC<BatchTabProps> = ({
           </div>
 
           <p className="text-[12px] text-muted-foreground leading-relaxed">
-            Place markers like <code className="font-mono text-foreground">[P1]</code>,{" "}
-            <code className="font-mono text-foreground">[P2]</code>, etc. at the start
-            of a line. Each marker becomes{" "}
-            <strong className="text-foreground">a separate audio file</strong>, with
-            content continuing until the next marker. Emotion tags, pause tags like{" "}
-            <code className="font-mono">[pause 1s]</code>, and the pronunciation dictionary are supported.
+            Place markers like{" "}
+            <code className="font-mono text-foreground">[P1]</code>,{" "}
+            <code className="font-mono text-foreground">[P2]</code>, etc. at the
+            start of a line. Each marker becomes{" "}
+            <strong className="text-foreground">a separate audio file</strong>,
+            with content continuing until the next marker. Emotion tags, pause
+            tags like <code className="font-mono">[pause 1s]</code>, and the
+            pronunciation dictionary are supported.
           </p>
 
           <textarea
@@ -465,9 +467,7 @@ export const BatchTab: React.FC<BatchTabProps> = ({
           <div className="grid grid-cols-2 gap-2 text-xs">
             <LanguageSelect className="col-span-2" disabled={running} />
             <label className="col-span-2 space-y-1">
-              <span className="font-semibold text-foreground/90">
-                Voices
-              </span>
+              <span className="font-semibold text-foreground/90">Voices</span>
               <select
                 className="w-full rounded-lg border border-border/80 bg-background px-2.5 py-1.5 outline-none focus:border-brand-500"
                 disabled={running}
@@ -501,14 +501,14 @@ export const BatchTab: React.FC<BatchTabProps> = ({
               />
             </label>
             <label className="space-y-1">
-              <span className="font-semibold text-foreground/90">
-                Format
-              </span>
+              <span className="font-semibold text-foreground/90">Format</span>
               <select
                 className="w-full rounded-lg border border-border/80 bg-background px-2.5 py-1.5 outline-none focus:border-brand-500"
                 disabled={running || hasResults}
                 onChange={(e) => setFormat(e.target.value as Format)}
-                title={hasResults ? "Clear results to change the format" : undefined}
+                title={
+                  hasResults ? "Clear results to change the format" : undefined
+                }
                 value={format}
               >
                 <option value="wav">WAV (original quality)</option>
@@ -619,7 +619,8 @@ export const BatchTab: React.FC<BatchTabProps> = ({
 
           {!parsed.hasMarkers && items.length === 1 && (
             <p className="rounded-lg bg-amber-500/10 px-3 py-2 text-[12px] text-amber-700 dark:text-amber-300">
-              No [P1], [P2], ... markers found - the entire text will become one file.
+              No [P1], [P2], ... markers found - the entire text will become one
+              file.
             </p>
           )}
           {parsed.emptyMarkers > 0 && (
@@ -631,7 +632,8 @@ export const BatchTab: React.FC<BatchTabProps> = ({
           <div className="max-h-[60vh] min-h-[200px] flex-1 space-y-2 overflow-y-auto pr-1">
             {items.length === 0 && (
               <p className="py-10 text-center text-muted-foreground text-xs">
-                Enter text with [P1], [P2], ... markers or click "Sample file" to see an example.
+                Enter text with [P1], [P2], ... markers or click "Sample file"
+                to see an example.
               </p>
             )}
             {items.map((item, i) => (

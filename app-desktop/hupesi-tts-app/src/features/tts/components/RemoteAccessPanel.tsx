@@ -150,8 +150,7 @@ export const RemoteAccessPanel: React.FC<RemoteAccessPanelProps> = ({
           {info?.enabled && (
             <p className="text-[12px] text-muted-foreground leading-relaxed">
               After restart, Windows may ask for firewall permission the first
-              time: forose <span>Allow</span> on <span>Private</span>{" "}
-              networks.
+              time: forose <span>Allow</span> on <span>Private</span> networks.
             </p>
           )}
         </>
@@ -230,9 +229,9 @@ export const RemoteAccessPanel: React.FC<RemoteAccessPanelProps> = ({
             {otherIps.length > 0 && (
               <p className="text-muted-foreground leading-relaxed">
                 Other IPs on this machine:{" "}
-                <span className="font-mono">{otherIps.join(", ")}</span> —
-                these are often virtual adapters (VirtualBox, Hyper-V, VPN) and
-                may not be reachable from other devices.
+                <span className="font-mono">{otherIps.join(", ")}</span> — these
+                are often virtual adapters (VirtualBox, Hyper-V, VPN) and may
+                not be reachable from other devices.
               </p>
             )}
           </div>
@@ -261,8 +260,8 @@ export const RemoteAccessPanel: React.FC<RemoteAccessPanelProps> = ({
               </button>
             </div>
             <p className="text-muted-foreground leading-relaxed">
-              Send the key via <code className="font-mono">X-API-Key</code>{" "}
-              (or <code className="font-mono">Authorization: Bearer</code>).
+              Send the key via <code className="font-mono">X-API-Key</code> (or{" "}
+              <code className="font-mono">Authorization: Bearer</code>).
             </p>
           </div>
 

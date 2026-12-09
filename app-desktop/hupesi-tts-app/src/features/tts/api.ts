@@ -49,7 +49,7 @@ export interface SynthesisResult {
 
 const clean = (url: string) => url.replace(/\/+$/, "");
 
-export async function checkServerHealth(
+export function checkServerHealth(
   apiUrl: string,
   signal?: AbortSignal
 ): Promise<HealthResponse> {
@@ -88,7 +88,7 @@ async function fetchStartupJson<T>(
   }
 }
 
-export async function fetchVoices(
+export function fetchVoices(
   apiUrl: string,
   signal?: AbortSignal
 ): Promise<VoiceOption[]> {
@@ -476,7 +476,9 @@ export async function synthesizeConversation(
 
   if (!response.ok) {
     const errorText = await response.text();
-    throw new Error(`Error generating conversation: ${errorText || response.statusText}`);
+    throw new Error(
+      `Error generating conversation: ${errorText || response.statusText}`
+    );
   }
 
   const durationSec = Number.parseFloat(
@@ -558,7 +560,7 @@ export async function convertToMp3(
 
 export async function fetchModels(
   apiUrl: string
-): Promise<{ current: any; models: ModelOption[] }> {
+): Promise<{ current: { name?: string } | null; models: ModelOption[] }> {
   const cleanUrl = clean(apiUrl);
   const response = await fetch(`${cleanUrl}/api/models`, { method: "GET" });
   if (!response.ok) {
@@ -571,7 +573,7 @@ export async function switchModel(
   apiUrl: string,
   modelName: string,
   device = "auto"
-): Promise<{ status: string; current: any }> {
+): Promise<{ status: string; current: { name?: string } | null }> {
   const cleanUrl = clean(apiUrl);
   const response = await fetch(`${cleanUrl}/api/models/load`, {
     method: "POST",
@@ -776,7 +778,9 @@ export async function parseSrt(
     body: JSON.stringify({ srt }),
   });
   if (!response.ok) {
-    throw new Error(await detailOf(response, "Unable to read the subtitle file."));
+    throw new Error(
+      await detailOf(response, "Unable to read the subtitle file.")
+    );
   }
   const body = await response.json();
   return { cues: body.cues, durationSeconds: body.duration_seconds };
@@ -851,7 +855,10 @@ export async function fetchHistory(apiUrl: string): Promise<HistoryApiEntry[]> {
   });
   if (!response.ok) {
     throw new Error(
-      await detailOf(response, "Unable to load the list of generated recordings.")
+      await detailOf(
+        response,
+        "Unable to load the list of generated recordings."
+      )
     );
   }
   return (await response.json()).entries;
@@ -876,7 +883,10 @@ export async function fetchHistoryInfo(
   });
   if (!response.ok) {
     throw new Error(
-      await detailOf(response, "Unable to load the list of generated recordings.")
+      await detailOf(
+        response,
+        "Unable to load the list of generated recordings."
+      )
     );
   }
   return response.json();
@@ -934,7 +944,9 @@ export async function deleteHistory(apiUrl: string, id: string): Promise<void> {
   );
   // 404 = da bi xoa (vd. tu don khi vuot gioi han) -> coi nhu thanh cong.
   if (!response.ok && response.status !== 404) {
-    throw new Error(await detailOf(response, "Unable to delete this recording."));
+    throw new Error(
+      await detailOf(response, "Unable to delete this recording.")
+    );
   }
 }
 
@@ -956,7 +968,9 @@ export async function clearHistory(apiUrl: string): Promise<void> {
     method: "DELETE",
   });
   if (!response.ok) {
-    throw new Error(await detailOf(response, "Unable to delete the recordings."));
+    throw new Error(
+      await detailOf(response, "Unable to delete the recordings.")
+    );
   }
 }
 
@@ -1104,9 +1118,7 @@ export async function restartApp(apiUrl: string): Promise<void> {
     method: "POST",
   });
   if (!response.ok) {
-    throw new Error(
-      await detailOf(response, "No restart OK application.")
-    );
+    throw new Error(await detailOf(response, "No restart OK application."));
   }
 }
 

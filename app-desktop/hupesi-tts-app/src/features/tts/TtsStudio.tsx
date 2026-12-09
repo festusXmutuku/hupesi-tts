@@ -395,6 +395,9 @@ export const TtsStudio: React.FC = () => {
     setLoadingMessage("Connecting to the voice service...");
     setErrorMessage(null);
 
+    // Referenced to restart polling; startStartupPolling itself is stateless.
+    void connectionAttempt;
+
     return startStartupPolling({
       check: async (signal) => {
         const health = await checkServerHealth(settings.apiUrl, signal);
@@ -471,7 +474,7 @@ export const TtsStudio: React.FC = () => {
         setErrorMessage(willRetry ? null : message);
       },
     });
-  }, [settings.apiUrl, connectionAttempt]);
+  }, [settings.apiUrl, connectionAttempt, loadHistory]);
 
   // Custom voice has been saved on the server (see VoiceCloningTab) - just reload
   // the list and select it; no fake localStorage bookmark anymore.

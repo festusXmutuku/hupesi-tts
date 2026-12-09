@@ -164,8 +164,11 @@ export const ConversationTab: React.FC<ConversationTabProps> = ({
   const detectedSpeakers = useMemo(() => {
     const pattern = /^\s*(?:\[([^\]]+)\]|([^:]+))\s*:/gm;
     const speakers = new Set<string>();
-    let match: RegExpExecArray | null;
-    while ((match = pattern.exec(script)) !== null) {
+    for (;;) {
+      const match = pattern.exec(script);
+      if (match === null) {
+        break;
+      }
       const spk = (match[1] || match[2]).trim();
       if (spk) {
         speakers.add(spk);
@@ -289,8 +292,12 @@ export const ConversationTab: React.FC<ConversationTabProps> = ({
         mode: "conversation",
         format: "wav",
       });
-    } catch (err: any) {
-      setErrorMessage(err.message || "Error generating conversation audio.");
+    } catch (err) {
+      setErrorMessage(
+        err instanceof Error
+          ? err.message || "Error generating conversation audio."
+          : String(err)
+      );
     } finally {
       setIsGenerating(false);
     }
@@ -593,7 +600,9 @@ export const ConversationTab: React.FC<ConversationTabProps> = ({
               controls
               ref={audioRef}
               src={outputUrl}
-            />
+            >
+              <track kind="captions" label="Captions" srcLang="en" />
+            </audio>
 
             {/* Export Buttons */}
             <div className="flex items-center gap-2 pt-1">

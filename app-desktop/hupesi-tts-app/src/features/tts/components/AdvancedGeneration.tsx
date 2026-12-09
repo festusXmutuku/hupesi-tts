@@ -38,10 +38,12 @@ export const AdvancedGeneration: React.FC<AdvancedGenerationProps> = ({
             <InfoTip label="Emotion">
               <strong>How much the intonation varies.</strong>
               <span>
-                The VieNeu author recommends 0.7–0.8; 0.8 is the most stable default.
+                The VieNeu author recommends 0.7–0.8; 0.8 is the most stable
+                default.
               </span>
               <span>
-                Lower: more even, less expressive. Higher: more expressive, more likely to glitch.
+                Lower: more even, less expressive. Higher: more expressive, more
+                likely to glitch.
               </span>
               <span>Nano models do not use this parameter.</span>
             </InfoTip>
