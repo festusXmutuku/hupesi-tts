@@ -249,14 +249,11 @@ router = APIRouter()
 
 
 def require_this_machine(request: Request) -> None:
-    """Restrict sensitive settings changes to trusted UI access.
+    """Restrict sensitive settings + trigger changes to trusted local UI access.
 
-    When remote access is disabled, only the local app/UI may change settings.
-    When remote access is explicitly enabled, allow remote UI access as requested.
+    `RemoteAccessMiddleware` separately controls whether remote speech + docs are
+    enabled. It never elevates a foreign page + foreign Host to settings access.
     """
-    state = current()
-    if state.get("enabled"):
-        return
     host = (request.headers.get("host") or "").rsplit(":", 1)[0].strip("[]").lower()
     if host not in _LOCAL_HOSTNAMES:
         raise HTTPException(status_code=403, detail="This can only be changed from the app on this machine.")
