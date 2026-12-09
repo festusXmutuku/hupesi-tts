@@ -82,7 +82,7 @@ const NHAN_NOI_BAT = new Map([
 const TEN_CO_NGOAC = /^(.*?)\s*\((.*)\)\s*$/;
 const NGAN_NHAN = /\s+[·-]\s+/;
 
-/** "VieNeu-TTS v3 Turbo (INT8 CPU - Recommended)" -> title + tags inside parentheses. */
+/** Split a model title + tags inside parentheses. */
 function tachTen(name: string): { tags: string[]; title: string } {
   const match = name.match(TEN_CO_NGOAC);
   if (!match) {

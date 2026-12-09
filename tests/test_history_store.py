@@ -16,8 +16,8 @@ def client(tmp_path, monkeypatch):
         yield c
 
 
-def add(client, text="Xin chào", audio=b"RIFFdata", fmt="wav", subtitles=None, **extra):
-    data = {"text": text, "voice_id": "Minh Đức", "voice_name": "Minh Đức",
+def add(client, text="Hello", audio=b"RIFFdata", fmt="wav", subtitles=None, **extra):
+    data = {"text": text, "voice_id": "af_heart", "voice_name": "af_heart",
             "duration_seconds": "1.5", "format": fmt, "mode": "tts", **extra}
     if subtitles is not None:
         data["subtitles"] = subtitles
@@ -28,7 +28,7 @@ def test_add_list_get_audio_survives_restart(client):
     r = add(client)
     assert r.status_code == 200
     e = r.json()
-    assert e["text"] == "Xin chào" and e["duration_seconds"] == 1.5
+    assert e["text"] == "Hello" and e["duration_seconds"] == 1.5
     assert client.get(e["audio_url"]).content == b"RIFFdata"
     # "Khởi động lại": đọc lại từ đĩa qua một client mới.
     app = FastAPI()
@@ -135,7 +135,7 @@ def test_friendly_file_names(client, tmp_path):
     names = sorted(p.name for p in (tmp_path / "history").iterdir() if p.name != "index.json")
     assert len(names) == 2
     stem = names[0].rsplit(".", 1)[0]
-    assert stem.endswith(f"_Minh Đức_{e['id'][:8]}")
+    assert stem.endswith(f"_af_heart_{e['id'][:8]}")
     assert {n.rsplit(".", 1)[1] for n in names} == {"srt", "wav"}
     assert client.get(e["audio_url"]).content == b"RIFFdata"
 

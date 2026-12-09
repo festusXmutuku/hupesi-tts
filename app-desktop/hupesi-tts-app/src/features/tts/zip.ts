@@ -2,7 +2,7 @@
 // Tao file .zip ngay in trinh duyet, khong them thu vien.
 //
 // Chi dung phuong thuc "store" (khong nen): WAV/MP3 gan nhu khong nen them duoc,
-// nen nen chi ton CPU. Ten file UTF-8 (co bit 11) de giu dau tieng Viet khi mo
+// PNG files are small; no compression needed. Store filenames in UTF-8 for international characters.
 // bang Windows Explorer / 7-Zip. Gioi han zip thuong (khong ZIP64): < 4 GB.
 
 export interface ZipEntry {

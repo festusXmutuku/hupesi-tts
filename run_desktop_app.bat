@@ -4,7 +4,7 @@ title Hupesi TTS - Desktop App
 cd /d "%~dp0"
 
 echo ================================================================
-echo       Hupesi TTS - Desktop App (PyWebView + VieNeu-TTS)
+echo       Hupesi TTS - Desktop App
 echo ================================================================
 echo.
 

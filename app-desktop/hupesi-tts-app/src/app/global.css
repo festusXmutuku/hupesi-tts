@@ -1,10 +1,7 @@
 @import "tailwindcss";
-/* Inter is bundled with the app (includes Vietnamese glyphs) - the desktop app must work offline,
-   so it must not depend on Google Fonts. */
+/* Inter is bundled for offline English + other-language rendering; no cloud fonts. */
 @import "@fontsource-variable/inter";
-/* Be Vietnam Pro for headings: balanced, clear Vietnamese diacritics; also bundled offline. */
-@import "@fontsource/be-vietnam-pro/600.css";
-@import "@fontsource/be-vietnam-pro/700.css";
+
 @import "./settings.css";
 @import "./dictionary.css";
 
@@ -18,7 +15,7 @@
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.4;
   --font-sans: "Inter Variable", "Segoe UI", system-ui, sans-serif;
-  --font-heading: "Be Vietnam Pro", "Inter Variable", "Segoe UI", sans-serif;
+  --font-heading: "Inter Variable", "Segoe UI", sans-serif;
   --color-brand-50: #f0fdfa;
   --color-brand-100: #ccfbf1;
   --color-brand-200: #99f6e4;
@@ -1320,8 +1317,7 @@
   padding-block: 4px;
 }
 
-/* Bold, high-contrast colors (2026-10-22): dark teal sidebar, colored player and voice list,
-   Be Vietnam Pro headings. Visual changes only, no layout changes. */
+/* Bold, high-contrast colors: dark teal sidebar + colored player + voice list. */
 .studio-header h1,
 .studio-editor-heading h2,
 .studio-body :where(h2, h3) {

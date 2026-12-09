@@ -246,7 +246,7 @@ export const BatchTab: React.FC<BatchTabProps> = ({
     }
   };
 
-  // Sample file: UTF-8 BOM + CRLF line endings so older Windows Notepad opens Vietnamese
+  // Sample file: UTF-8 BOM + CRLF line endings for older Windows Notepad.
   // accents and line breaks correctly. TextDecoder strips the BOM when reading it back.
   const handleDownloadTemplate = () => {
     const content = `\uFEFF${sample.replace(/\n/g, "\r\n")}\r\n`;

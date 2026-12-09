@@ -35,7 +35,7 @@ default `http://127.0.0.1:8001`. See [.env.example](.env.example).
   local disk persistence; size + cleanup.
 - **Settings:** active model + downloads, GPU, voice + playback + saving,
   dictionary + server + remote access + updates; light + dark.
-- **About & Credits:** Hupesi TTS, Festus Mutuku, VieNeu-TTS, Supertonic 3,
+- **About & Credits:** Hupesi TTS, Festus Mutuku, Supertonic 3,
   Kokoro-82M, licenses, usage warnings, source + contact links.
 
 ## Branding + copy rules

@@ -325,9 +325,8 @@ export const VoiceCloningTab: React.FC<VoiceCloningTabProps> = ({
           The current model does not support voice cloning
         </h3>
         <p className="text-muted-foreground text-xs leading-relaxed">
-          Foreign-language models only provide preset voices. To clone your own
-          voice, open <strong>Settings → Models</strong> and switch to{" "}
-          <strong>VieNeu-TTS v3 Turbo</strong>.
+          The currently available English + other-language models provide preset voices
+          only. Voice cloning isn’t supported by an installed model.
         </p>
       </div>
     );

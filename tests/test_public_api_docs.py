@@ -69,7 +69,7 @@ def test_conversation_mp3_fallback_reports_actual_wav_type(monkeypatch):
 
     monkeypatch.setattr(ws, "_open_output", no_mp3)
     response = TestClient(ws.app).post("/api/tts/conversation", json={
-        "turns": [{"speaker": "MC", "text": "Xin chào"}], "format": "mp3",
+        "turns": [{"speaker": "MC", "text": "Hello there"}], "format": "mp3",
     })
     assert response.status_code == 200
     assert response.content.startswith(b"RIFF")

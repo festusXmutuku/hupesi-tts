@@ -30,8 +30,7 @@ cd ../..
 uv run python -m apps.desktop_app
 ```
 
-On the first run, the app downloads about 312 MB of models to `models/hf_cache`.
-To download them in advance: `uv run python scripts/fetch_models.py`.
+On the first run, the app may download model files to the local cache; see **Settings → Models** in the app for current sizes.
 
 When working on the UI, run `npm run dev` inside `app-desktop/hupesi-tts-app`
 (port 1420) alongside the backend to see changes immediately.
@@ -45,7 +44,7 @@ components.
 | Directory | Contents |
 |---|---|
 | `apps/` | FastAPI server (`web_stream.py`), desktop window (`desktop_app.py`), model management, Supertonic, Kokoro |
-| `src/vieneu/` | VieNeu-TTS v3 Turbo / Nano engine (from upstream VieNeu-TTS) |
+| `src/vieneu/` | Engine components from upstream (attribution preserved) |
 | `src/vieneu_utils/` | Text normalization, sentence splitting, subtitles, pause tags, pronunciation dictionary |
 | `app-desktop/hupesi-tts-app/` | React UI |
 | `scripts/` | Packaging and release (PyInstaller, Inno Setup, .deb, .dmg) |
@@ -86,7 +85,7 @@ network connection.
   `include_in_schema=False`. Public endpoints must also update
   `docs/hupesi-tts.md`.
 - **Commits:** use forms such as `feat: ...`, `fix: ...`, `docs: ...`, with a
-  short description in Vietnamese or English.
+  short description in English or Vietnamese where helpful.
 
 ## Pull requests
 

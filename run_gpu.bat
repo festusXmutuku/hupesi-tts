@@ -1,13 +1,12 @@
 @echo off
 setlocal enabledelayedexpansion
-title Hupesi TTS - Ban GPU (NVIDIA CUDA)
+title Hupesi TTS - GPU
 cd /d "%~dp0"
 
 echo ================================================================
-echo         Hupesi TTS - BAN GPU (NVIDIA CUDA)
-echo         Tac gia: Festus Mutuku (https://github.com/festusXmutuku)
-echo         Phat trien dua tren: VieNeu-TTS (Pham Nguyen Ngoc Bao)
+echo         Hupesi TTS - GPU (NVIDIA CUDA)
 echo ================================================================
+echo.
 echo.
 echo  [Ban nay danh cho may CO CARD NVIDIA]
 echo    * Chay v3 Turbo bang PyTorch/CUDA thay vi ONNX tren CPU

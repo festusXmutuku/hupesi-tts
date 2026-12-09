@@ -3,7 +3,7 @@ import { useId } from "react";
 import { useModelCaps } from "../model-caps";
 import { InfoTip } from "./InfoTip";
 
-// Default temperature from the VieNeu author for v3 models (original VieNeu-TTS Gradio app).
+// Default temperature recommended for current multilingual models.
 export const DEFAULT_TEMPERATURE = 0.8;
 
 interface AdvancedGenerationProps {
@@ -38,7 +38,7 @@ export const AdvancedGeneration: React.FC<AdvancedGenerationProps> = ({
             <InfoTip label="Emotion">
               <strong>How much the intonation varies.</strong>
               <span>
-                The VieNeu author recommends 0.7–0.8; 0.8 is the most stable
+                A recommended stable setting is 0.7–0.8; 0.8 is the most stable
                 default.
               </span>
               <span>

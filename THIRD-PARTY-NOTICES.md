@@ -1,8 +1,8 @@
 # Third-Party Notices - Hupesi TTS
 
 Hupesi TTS uses the open-source components listed below. Each component
-retains its original copyright and license. Attribution for VieNeu-TTS and for
-components downloaded only when the user opts in (GPU support, optional models)
+retains its original copyright and license. Attribution for components
+downloaded only when the user opts in (GPU support, optional models)
 is provided in the `NOTICE` file.
 
 ## LGPL libraries
@@ -21,7 +21,7 @@ with compatible alternatives.
 The full LGPL-2.1 text is included in the installation directory in
 `_internal/_soundfile_data/COPYING` (Windows builds).
 
-## Bundled AI models
+## Bundled components
 
 | Model | License | Source |
 |---|---|---|
@@ -32,7 +32,7 @@ The full LGPL-2.1 text is included in the installation directory in
 
 | Model | License | Source |
 |---|---|---|
-| Supertonic 3 (Supertone Inc.) - foreign-language voices for 31 languages, downloaded when you click Download in Models. The license `LICENSE` file is downloaded with the model. The license includes usage restrictions (no impersonation without consent, fraud, harmful misinformation, unlabeled machine-generated content, etc.) that apply to all users. | OpenRAIL-M ([LICENSE](https://huggingface.co/supertone-oss-archive/supertonic-3/blob/main/LICENSE)) | https://huggingface.co/supertone-oss-archive/supertonic-3 (sample code, MIT: https://github.com/supertone-oss-archive/supertonic, [LICENSE](https://github.com/supertone-oss-archive/supertonic/blob/main/LICENSE)) |
+| Supertonic 3 (Supertone Inc.) - multilingual voices for 30 languages, downloaded when you click Download in Models. The license `LICENSE` file is downloaded with the model. The license includes usage restrictions (no impersonation without consent, fraud, harmful misinformation, unlabeled machine-generated content, etc.) that apply to all users. | OpenRAIL-M ([LICENSE](https://huggingface.co/supertone-oss-archive/supertonic-3/blob/main/LICENSE)) | https://huggingface.co/supertone-oss-archive/supertonic-3 (sample code, MIT: https://github.com/supertone-oss-archive/supertonic, [LICENSE](https://github.com/supertone-oss-archive/supertonic/blob/main/LICENSE)) |
 | Kokoro-82M (hexgrad) - foreign-language voices for 8 language groups, downloaded when you click Download in Models (CPU uses the ONNX export; GPU uses the original PyTorch weights) | Apache-2.0 | https://huggingface.co/hexgrad/Kokoro-82M, https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX |
 
 ## Kokoro: model runner code and phonemizer
@@ -52,5 +52,5 @@ Apache-2.0, ISC, PSF, MPL-2.0, and SIL Open Font License 1.1, including:
 Python, NumPy, SciPy, ONNX Runtime, Hugging Face Hub, FastAPI, Uvicorn,
 pywebview, pythonnet, OpenSSL, PyInstaller (bootloader under GPL-2.0 with an
 exception allowing distribution), React, Radix UI, Lucide, Tailwind CSS, and the
-Inter and Be Vietnam Pro fonts. Copyright belongs to the authors of each
+Inter font. Copyright belongs to the authors of each
 library.

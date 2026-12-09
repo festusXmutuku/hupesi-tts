@@ -10,7 +10,7 @@ export interface HealthResponse {
   backend?: string;
   device?: string;
   engine: string;
-  /** Languages the model can read (Supertonic/Kokoro); empty for VieNeu. */
+  /** Languages the model can read (Supertonic/Kokoro). */
   languages?: LanguageOption[];
   /** Status message shown on the loading screen. */
   message?: string;
@@ -31,7 +31,7 @@ export interface LanguageOption {
 }
 
 // Language selected by the user for multilingual models (Supertonic/Kokoro). Sent with
-// each synthesis request; null = let the server auto-detect from text. VieNeu ignores this.
+// Each synthesis request; null lets supported multilingual models auto-detect text.
 // Set via ModelCapsProvider (model-caps.tsx) so it doesn't need to be passed through every tab.
 let requestLanguage: string | null = null;
 
@@ -200,7 +200,7 @@ async function pronunciationRequest<T>(
     headers: { "Content-Type": "application/json", Accept: "application/json" },
   });
   if (!res.ok) {
-    // FastAPI returns {"detail": "..."}: 400 = data error (Vietnamese message), 422 = invalid type.
+    // FastAPI returns `{"detail": ...}`: 400 = data error, 422 = invalid type.
     let detail = res.statusText;
     try {
       const body = await res.json();

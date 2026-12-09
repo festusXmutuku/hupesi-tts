@@ -1,9 +1,8 @@
 """
-Supertonic 3 (Supertone, OpenRAIL-M model): multilingual TTS for 31 languages, running on CPU via ONNX.
+multilingual TTS for 30 languages, running on CPU via ONNX.
 
-Intended for non-Vietnamese voices; Vietnamese should still use VieNeu (Supertonic reads Vietnamese
-slowly and does not normalize numbers/abbreviations well). The model reads Unicode characters directly,
-so it needs no phonemizer - no espeak, no GPL - and only requires `onnxruntime` + `numpy` which the app
+Intended for the supported languages; Vietnamese is not supported by this model. The model reads Unicode
+characters directly, so it needs no phonemizer - no espeak, no GPL - and only requires `onnxruntime` + `numpy`
 already has.
 
 Inference flow (following Supertone's MIT sample code, `py/helper.py`): normalize text -> character IDs
@@ -11,9 +10,9 @@ via `unicode_indexer.json` -> `duration_predictor` estimates duration -> `text_e
 `vector_estimator` over `steps` iterations from random noise -> `vocoder` produces audio.
 Noise comes from `np.random`, so `web_stream`'s `_tts_infer(seed=...)` can produce deterministic results.
 
-Implements the same engine interface that web_stream uses for VieNeu (`infer`, `infer_stream`, voice
+Implements the same engine interface that web_stream uses (`infer`, `infer_stream`, voice
 listing, `sample_rate`) and intentionally does NOT provide `add_voice`: Supertonic does not support voice
-cloning, so `POST /api/voices/custom` returns 400 automatically.
+cloning, so creating a custom voice returns 400 automatically.
 """
 
 from __future__ import annotations
@@ -28,7 +27,7 @@ import numpy as np
 
 # Languages supported by the model (from the model README). Order = display order in the UI.
 LANGUAGES: Dict[str, str] = {
-    "en": "English", "vi": "Vietnamese", "ja": "Japanese", "ko": "Korean",
+"en": "English", "ja": "Japanese", "ko": "Korean",
     "fr": "French", "de": "German", "es": "Spanish", "pt": "Portuguese",
     "it": "Italian", "ru": "Russian", "id": "Indonesian", "hi": "Hindi",
     "ar": "Arabic", "tr": "Turkish", "nl": "Dutch", "pl": "Polish",
@@ -40,7 +39,6 @@ LANGUAGES: Dict[str, str] = {
 # Voice preview sample text per language (play button in the voice list).
 PREVIEW_TEXTS: Dict[str, str] = {
     "en": "Hello, this is a sample voice from Hupesi TTS. Have a wonderful day.",
-    "vi": "Xin ch\u00e0o, \u0111\u00e2y l\u00e0 gi\u1ecdng \u0111\u1ecdc m\u1eabu c\u1ee7a Hupesi TTS. Ch\u00fac b\u1ea1n m\u1ed9t ng\u00e0y t\u1ed1t l\u00e0nh.",
     "ja": "\u3053\u3093\u306b\u3061\u306f\u3002Hupesi TTS\u306e\u30b5\u30f3\u30d7\u30eb\u97f3\u58f0\u3067\u3059\u3002\u7d20\u6575\u306a\u4e00\u65e5\u3092\u304a\u904e\u3054\u3057\u304f\u3060\u3055\u3044\u3002",
     "ko": "\uc548\ub155\ud558\uc138\uc694. Hupesi TTS\uc758 \uc0d8\ud50c \uc74c\uc131\uc785\ub2c8\ub2e4. \uc88b\uc740 \ud558\ub8e8 \ubcf4\ub0b4\uc138\uc694.",
     "fr": "Bonjour, ceci est une voix d'exemple de Hupesi TTS. Passez une excellente journ\u00e9e.",
@@ -83,14 +81,10 @@ MODEL_FILES: Tuple[str, ...] = (
     "LICENSE", "README.md", "config.json",
 )
 
-# Supertonic tags are <laugh>, <breath>, <sigh> (inserted directly by the UI, kept as-is). The app's
-# legacy bracket tags are also accepted: [cuoi] -> <laugh>, [tho dai] -> <sigh>, [lay hoi] -> <breath>;
-# other bracket tags are removed, because Supertonic normalization turns "[" "]" into spaces and would
-# read them out loud.
-_EMOTION_TAGS = {"c\u01b0\u1eddi": "<laugh>", "th\u1edf d\u00e0i": "<sigh>", "l\u1ea5y h\u01a1i": "<breath>"}
+# Supertonic tags are <laugh>, <breath>, <sigh> (inserted directly by the UI, kept as-is). Other bracket
+# tags are removed, because Supertonic normalization turns "[" "]" into spaces and would read them aloud.
+_EMOTION_TAGS = {}
 _BRACKET_TAG = re.compile(r"\[([^\]]*)\]")
-_VI_LETTERS = re.compile(
-    r"[\u0103\u00e2\u0111\u00ea\u00f4\u01a1\u01b0\u00e0\u1ea3\u00e3\u00e1\u1ea1\u1eb1\u1eb3\u1eb5\u1eaf\u1eb7\u1ea7\u1ea9\u1eab\u1ea5\u1ead\u00e8\u1ebb\u1ebd\u00e9\u1eb9\u1ec1\u1ec3\u1ec5\u1ebf\u1ec7\u00ec\u1ec9\u0129\u00ed\u1ecb\u00f2\u1ecf\u00f5\u00f3\u1ecd\u1ed3\u1ed5\u1ed7\u1ed1\u1ed9\u1edd\u1edf\u1ee1\u1edb\u1ee3\u00f9\u1ee7\u0169\u00fa\u1ee5\u1eeb\u1eed\u1eef\u1ee9\u1ef1\u1ef3\u1ef7\u1ef9\u00fd\u1ef5]", re.IGNORECASE)
 _KANA = re.compile(r"[\u3040-\u30ff]")
 _HANGUL = re.compile(r"[\uac00-\ud7af\u1100-\u11ff]")
 
@@ -113,8 +107,6 @@ _SENTENCES = re.compile(
 
 def detect_language(text: str) -> str:
     """Guess language when the caller does not specify one: sufficient for common app use cases."""
-    if _VI_LETTERS.search(text):
-        return "vi"
     if _KANA.search(text):
         return "ja"
     if _HANGUL.search(text):
@@ -213,7 +205,7 @@ class SupertonicTTS:
             return np.asarray(data[key]["data"], dtype=np.float32).reshape(1, dims[1], dims[2])
         return arr("style_ttl"), arr("style_dp")
 
-    # --- voice listing (same interface as the VieNeu engine) --------------------
+    # --- voice listing ----------------------------------------------------
     def list_preset_voices(self) -> List[tuple]:
         return [(f"{'Female' if v[0] == 'F' else 'Male'} {v[1]} ({v})", v) for v in VOICES]
 
@@ -271,14 +263,14 @@ class SupertonicTTS:
 
     def infer_stream(self, text: str, voice: Optional[str] = None, lang: Optional[str] = None,
                      speed: float = DEFAULT_SPEED, **_) -> Iterator[np.ndarray]:
-        """Synthesize each chunk and yield it immediately (no frame-level streaming like VieNeu Turbo)."""
+        """Synthesize each chunk and yield it immediately."""
         silence = np.zeros(int(self.sample_rate * CHUNK_SILENCE_S), dtype=np.float32)
         for i, wav in enumerate(self._chunks(text, voice, lang, speed)):
             yield np.concatenate([silence, wav]) if i else wav
 
     def infer(self, text: str, voice: Optional[str] = None, lang: Optional[str] = None,
               speed: float = DEFAULT_SPEED, **_) -> np.ndarray:
-        """Synthesize the full text. ``temperature`` and VieNeu-specific parameters are ignored."""
+        """Synthesize the full text. ``temperature`` is ignored."""
         parts = list(self.infer_stream(text, voice=voice, lang=lang, speed=speed))
         return np.concatenate(parts) if parts else np.zeros(0, dtype=np.float32)
 

@@ -1,13 +1,12 @@
 @echo off
 setlocal enabledelayedexpansion
-title Hupesi TTS - Dung ung dung
+title Hupesi TTS - Stop
 cd /d "%~dp0"
 
 echo ================================================================
-echo         Hupesi TTS - Free Vietnamese Text-to-Speech
-echo         Tac gia: Festus Mutuku (https://github.com/festusXmutuku)
-echo         Phat trien dua tren: VieNeu-TTS (Pham Nguyen Ngoc Bao)
+echo         Hupesi TTS - Stop application
 echo ================================================================
+echo.
 echo.
 echo [+] Dang tim va dong cac tien trinh Hupesi TTS dang chay...
 echo.

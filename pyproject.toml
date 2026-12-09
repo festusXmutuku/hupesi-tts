@@ -29,7 +29,7 @@ url = "https://pypi.org/simple"
 [project]
 name = "vieneu"
 version = "3.3.0"
-description = "Advanced on-device Vietnamese TTS with instant voice cloning"
+description = "Advanced on-device multilingual text-to-speech"
 readme = "README.md"
 license = { file = "LICENSE" }
 classifiers = [

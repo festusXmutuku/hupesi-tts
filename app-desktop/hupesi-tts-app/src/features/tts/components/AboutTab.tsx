@@ -29,7 +29,7 @@ export const AboutTab: React.FC<AboutTabProps> = ({
   apiUrl,
   onUpdateChecked,
   update,
-  engineName = "VieNeu-TTS v3 Turbo",
+  engineName = "Kokoro-82M (Multilingual)",
   sampleRate = 48_000,
 }) => {
   return (
@@ -54,7 +54,7 @@ export const AboutTab: React.FC<AboutTabProps> = ({
                 </span>
               </div>
               <p className="mt-1.5 max-w-2xl text-muted-foreground text-sm leading-relaxed">
-                Offline, private Hupesi TTS. Convert Vietnamese + 30+ supported
+                Offline, private Hupesi TTS. Convert English + other supported
                 languages into natural speech, clone permitted voices, dub
                 subtitles, make podcasts, and generate batch audio.
               </p>
@@ -173,7 +173,7 @@ export const AboutTab: React.FC<AboutTabProps> = ({
         </ul>
         <p className="mt-3 border-amber-500/30 border-t pt-2 text-muted-foreground text-xs leading-relaxed">
           Users are responsible for the content they create. The authors of
-          Hupesi TTS, VieNeu-TTS, Supertone, and Kokoro are not responsible for
+          Hupesi TTS and third-party model providers are not responsible for
           misuse.
         </p>
       </div>
@@ -182,13 +182,11 @@ export const AboutTab: React.FC<AboutTabProps> = ({
       <div className="space-y-3 rounded-xl border border-border/80 bg-card p-5 shadow-xs">
         <p className="text-foreground/90 text-sm leading-relaxed">
           <strong>Hupesi TTS</strong> is developed by{" "}
-          <strong>Festus Mutuku</strong>, based on <strong>VieNeu-TTS</strong>{" "}
-          by <strong>Phạm Nguyễn Ngọc Bảo</strong> (Vietnamese voices).
-          Non-Vietnamese voices use <strong>Supertonic 3</strong> by{" "}
-          <strong>Supertone Inc.</strong> and <strong>Kokoro-82M</strong> by{" "}
-          <strong>hexgrad</strong>, downloaded separately when selected. This is
-          an independent application and is not an official product of
-          VieNeu-TTS, Supertone, or Kokoro.
+          <strong>Festus Mutuku</strong>. Additional voices use{" "}
+          <strong>Supertonic 3</strong> by <strong>Supertone Inc.</strong> and{" "}
+          <strong>Kokoro-82M</strong> by <strong>hexgrad</strong>, downloaded
+          separately when selected. This is an independent application and is not
+          an official product of third-party model authors.
         </p>
 
         {/* Clearly identify the owner of each source repository. */}
@@ -219,33 +217,7 @@ export const AboutTab: React.FC<AboutTabProps> = ({
             </a>
           </div>
 
-          <div className="flex flex-wrap items-baseline gap-2 text-xs">
-            <span className="w-28 shrink-0 text-muted-foreground">
-              VieNeu-TTS (upstream)
-            </span>
-            <a
-              className="inline-flex items-center gap-1 font-bold text-brand-600 hover:underline dark:text-brand-400"
-              href="https://github.com/pnnbao97/VieNeu-TTS"
-              rel="noreferrer"
-              target="_blank"
-            >
-              <Code2 className="h-3.5 w-3.5" />
-              <span>pnnbao97/VieNeu-TTS</span>
-              <ExternalLink className="h-3 w-3 opacity-70" />
-            </a>
-            <a
-              className="inline-flex items-center gap-1 font-bold text-amber-600 hover:underline dark:text-amber-400"
-              href="https://huggingface.co/pnnbao-ump/VieNeu-TTS"
-              rel="noreferrer"
-              target="_blank"
-            >
-              <span>Hugging Face</span>
-              <ExternalLink className="h-3 w-3 opacity-70" />
-            </a>
-          </div>
-
-          <div className="flex flex-wrap items-baseline gap-2 text-xs">
-            <span className="w-28 shrink-0 text-muted-foreground">
+          <span className="w-28 shrink-0 text-muted-foreground">
               Supertonic 3
             </span>
             <a
@@ -297,10 +269,7 @@ export const AboutTab: React.FC<AboutTabProps> = ({
 
         {/* Apache 2.0 requires license notices in distributed releases (LICENSE/NOTICE files), not full display in the UI. */}
         <p className="border-border/50 border-t pt-1 text-[12px] text-muted-foreground">
-          App: open source, Apache 2.0 · VieNeu-TTS: Apache 2.0 · Supertonic 3:
-          OpenRAIL-M (prohibits impersonation, fraud, and undisclosed AI
-          content) · Kokoro-82M: Apache 2.0 (optional Kokoro phonemizer
-          downloads include GPL-3.0 components, not included in the installer).
+          App: open source, Apache 2.0. Supertonic 3: OpenRAIL-M (prohibits impersonation, fraud, and undisclosed AI content). Kokoro-82M: Apache 2.0 (optional phonemizer downloads may include GPL-3.0 components, not included in the installer).
         </p>
       </div>
 

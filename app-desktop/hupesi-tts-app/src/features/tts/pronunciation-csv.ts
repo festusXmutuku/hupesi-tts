@@ -50,7 +50,7 @@ const SPACES = /\s+/g;
 const escapeCell = (value: string) =>
   NEEDS_QUOTE.test(value) ? `"${value.replace(QUOTE, '""')}"` : value;
 
-/** CSV with BOM + CRLF so Excel opens Vietnamese text correctly. */
+/** CSV with UTF-8 BOM + CRLF for broader spreadsheet compatibility. */
 export function toCsv(rows: string[][]): string {
   return `${BOM}${rows.map((r) => r.map(escapeCell).join(",")).join("\r\n")}\r\n`;
 }
@@ -62,7 +62,7 @@ export function dictionaryToCsv(entries: PronunciationEntry[]): string {
   ]);
 }
 
-/** Vietnamese/European Excel saves CSV with semicolons; detect from the first line. */
+/** Vietnamese/European Excel-style CSV uses semicolons; detect from the first line. */
 function detectDelimiter(text: string): string {
   const firstLine = text.split(LINE_BREAK, 1)[0] ?? "";
   const count = (ch: string) => firstLine.split(ch).length - 1;

@@ -1,4 +1,4 @@
-import { Laugh, Megaphone, Pause, Sparkles, Wind } from "lucide-react";
+import { Laugh, Pause, Sparkles, Wind } from "lucide-react";
 import type React from "react";
 import { useModelCaps } from "../model-caps";
 
@@ -7,33 +7,15 @@ interface EmotionBarProps {
   onInsertTag: (tag: string) => void;
 }
 
+// Supertonic multilingual emotion tags; Kokoro hides emotion + keeps pause.
 const EMOTIONS = [
   {
-    tag: "[c\u01b0\u1eddi]",
+    tag: "<laugh>",
     label: "Laugh",
     icon: Laugh,
     color:
       "text-amber-800 dark:text-amber-400 hover:bg-amber-500/25 border-amber-500/45 hover:border-amber-500/70 bg-amber-500/15",
   },
-  {
-    tag: "[h\u1eafng gi\u1ecdng]",
-    label: "Throat clear",
-    icon: Megaphone,
-    color:
-      "text-purple-800 dark:text-purple-300 hover:bg-purple-500/25 border-purple-500/45 hover:border-purple-500/70 bg-purple-500/15",
-  },
-  {
-    tag: "[th\u1edf d\u00e0i]",
-    label: "Sigh",
-    icon: Wind,
-    color:
-      "text-sky-800 dark:text-sky-300 hover:bg-sky-500/25 border-sky-500/45 hover:border-sky-500/70 bg-sky-500/15",
-  },
-];
-
-// Supertonic (multilingual model) tags: inserted as-is, the server keeps them unchanged.
-const SUPERTONIC_EMOTIONS = [
-  { ...EMOTIONS[0], tag: "<laugh>" },
   {
     tag: "<breath>",
     label: "Breath",
@@ -41,23 +23,24 @@ const SUPERTONIC_EMOTIONS = [
     color:
       "text-emerald-800 dark:text-emerald-300 hover:bg-emerald-500/25 border-emerald-500/45 hover:border-emerald-500/70 bg-emerald-500/15",
   },
-  { ...EMOTIONS[2], tag: "<sigh>" },
+  {
+    tag: "<sigh>",
+    label: "Sigh",
+    icon: Wind,
+    color:
+      "text-sky-800 dark:text-sky-300 hover:bg-sky-500/25 border-sky-500/45 hover:border-sky-500/70 bg-sky-500/15",
+  },
 ];
 
-const PAUSE_TAG = "[ngh\u1ec9 1s]";
+const PAUSE_TAG = "[pause 1s]";
 
 export const EmotionBar: React.FC<EmotionBarProps> = ({
   onInsertTag,
   disabled,
 }) => {
-  // Multilingual models (Supertonic) use their own tags: <laugh> <breath> <sigh>.
-  const { languages, supportsEmotions } = useModelCaps();
-  const multilingual = languages.length > 0;
-  // Kokoro has no emotion tags: only the pause button remains.
-  let emotions = multilingual ? SUPERTONIC_EMOTIONS : EMOTIONS;
-  if (!supportsEmotions) {
-    emotions = [];
-  }
+  const { supportsEmotions } = useModelCaps();
+  const emotions = supportsEmotions ? EMOTIONS : [];
+
   return (
     <div className="flex flex-wrap items-center justify-between gap-1.5 rounded-lg border border-border/60 bg-secondary/25 px-2.5 py-1 sm:py-1.5">
       <div className="flex items-center gap-1.5 font-medium text-foreground/90 text-xs sm:text-[13px]">
@@ -86,13 +69,11 @@ export const EmotionBar: React.FC<EmotionBarProps> = ({
             </code>
           </button>
         ))}
-        {/* Pause tag: the server splits text at the tag and inserts the specified silence.
-            Works with all models, not just v3 Turbo. Edit the duration after inserting. */}
         <button
           className={`inline-flex select-none items-center gap-1.5 rounded-md border border-slate-500/45 bg-slate-500/15 px-2.5 py-1 font-semibold text-slate-600 text-xs shadow-xs transition-all hover:border-slate-500/70 hover:bg-slate-500/25 active:scale-95 sm:text-[13px] dark:text-slate-300 ${disabled ? "cursor-not-allowed opacity-40" : "cursor-pointer"}`}
           disabled={disabled}
           onClick={() => onInsertTag(PAUSE_TAG)}
-          title={`Insert a pause. Edit the duration in the tag: ${PAUSE_TAG.replace("1s", "2s")}, [ngh\u1ec9 0.5s], [ngh\u1ec9 500ms] - max 10 seconds.`}
+          title={`Insert a pause. Edit the duration in the tag: ${PAUSE_TAG.replace("1s", "2s")}, [pause 0.5s], [pause 500ms] - max 10 seconds.`}
           type="button"
         >
           <Pause className="h-3.5 w-3.5" />

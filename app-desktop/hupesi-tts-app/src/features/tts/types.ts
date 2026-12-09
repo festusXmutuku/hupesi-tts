@@ -1,12 +1,12 @@
 export interface VoiceOption {
   avatar?: string;
   description?: string;
-  /** Voice selected by the VieNeu author (shown at the top of the list). */
+  /** Featured voice shown at the top of the list. */
   featured?: boolean;
   gender?: "male" | "female" | "neutral";
   id: string;
   isCloned?: boolean;
-  /** Language the voice was trained for (Kokoro: "en", "fr", etc.); not available for VieNeu/Supertonic. */
+  /** Language the voice was trained for (Kokoro: `en`, `fr`, etc.); not available for Supertonic. */
   language?: string;
   name: string;
   region?: "North" | "South" | "Central" | "Standard" | null;

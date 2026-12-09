@@ -30,7 +30,7 @@ const SAMPLE_SCRIPTS = [
   {
     title: "AI Podcast Interview",
     script: `[Host]: [clears throat] Welcome back to the Hupesi Technology Podcast! Today we're joined by an AI expert.
-[Guest]: Hello, Host, and hello to all our listeners. [laughs] I'm excited to share more about VieNeu-TTS v3 Turbo voice technology.
+[Guest]: Hello, Host, and hello to all our listeners. [laughs] I'm excited to share more about Hupesi TTS.
 [Host]: Could you tell us about the biggest breakthrough in this version?
 [Guest]: It's the ability to run in real time on a regular CPU and clone a voice in just a few seconds!`,
   },

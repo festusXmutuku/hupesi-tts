@@ -12,8 +12,7 @@ interface ModelCaps {
   /** Display name of the selected language shown on voice cards ("English"). */
   languageName: string;
   languages: LanguageOption[];
-  /** Whether Vietnamese can be read (VieNeu, Supertonic: yes; Kokoro: no). The
-   * pronunciation dictionary follows Vietnamese reading rules, so it only applies when available. */
+  /** No rendered model reads Vietnamese. */
   readsVietnamese: boolean;
   setLanguage: (code: string) => void;
   supportsCloning: boolean;
@@ -21,7 +20,7 @@ interface ModelCaps {
 }
 
 const DEFAULT_LANGUAGE = "en";
-const MULTILINGUAL = /Multilingual|\u0110a ng\u00f4n ng\u1eef/;
+const MULTILINGUAL = /Multilingual/;
 
 /** Voice description: "Female · Multilingual · …" -> "Female · English · …" based on the selected language. */
 export function describeVoice(
@@ -37,7 +36,7 @@ const ModelCapsContext = createContext<ModelCaps>({
   language: "",
   languageName: "",
   languages: [],
-  readsVietnamese: true,
+  readsVietnamese: false,
   setLanguage: () => undefined,
   supportsCloning: true,
   supportsEmotions: true,
@@ -67,8 +66,7 @@ export const ModelCapsProvider: React.FC<{
 
   const languageName =
     languages.find((l) => l.code === language)?.name ?? "Auto-detect language";
-  const readsVietnamese =
-    languages.length === 0 || languages.some((l) => l.code === "vi");
+  const readsVietnamese = false;
   const value = useMemo(
     () => ({
       language,
@@ -95,7 +93,7 @@ export const ModelCapsProvider: React.FC<{
   );
 };
 
-/** Language selection control; hidden when the model only supports Vietnamese (VieNeu). */
+/** Language selection control; hidden when no language packs are installed. */
 export const LanguageSelect: React.FC<{
   className?: string;
   disabled?: boolean;
@@ -107,7 +105,7 @@ export const LanguageSelect: React.FC<{
   return (
     <label
       className={`flex items-center gap-2 text-xs ${className ?? ""}`}
-      title="Select the correct language of the text for accurate native pronunciation (this does not translate the text). The preview button also reads the sample sentence in this language. Auto-detect: reads as Vietnamese if it contains Vietnamese diacritics, as Japanese/Korean for Japanese/Korean characters, and as English otherwise."
+      title="Select the correct language of the text for accurate native pronunciation (this does not translate the text). The preview button also reads the sample sentence in this language. Auto-detect chooses a supported language; Japanese + Korean scripts are recognized + English is default."
     >
       <Languages className="h-4 w-4 shrink-0 text-brand-500" />
       <span className="shrink-0 font-semibold text-foreground/90">

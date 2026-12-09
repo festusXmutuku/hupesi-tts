@@ -1,10 +1,10 @@
 @echo off
 setlocal enabledelayedexpansion
-title VieNeu-TTS - Web Streaming (Realtime)
+title Hupesi TTS - Web Streaming
 cd /d "%~dp0"
 
 echo ================================================================
-echo       VieNeu-TTS - Web Streaming Realtime (FastAPI)
+echo       Hupesi TTS - Web Streaming (FastAPI)
 echo ================================================================
 echo.
 

@@ -4,7 +4,7 @@
 
 # Hupesi TTS
 
-**Simple, detailed, offline text-to-speech for Vietnamese + 30+ languages.**
+**Simple, detailed, offline text-to-speech.**
 Natural voices · permitted voice cloning · podcasts · dubbing · batch · API
 
 No account · Your text + created voices stay on your machine · No Internet
@@ -104,71 +104,32 @@ the app terminal or press `Ctrl+C`. Packages include `HUONG-DAN.txt`.
 
 ### Speak + edit
 
-- **Vietnamese + 30+ languages.** Built-in VieNeu-TTS; optional Supertonic 3 +
-  Kokoro. Language choice changes pronunciation; it does **not** translate text.
-  Choose **auto-detect** or a supported language. Check `GET /health` / **Models**
-  for what the active model supports.
-- **Vietnamese-quality voices:** 25 built-in voices; male + female; Northern,
-  Central + Southern accents; news, storytelling, conversational, audiobook
-  styles. English words inside Vietnamese are read correctly when supported.
-- **Built-in + cloned voices**, voice preview, startup voice, speed `0.75x–1.50x`.
-- **WAV + MP3**; output sample rate depends on model: VieNeu Turbo 48 kHz,
-  VieNeu Nano 24 kHz, Supertonic 3 44.1 kHz, Kokoro 24 kHz. Never assume a
-  rate; read `/health` or the WAV header.
-- **Clean up:** remove extra spaces + bullets + accidental line breaks without
-  destroying formulas such as `1 + 1`. Reading speed changes speech; pauses keep
-  their requested duration.
+- **Multiple languages.** Kokoro (default) and Supertonic 3 (30 languages); choose in **Settings → Models** or via API language codes. Language choice affects pronunciation; it does **not** translate text.
+- **Built-in voices**, voice preview, startup voice, speed `0.75x–1.50x`.
+- **WAV + MP3**; output sample rate depends on model: Supertonic 3 44.1 kHz, Kokoro 24 kHz. Never assume a fixed rate; read `/health` or the WAV header.
+- **Clean up:** remove extra spaces + bullets + accidental line breaks where possible.
+- **Pauses:** `[pause 1s]`, `[pause 2s]`, etc. in text.
 
-### Emotion + pauses
+### Emotion + pauses (model-dependent)
 
-**Pauses, all models:** `[pause 2s]`, `[nghỉ 2s]`, `[nghỉ 500ms]`, up to 10
-seconds per tag. Example: `Phần một. [nghỉ 2s] Phần hai.`
+**Pauses, all models:** `[pause 1s]`, `[pause 2s]`, `[pause 500ms]`, up to 10 seconds per tag.
 
 **Model-specific emotion:**
 
-- VieNeu-TTS v3 Turbo Vietnamese: `[cười]`, `[thở dài]`, `[hắng giọng]`.
-- Supertonic 3: `<laugh>`, `<breath>`, `<sigh>`; compatible `[laugh]`, `[sigh]`,
-  `[lấy hơi]`; `[throat-clear]` is ignored. Conditional model support applies.
-- Kokoro: no emotion tags. Supertonic + Kokoro cannot clone voices.
-
-### Pronunciation
-
-**Pronunciation Dictionary** maps abbreviations + names to the reading you want,
-e.g. `KTX` → `ký túc xá`, `SGK` → `sách giáo khoa`. It is saved locally + used
-for relevant runs. **CSV import/export**, sample file, paging. Vietnamese rules
-apply when supported; Kokoro does not use this Vietnamese dictionary.
+- Supertonic 3: `<laugh>`, `<breath>`, `<sigh>` (and compatible bracket tags as documented in the app).
+- Kokoro: no emotion tags.
 
 ### Voice cloning
 
-- Record **3–8 seconds**, clear speaker, no background music; or import **MP3,
-  WAV, M4A**. Keep at most the permitted sample; inspect **DIEU-KHOAN** for
-  exact retained-duration + consent details.
-- Confirm **you own the voice or have permission from the voice owner**, have
-  rights to the recording, match the permitted purpose + scope, and will not
-  impersonate or defraud. Confirmation is **not identity or ownership
-  verification**.
-- Original audio is not copied into the library. Reusable voice + local rights
-  declaration are stored locally. **Delete voice** deletes its local voice +
-  declaration; original uploads + your own backups are not deleted. Delete
-  reusable voice/data when no longer permitted. Withdrawn permission requires
-  stopping unauthorized use + local cleanup.
-- Save + reuse + preview + delete. No cloning service on remote author servers;
-  when you enable remote access, permitted local machines can call saved voices
-  over your LAN API.
+Voice cloning is not provided by the currently installed models (Kokoro and Supertonic). Use built-in preset voices instead.
 
 ### Conversation + reading + batch
 
-- **Conversation / podcast:** one voice per character; scripts `[Speaker]: line`;
-  turns are merged into one audio output. Conversation templates are examples,
-  not permission to clone real people.
+- **Conversation / podcast:** one voice per character; scripts `[Speaker]: line`; turns are merged into one audio output.
 - **Read File:** PDF, Word `.docx`, TXT; text is editable before generation.
-- **Dubbing:** `.srt` / `.vtt`; speech at timestamps; formatting tags + optional
-  subtitle adjustments; output WAV/MP3 + adjusted SRT when timing changes.
-  Lines that cannot fit may speed to `1.5x`; words are not cut. Lower speed or
-  shorten lines when output crowds. **Fitting uses silence or shifts later
-  lines, then an adjusted subtitle file when needed.**
-- **Subtitles:** sentence-level `.srt` for video editing; matching output
-  audio + subtitle basename for editing software.
+- **Dubbing:** `.srt` / `.vtt`; speech at timestamps; output WAV/MP3 + adjusted SRT when timing changes.
+- **Subtitles:** sentence-level `.srt` for video editing.
+- **Batch:** multiple lines/files in one run.  audio + subtitle basename for editing software.
 - **Batch:** `[P1]`, `[P2]`, `[P3]`; output one audio per section or combined;
   upload TXT; download one or `.zip`. Keep sections small enough to recover
   without redoing everything.
@@ -179,90 +140,30 @@ apply when supported; Kokoro does not use this Vietnamese dictionary.
 
 | Model | When to use | Details |
 |---|---|---|
-| **VieNeu-TTS v3 Turbo INT8 (recommended default)** | Everyday CPU + Vietnamese + cloning + emotion | Bundled; ~312 MB; 48 kHz; fast CPU; `INSTALLER` version + extra FP32/GPU downloads as shown in app |
-| **VieNeu-TTS v3 Turbo GPU NVIDIA** | Long work + supported NVIDIA + CUDA | Extra ~1.5 GB; `Cài hỗ trợ GPU`; driver; suitable CUDA; ~3.5 GB image for Docker; not macOS |
-| **VieNeu-TTS v3 Turbo FP32** | Higher precision when needed | Extra ~453 MB; CPU; slower; not in base installer |
-| **VieNeu-TTS v3 Nano** | Smaller + slower experiment | ~400 MB; 24 kHz; 11 voices; Vietnamese + cloning; weaker English + quality; not faster on verified test hardware |
-| **Supertonic 3** | Non-Vietnamese + 31-language voices | Optional ~400 MB; 44.1 kHz; 10 shared F1–F5 + M1–M5; no cloning + no Vietnamese-quality claim; downloaded `LICENSE` + model card; OpenRAIL-M |
-| **Kokoro-82M** | Native foreign-language voices | Optional ~350 MB + ~22 MB phonemizer; 24 kHz; **41 voices; 8 groups**; English US/UK, Spanish, French, Italian, Portuguese, Hindi + optional Japanese ~52 MB + Chinese ~25 MB; no Vietnamese; no cloning + emotion; optional NVIDIA GPU |
-| **Kokoro-82M GPU NVIDIA** | Faster long Kokoro on supported NVIDIA | Original weights + phonemizer + GPU support; no cloning + emotion; check driver + CUDA; no Vietnamese |
+| **Supertonic 3** | Multilingual voices (CPU) | 44.1 kHz; 30 languages; 10 built-in voices; no cloning. |
+| **Kokoro (CPU)** | Multilingual voices (CPU) | 24 kHz; default model; additional language packs may be available in-app. |
+| **Kokoro (GPU, NVIDIA)** | Faster Kokoro on supported NVIDIA | Requires compatible CUDA/GPU setup in-app. |
 
-**Supertonic 3 languages:** English, Vietnamese, Japanese, Korean, French,
-German, Spanish, Portuguese, Italian, Russian, Indonesian, Hindi, Arabic,
-Turkish, Dutch, Polish, Ukrainian, Swedish, Danish, Finnish, Greek, Czech,
-Slovak, Hungarian, Romanian, Bulgarian, Croatian, Slovenian, Estonian, Latvian,
-Lithuanian. **No Chinese.** Quality + speed vary; don’t choose Vietnamese with a
-model that cannot read it. Hardware greyed out in app cannot run that model;
-hover for reason.
-
-**CPU speed reference (verified, not a promise for your machine):** VieNeu Turbo
-INT8: minute of speech ~30 seconds on Intel Core i7-8650U; ~5 minutes for 10
-minutes of audio on Intel Core i7 4-core; long tests show disk streaming +
-memory use. Other machines + models differ. `Speed` adjusts output after speech
-inference; it does not make inference itself proportionally faster.
+See **Settings → Models** for exact download sizes, availability, and supported languages.
 
 ---
 
 ## API for other apps
 
 While open, **Hupesi TTS** serves `http://127.0.0.1:8001` (alias `localhost`).
-No key + no content collection on the same machine. Only **same-machine** apps
-need no key by default. Send correctly spelled `voice_id`, e.g. **Minh Đức**;
-get exact current IDs from `GET /voices`, including saved cloned voices. Save
-voice + rights confirmation in app first. No public clone-from-file API; Supertonic
-+ Kokoro cloning is unsupported.
-
 | Method | Path | Purpose |
 |---|---|---|
-| `GET` | `/health` | status, model, CPU/GPU, sample rate, languages + capabilities |
-| `GET` | `/voices` | built-in + saved voice IDs |
-| `GET` / `POST` | `/stream` | real-time chunked WAV; `POST` JSON; optional `api_key` query for media |
-| `POST` | `/api/tts/generate` | complete WAV/MP3; speed, pauses, emotion, model options, `language`, `voice_id` |
-| `POST` | `/api/tts/generate-with-subtitles` | audio + `.srt`; sentence timing |
-| `POST` | `/api/tts/conversation` | multi-speaker dialogue |
-| `GET` | `/hupesi-tts.md` | generated agent-ready guide |
-| `GET` | `/docs` | interactive Swagger |
+| `GET` | `/health` | Status, model, device, sample rate, languages, capabilities |
+| `GET` | `/voices` | Built-in voice IDs |
+| `GET` / `POST` | `/stream` | Real-time chunked WAV |
+| `POST` | `/api/tts/generate` | Complete WAV/MP3 |
+| `POST` | `/api/tts/generate-with-subtitles` | Audio + `.srt` |
+| `POST` | `/api/tts/conversation` | Multi-speaker dialogue |
+| `GET` | `/hupesi-tts.md` | Agent guide |
+| `GET` | `/docs` | Swagger UI |
 | `GET` | `/openapi.json` | OpenAPI schema |
 
-**Pronunciation + emotion + pause** work through relevant APIs. Check actual
-schemas; don’t invent parameters. Input + output examples + schemas in
-[docs/hupesi-tts.md](docs/hupesi-tts.md) and
-[Postman collection](docs/postman/Hupesi-TTS.postman_collection.json); set
-`baseUrl` + `apiKey`. **Do not hardcode sample rate;** read `/health` / WAV
-header. `X-Sample-Rate` applies only where documented; subtitles return sample
-rate in JSON when documented. `X-API-Key` **or** `Authorization: Bearer <key>`
-for other machines; key query `&api_key=<key>` for `/stream`. Never put real
-keys in Git + logs; examples use placeholders.
-
-```python
-import requests
-
-r = requests.post(
-    "http://127.0.0.1:8001/api/tts/generate",
-    json={"text": "Xin chào từ phần mềm khác.", "voice_id": "Minh Đức"},
-    timeout=300,
-)
-r.raise_for_status()
-with open("speech.wav", "wb") as output:
-    output.write(r.content)
-```
-
-### Other machines on your LAN
-
-Off by default; otherwise only same-machine calls + no key. To allow local
-network access:
-
-1. **Settings → Allow other machines to access the API.**
-2. **Restart now.** Windows firewall: **Allow → Private**. Linux firewall e.g.
-   `sudo ufw allow 8001/tcp`; Windows firewall checks.
-3. Copy `http://<server-ip>:8001` + API key from Settings.
-4. Send `X-API-Key`. **New key** revokes old immediately. Other machines cannot
-   view history + settings; restricted speech endpoints only.
-
-Only trusted networks. Key + content travel **unencrypted HTTP**. Internet
-exposure needs HTTPS tunnel + key, not router port forwarding. Port in use:
-quit app, choose **Settings → Server port**, restart. `PORT=9000`, `PORT=...`
-shell syntax for supported hosts.
+Check `/docs` for exact request/response schemas. Do not hardcode sample rate; read `/health` or the WAV header. In production, secure the API appropriately (network, keys) before exposing it beyond trusted machines.
 
 ### Headless Linux + Docker
 
@@ -279,7 +180,7 @@ cd ../..
 uv run vieneu-stream                 # port 8001; no app window
 ```
 
-First run downloads ~312 MB VieNeu model to `models/hf_cache`; GPU path ~1 GB.
+First run may download model files to the local cache (see Settings → Models for sizes).
 Supported NVIDIA requires driver + CUDA setup. `GET` `/health`. Remote access
 file `~/HupesiTTS/remote-access.json`; enable `enabled`, retain generated key;
 restart. **Never print real `api_key`.** SSH tunnel `ssh -L
@@ -356,16 +257,9 @@ $C down                  # keeps data; adding -v DELETES hupesi-data
   public-domain / no-longer-protected material. Do not make commercial or
   non-commercial unauthorized copies. You retain responsibility + output rights
   subject to source + model licenses.
-- **Disclose AI:** generated speech must not pretend to be human; publicly
-  released real-person imitation + generated voice must clearly say
-  **This voice was generated by AI**. Keep metadata `AI-generated` label.
-- **Model restrictions:** Supertonic 3 OpenRAIL-M; Kokoro Apache-2.0 + optional
-  GPL phonemizer components; no impersonation without consent + no removing
-  license requirements. Hupesi TTS app users + model providers each remain
-  responsible. **No warranty**; Hupesi TTS + model authors aren’t liable where
-  law permits. Hupesi TTS name + logo aren’t granted by Apache-2.0.
-- Full terms: [DIEU-KHOAN.md](DIEU-KHOAN.md); voice-cloning proof may be
-  required by terms + law; app itself doesn’t verify.
+- **Disclose AI:** generated speech must not pretend to be human; publicly released imitation of a real person + generated voice must clearly say **This voice was generated by AI**. Keep metadata `AI-generated` label.
+- **Model restrictions:** Supertonic 3 OpenRAIL-M; Kokoro Apache-2.0 + optional GPL phonemizer components. Follow model license terms. **No warranty**; authors of Hupesi TTS and included models are not liable where law permits.
+- Full terms: [DIEU-KHOAN.md](DIEU-KHOAN.md); app itself does not verify identity or ownership.
 
 ---
 
@@ -376,10 +270,10 @@ $C down                  # keeps data; adding -v DELETES hupesi-data
 | **No speech / connection error** | Backend `http://127.0.0.1:8001` + key + `GET /health`; read actual error; retry **Retry connection**; wait model; restart; correct `VITE_API_URL`; no port conflict |
 | **Model not ready / greyed out / download failed** | disk + Internet + Hugging Face/PyPI blocks + antivirus + `LICENSE`; retry Download; partial files resume; don’t paste keys |
 | **No internet** | bundled INT8 works offline after install; optional FP32 + models + updates + cloned-voice downloads don’t; Kokoro needs model + phonemizer |
-| **No voice** | `GET /voices`; model ready; exact `voice_id`; Vietnamese-only vs Kokoro/Supertonic restrictions; reselect voice |
-| **Unsupported language** | active model `languages` + supported list; choose VieNeu/Supertonic/Kokoro matching; language doesn’t translate; reject unsupported `language` / `voice_id` |
+| **No voice** | `GET /voices`; model ready; exact `voice_id`; check model/language compatibility; reselect voice |
+| **Unsupported language** | Check active model `languages` via `/health`; choose a matching model; language does not translate text; unsupported requests are rejected |
 | **Emotion/pause wrong** | correct tag + model support; pause max `10s`; remove incompatible Kokoro emotion; stable output regeneration caveats |
-| **Word pronunciation** | dictionary + correct reading + model/language support; Vietnamese dictionary doesn’t apply to Kokoro |
+| **Word pronunciation** | Use pronunciation tools where available; behavior varies by model/language |
 | **Cloning failed** | sample `3–8s`, clear single speaker, no background; MP3/WAV/M4A; rights checkbox; permission + purpose + scope; inspect model support + disk |
 | **Subtitles/dubbing** | `.srt` / `.vtt`; timestamps; formatting removed; inspect adjusted `.srt`; shorter + slower; output slot behavior |
 | **Port 8001 busy** | stop other Hupesi TTS; choose Server port; restart |
@@ -419,14 +313,7 @@ uv run python -m apps.desktop_app
 
 ## License + credits
 
-**Hupesi TTS** © **Festus Mutuku**, based on **VieNeu-TTS** © **Phạm Nguyễn
-Ngọc Bảo**. **Apache License 2.0.** App + source remain independent; no
-official product claim for VieNeu-TTS, Supertone, Kokoro, Supertonic, or other
-authors. Full text [LICENSE](LICENSE), modifications + attribution [NOTICE],
-third-party details [THIRD-PARTY-NOTICES.md], licenses downloaded with optional
-models + packages.
-
-- **VieNeu-TTS** — Phạm Nguyễn Ngọc Bảo; Apache-2.0; [source](https://github.com/pnnbao97/VieNeu-TTS); [Hugging Face](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo).
+**Hupesi TTS** © **Festus Mutuku**. **Apache License 2.0.** App + source remain independent; no official product claims for third-party model authors. Full text [LICENSE](LICENSE), modifications + attribution [NOTICE], third-party details [THIRD-PARTY-NOTICES.md], and licenses downloaded with optional models/packages.
 - **Supertonic / Supertonic 3** — Supertone Inc.; sample code `MIT`, model
   `OpenRAIL-M`; [source](https://github.com/supertone-oss-archive/supertonic); [model](https://huggingface.co/supertone-oss-archive/supertonic-3); [sample code license](https://github.com/supertone-oss-archive/supertonic/blob/main/LICENSE); [model license](https://huggingface.co/supertone-oss-archive/supertonic-3/blob/main/LICENSE); restrictions including no impersonation without consent + AI disclosure apply.
 - **Kokoro-82M** — hexgrad; Apache-2.0; [source](https://github.com/hexgrad/kokoro); [model](https://huggingface.co/hexgrad/Kokoro-82M); [ONNX](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX); `apps/_kokoro_torch` `LICENSE`; optional `phonemizer` `GPL-3.0-or-later`, `espeak-ng` `GPL-3.0`, `misaki`, Japanese + Chinese dictionary + other add-on licenses; **not in installer**; downloaded only on request.

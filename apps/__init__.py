@@ -1,1 +1,1 @@
-# VieNeu-TTS Apps package
+# Hupesi TTS backend apps package

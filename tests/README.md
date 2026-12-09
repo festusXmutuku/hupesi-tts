@@ -1,6 +1,6 @@
-# VieNeu-TTS Testing Directory
+# Hupesi TTS Tests
 
-This directory contains test suites and utilities for verifying the VieNeu-TTS package.
+This directory contains test suites and utilities for Hupesi TTS.
 
 ## How to run tests
 

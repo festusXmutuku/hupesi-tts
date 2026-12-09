@@ -1,5 +1,4 @@
 import {
-  BookOpen,
   Clipboard,
   Copy,
   Eraser,
@@ -20,37 +19,10 @@ const NOTICE_MS = 3000;
 interface TextEditorProps {
   disabled?: boolean;
   onChange: (val: string) => void;
-  /** Open the pronunciation dictionary (KTX → dormitory...). */
-  onOpenDictionary?: () => void;
   text: string;
 }
 
 const PRESET_SAMPLES = [
-  {
-    label: "About",
-    text: "Hello everyone! Welcome to Hupesi TTS. This is a high-quality Vietnamese AI voice with natural and expressive pronunciation.",
-  },
-  {
-    label: "Emotions",
-    text: "Hi everyone! I have some really exciting news to share today. [laughs] Our project has officially been completed with great success! [sighs] But honestly, it was quite a lot of hard work.",
-  },
-  {
-    label: "Narration",
-    text: "[clears throat] Distinguished guests, today we are proud to introduce VieNeu-TTS v3 Turbo technology with real-time speech synthesis capabilities.",
-  },
-  {
-    label: "Storytelling",
-    text: "Once upon a time, on a vast meadow full of wildflowers, there lived a little fox who dreamed of soaring across the deep blue sky. [sighs] When would that dream ever come true?",
-  },
-  {
-    label: "Advertisement",
-    text: "Discover an automatic voice-over tool for short videos with crisp 48 kHz audio. [laughs] Fast, professional, and completely free!",
-  },
-];
-
-// Multilingual models (Supertonic) are used for foreign-language text, so samples
-// are in English (the default language) and use their own emotion tags.
-const PRESET_SAMPLES_FOREIGN = [
   {
     label: "About",
     text: "Hello everyone! Welcome to Hupesi TTS. This is a high-quality AI voice that sounds natural and expressive.",
@@ -73,14 +45,16 @@ const PRESET_SAMPLES_FOREIGN = [
   },
 ];
 
+// Multilingual models (Supertonic) are used for foreign-language text, so samples
+// are in English (the default language) and use their own emotion tags.
+;
+
 export const TextEditor: React.FC<TextEditorProps> = ({
   text,
   onChange,
-  onOpenDictionary,
   disabled,
 }) => {
-  const { languages, readsVietnamese } = useModelCaps();
-  const multilingual = languages.length > 0;
+
   const charCount = text.length;
   const wordCount = text.trim() ? text.trim().split(/\s+/).length : 0;
   const sentenceCount = text.trim()
@@ -184,18 +158,6 @@ export const TextEditor: React.FC<TextEditorProps> = ({
             <Eraser className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Clean up</span>
           </button>
-          {/* Pronunciation dictionary follows Vietnamese reading rules: hide when the model can't read Vietnamese (Kokoro). */}
-          {onOpenDictionary && readsVietnamese && (
-            <button
-              className="flex items-center gap-1 rounded-md px-2 py-1 font-medium text-violet-600 text-xs transition-colors hover:bg-violet-500/10 dark:text-violet-400"
-              onClick={onOpenDictionary}
-              title="Pronunciation Dictionary - teach the app how to read abbreviations (KTX → dormitory)"
-              type="button"
-            >
-              <BookOpen className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Dictionary</span>
-            </button>
-          )}
           <button
             className="flex items-center gap-1 rounded-md px-2 py-1 font-medium text-muted-foreground text-xs transition-colors hover:bg-secondary/80 hover:text-foreground disabled:opacity-50"
             disabled={disabled}
@@ -240,7 +202,7 @@ export const TextEditor: React.FC<TextEditorProps> = ({
           disabled={disabled}
           onChange={(e) => onChange(e.target.value)}
           onFocus={onFocus}
-          placeholder={`Enter or paste the ${multilingual ? "" : "Vietnamese "}text you want to convert to speech here...`}
+          placeholder="Enter or paste English or other supported-language text you want to convert to speech…"
           ref={textareaRef}
           spellCheck={false}
           value={text}
@@ -253,7 +215,7 @@ export const TextEditor: React.FC<TextEditorProps> = ({
           <Sparkles className="h-3.5 w-3.5 text-amber-500" />
           Samples:
         </span>
-        {(multilingual ? PRESET_SAMPLES_FOREIGN : PRESET_SAMPLES).map(
+        {PRESET_SAMPLES.map(
           (sample) => (
             <button
               className="rounded-full border border-border/60 bg-secondary/80 px-2.5 py-0.5 font-medium text-foreground/80 text-xs transition-all hover:border-brand-500/40 hover:bg-secondary hover:text-foreground active:scale-95"

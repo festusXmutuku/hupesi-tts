@@ -1,12 +1,12 @@
 """Multilingual TTS engine using Kokoro-82M (ONNX, CPU) for web_stream.
 
-Does not inherit from `BaseVieneuTTS`: that class is tied to VieNeu's codec and voice format.
+Does not inherit from a shared base: the codec and voice format differ between engines.
 This engine only provides the parts used by `web_stream.py` - `infer`, `infer_stream`,
 `list_preset_voices`, `_preset_voices`, `sample_rate` - and intentionally does NOT provide
 `add_voice` / `load_extra_voices`: Kokoro does not support voice cloning, and web_stream uses the
 absence of those attributes to reject cloning requests clearly.
 
-One model, 8 languages (no Vietnamese). For web_stream, Kokoro is a multilingual model like
+One model, 8 languages. For web_stream, Kokoro is a multilingual model like
 Supertonic: `languages` lists the readable language codes (/health). Unlike Supertonic, each Kokoro
 voice is trained for ONE language (the first letter of the voice code, per Kokoro convention) and
 always reads in that language - `infer(lang=...)` is accepted but ignored (see `_lang_for`).
@@ -81,9 +81,9 @@ _ORDER = (
 )
 _LANG_ORDER = "abefhipjz"
 
-# Emotion tags ([cuoi], [tho dai]... from VieNeu; <laugh> <breath> <sigh> from Supertonic, found in
-# foreign-language sample snippets): Kokoro does not understand them and espeak would read the inner text
-# aloud. Pause tags are already split out by web_stream before reaching here.
+# Emotion tags (<laugh>, <breath>, <sigh> from Supertonic, found in foreign-language sample
+# snippets): Kokoro does not understand them and espeak would read the inner text aloud. Pause tags are
+# already split out by web_stream before reaching here.
 _TAG_RE = re.compile(r"\[[^\]\n]*\]|<(?:laugh|breath|sigh)>", re.IGNORECASE)
 # Scripts specific to Japanese/Chinese/Hindi (`_lang_for`).
 _KANA_RE = re.compile(r"[\u3040-\u30ff]")
@@ -347,7 +347,7 @@ class KokoroTTS:
 
         `lang` (passed down by web_stream's `_language_kwargs`, like Supertonic) is accepted so API
         clients do not error, but is ignored: to read in a language, choose a voice of that language.
-        `temperature` and VieNeu-specific parameters are also ignored."""
+        `temperature` is ignored."""
         key = self._resolve(voice)
         clean = re.sub(r"\s+", " ", _TAG_RE.sub(" ", text or "")).strip()
         if not clean:

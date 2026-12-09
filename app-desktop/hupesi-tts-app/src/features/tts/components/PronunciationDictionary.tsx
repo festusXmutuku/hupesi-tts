@@ -858,7 +858,7 @@ export const PronunciationDictionaryModal: React.FC<
                   Word list{" "}
                   <span className="dictionary-count">{entries.length}</span>
                 </h3>
-                <p>Enter pronunciations using Vietnamese text.</p>
+                <p>Enter pronunciations using the intended reading text.</p>
               </div>
               <div className="dictionary-toolbar-actions">
                 <DictionaryCsvTools

@@ -1,5 +1,5 @@
 """
-Hupesi TTS - Desktop App Launcher (PyWebView + FastAPI + VieNeu-TTS)
+Hupesi TTS - Desktop App Launcher (PyWebView + FastAPI backend)
 ========================================================================
 Automatically starts the AI backend in the background and opens the native desktop application window.
 No Node.js or Rust installation is required to run or package the app.

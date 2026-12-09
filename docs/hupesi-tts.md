@@ -8,14 +8,14 @@
 
 ## 1. System Overview
 
-**Hupesi TTS** is an offline, on-device AI text-to-speech platform for high-quality Vietnamese and multilingual speech:
+**Hupesi TTS** is an offline, on-device AI text-to-speech platform:
 - **Text-to-Speech (TTS)** via WAV streaming. Latency depends on the model and machine; Supertonic and Kokoro return audio by segment.
-- **Sample rate**: 48 kHz (VieNeu-TTS v3 Turbo), 24 kHz (VieNeu-TTS v3 Nano, Kokoro), or 44.1 kHz (Supertonic 3). For `/stream`, read the WAV header or `GET /health`; `/stream` does not return `X-Sample-Rate`. File-generation endpoints return `X-Sample-Rate`, and subtitles endpoints include `sample_rate` in JSON. Do not hardcode sample rates.
-- **Foreign-language models**: **Supertonic 3** reads 31 languages (English, Japanese, Korean, French, German, etc.) with 10 voices `F1`-`F5`, `M1`-`M5`. **Kokoro** reads 8 language groups (English, Spanish, French, Italian, Portuguese, Hindi; plus Japanese and Chinese when language packs are added) with native voices and **does not read Vietnamese**. Choose the language via the `language` parameter (section 3).
+- **Sample rate**: check `GET /health` or the WAV header; values vary by model. Prior notes about fixed sample rates are outdated.
+- **Models**: Supertonic and Kokoro are available (see `/health`). Supertonic supports multiple languages with voices `F1`–`F5`, `M1`–`M5`; Kokoro provides native voices by language groups and may support additional packs. Use the `language` parameter where supported (section 3).
 - **Emotion tags**: `[laugh]`, `[throat-clear]`, `[sigh]` (model-dependent).
 - **Saved cloned voices**: in the app, record with a microphone or import an MP3 of your own/permitted voice and confirm the rights commitment. Then call the API using `voice_id`. There is no public clone-from-file API; voices and commitments are stored locally only.
 - **Multi-speaker conversation & podcast**: automatically stitches dialogue turns between different characters.
-- **Pause tags `[pause 2s]` / `[nghỉ 2s]`**: insert precise silence, supported by all models.
+- **Pause tags `[pause 2s]`**: insert precise silence, supported by all models.
 - **Pronunciation dictionary**: user-defined readings for abbreviations/proper nouns in the app are applied automatically to text-reading APIs.
 - **SRT subtitles**: generate audio with per-sentence timestamps for video editing.
 - **CORS**: enabled for cross-origin browser calls. Some timing/sample-rate headers may not be exposed via CORS; cross-origin JavaScript should read sample rate from `/health` or the WAV header.
@@ -27,49 +27,13 @@
 
 Always get the exact list from `GET /voices` (including user-saved cloned voices). `voice_id` is the **voice name**.
 
-### VieNeu-TTS v3 Turbo (default, 48 kHz) - 25 voices
+### Voices
 
-| Voice ID / Name | Gender | Region | Style |
-| :--- | :--- | :--- | :--- |
-| `Hải Đăng` *(default)* | Male | North | Natural |
-| `Adam bựa` | Male | North | Natural |
-| `Trúc Ly` | Female | North | Natural |
-| `Tshow Minh` | Male | North | Storytelling |
-| `Mai Anh` | Female | North | News |
-| `Thùy Dung` | Female | South | News |
-| `Thiền Tâm Đức` | Male | North | Storytelling |
-| `Ngọc Huyền` | Female | North | Natural |
-| `Quang Sơn` | Male | Central | Natural |
-| `Ngọc Trân` | Female | Central | Natural |
-| `Minh Đức` | Male | North | News |
-| `Phạm Tuyên` | Male | North | Natural |
-| `Thái Sơn` | Male | South | Storytelling |
-| `Xuân Vĩnh` | Male | North | Natural |
-| `Thanh Bình` | Male | North | Storytelling |
-| `Ngọc Linh` | Female | North | Storytelling |
-| `Đoan Trang` | Female | North | Natural |
-| `Thục Đoan` | Female | South | Storytelling |
-| `Minh Triết` | Male | South | News |
-| `Mỹ Duyên` | Female | South | Audiobook |
-| `Quỳnh Anh` | Female | North | Audiobook |
-| `Đức Trí` | Male | South | Audiobook |
-| `Kim Thanh` | Female | South | Audiobook |
-| `Adam` | Male | South | Natural |
-| `Quốc Tuấn` | Male | North | Natural |
+Call `GET /voices` for the current, exact list of voice IDs for the running model (including any saved voices). Voice availability depends on the loaded model and installed language packs.
 
-Legacy names are still accepted and mapped to new voices: `Minh Quân`, `Minh Quân Pro` → `Hải Đăng`; `Anh Khôi` → `Tshow Minh`; `Mạnh Dũng` → `Quốc Tuấn`.
+### Model notes
 
-### VieNeu-TTS v3 Nano (24 kHz) - 11 voices
-
-`Minh Quân` *(default)*, `Anh Khôi`, `Mạnh Dũng`, `Hữu Quân`, `Đức Trí`, `Adam` (male) · `Trúc Ly`, `Mai Anh`, `Xuân Tiên`, `Ái Hân`, `Mỹ Duyên` (female).
-
-### Supertonic 3 (44.1 kHz, foreign voices) - 10 voices
-
-`F1` *(default)*, `F2`, `F3`, `F4`, `F5` (female) · `M1`, `M2`, `M3`, `M4`, `M5` (male). Any voice can read any language supported by the model. This model **does not support voice cloning**.
-
-### Kokoro-82M (24 kHz, foreign voices)
-
-Downloadable model for **non-Vietnamese** text: English (US/UK), Spanish, French, Italian, Portuguese, Hindi, and Japanese/Chinese when language packs are added. Each voice is trained for a specific language; see each voice's `language` field in `GET /voices`. Default voice is `Heart` (US English). `voice_id` accepts display names (e.g. `Heart`, `Siwis (FR)`) or Kokoro's native IDs. This model **does not support voice cloning** and does not support emotion tags. Vietnamese text is rejected with `400`.
+Kokoro supports multilingual voices depending on installed packs: English (US/UK), Spanish, French, Italian, Portuguese, Hindi, and Japanese/Chinese when language packs are added. Each voice is trained for a specific language; see each voice's `language` field in `GET /voices`. Default voice is `Heart` (US English). `voice_id` accepts display names (e.g. `Heart`, `Siwis (FR)`) or Kokoro's native IDs. This model **does not support voice cloning** and does not support emotion tags. Requests that are rejected as unsupported language return `400`.
 
 If `voice_id` is omitted, the server uses the default voice of the currently running model (first in `GET /voices`). An invalid `voice_id` for the running model returns `400`.
 
@@ -79,29 +43,28 @@ If `voice_id` is omitted, the server uses the default voice of the currently run
 
 ### Language (`language`) - multilingual models only
 
-Text-reading endpoints (`/stream`, `/api/tts/generate`, `/api/tts/generate-with-subtitles`, `/api/tts/conversation`) accept optional `language` (string), e.g. `"en"`, `"ja"`, `"ko"`, `"fr"`, `"de"`, `"vi"`. Available codes for the running model are in `languages` from `GET /health` (empty for VieNeu).
+Text-reading endpoints (`/stream`, `/api/tts/generate`, `/api/tts/generate-with-subtitles`, `/api/tts/conversation`) accept optional `language` (string), e.g. `"en"`, `"ja"`, `"ko"`, `"fr"`, `"de"`, `"vi"`. Available codes for the running model are in `languages` from `GET /health`.
 
-- Omit: Supertonic auto-detects from text (Vietnamese diacritics → `vi`, Japanese script → `ja`, Korean → `ko`, otherwise `en`).
-- Kokoro always reads in the voice's own language and ignores `language` (valid codes are still accepted).
-- VieNeu ignores this parameter, so clients can always send it safely.
-- Unsupported code for the running model → `400`.
-- For Vietnamese, use VieNeu for best quality.
-
+- Omit behavior depends on the active model; check `GET /health` and model documentation in the app.
+- Some models ignore `language`; behavior is model-dependent.
+- `language` is optional where supported by the active model; see `/health` for supported codes.
+- Unsupported codes for the running model return `400`.
+- 
 ### Emotion tags
 
-Supported on **VieNeu-TTS-v3-Turbo**. Supertonic 3 uses `<laugh>`, `<breath>`, `<sigh>` and also accepts `[laugh]`, `[sigh]`, `[lấy hơi]` while ignoring `[throat-clear]`. Kokoro does not support emotion tags and ignores them. Emotion tags are not shown in SRT subtitles.
+Supported on **Supertonic or Kokoro**. Supertonic 3 uses `<laugh>`, `<breath>`, `<sigh>` and may accept additional compatible bracket forms depending on model support; Kokoro does not support emotion tags and ignores them. Emotion tags are not shown in SRT subtitles.
 
-### Pause tags `[pause 2s]` / `[nghỉ 2s]`
+### Pause tags
 
 Supported by **all models** and text-reading endpoints. The server splits text at tags, synthesizes segments, and inserts exact silence; tags are never spoken.
 
-- Examples: `[nghỉ 2s]`, `[nghỉ 1.5s]`, `[nghỉ 500ms]`, `[pause 2s]`, `[nrecord 2]` (no unit = seconds), `[nghỉ]` = 1 second.
+- Examples: `[pause 2s]`, `[pause 1.5s]`, `[pause 500ms]`. A value without a unit is treated as seconds by some clients; prefer an explicit unit.
 - Max **10 seconds** per tag. `speed` affects speech, not pauses.
 - Text containing only pause tags and no words → `400`.
 
 ### Pronunciation dictionary
 
-Users define readings for abbreviations/proper nouns in the app (e.g. `KTX` → "ký túc xá"). The server applies them automatically to `/stream`, `/api/tts/generate`, `/api/tts/generate-with-subtitles`, `/api/tts/conversation`. Applied for models that read Vietnamese (including Supertonic); not applied for Kokoro.
+Pronunciation/custom readings, if supported by the app, are applied automatically to text-reading endpoints when available.
 
 ### AI-generated content labeling
 
@@ -131,7 +94,7 @@ Check connectivity, model status, device (CPU/GPU), and sample rate.
 ```json
 {
   "status": "OK",
-  "engine": "VieNeu-TTS-v3-Turbo (int8)",
+  "engine": "Supertonic or Kokoro (int8)",
   "sample_rate": 48000,
   "precision": "int8",
   "device": "cpu",
@@ -148,12 +111,12 @@ Returns all available voices (including user-saved cloned voices).
 ### 4.3. Real-time Streaming TTS - `GET /stream` or `POST /stream`
 Best for chatbots, assistants, and interactive apps. Returns chunked **WAV** audio (44-byte header + PCM16 chunks).
 
-**GET**: `/stream?text=Hello&voice_id=Minh+Đức`  
+**GET**: `/stream?text=Hello&voice_id=af_heart`  
 **POST** JSON:
 ```json
 {
   "text": "Hello everyone, this is real-time streaming audio.",
-  "voice_id": "Minh Đức"
+  "voice_id": "af_heart"
 }
 ```
 

@@ -1,5 +1,5 @@
 """
-Hupesi TTS - Comprehensive Backend API Server (FastAPI + VieNeu-TTS)
+Hupesi TTS - Comprehensive Backend API Server (FastAPI backend)
 ==========================================================================
 Provides the full set of API features equivalent to the Web Studio (Gradio UI):
 - Real-time TTS streaming (WAV 48kHz)
@@ -61,7 +61,7 @@ else:
 sys.path.insert(0, str(ROOT_DIR))
 sys.path.insert(0, str(ROOT_DIR / "src"))
 
-# Shared Hugging Face cache. Must run BEFORE `from vieneu import Vieneu` because
+# Shared Hugging Face cache. Must run BEFORE the first engine import because
 # huggingface_hub reads HF_HOME at import time.
 from apps.runtime_paths import setup_hf_home, fix_web_mime_types
 setup_hf_home()
@@ -73,7 +73,7 @@ _mime_fixed = fix_web_mime_types()
 
 # If PyTorch/CUDA was automatically installed into a separate venv on a previous run (packaged .exe, see
 # apps/gpu_installer.py), add it to sys.path NOW - before the first `import torch`
-# in the process, anywhere (including inside `vieneu`).
+# in the process, anywhere (including inside the engine).
 from apps.gpu_installer import activate_gpu_venv, run_gpu_selftest
 activate_gpu_venv()
 if os.getenv("HUPESI_GPU_SELFTEST") == "1":
@@ -82,7 +82,6 @@ if os.getenv("HUPESI_KOKORO_SELFTEST") == "1":
     from apps.kokoro_installer import run_selftest as run_kokoro_selftest
     run_kokoro_selftest()
 
-from vieneu import Vieneu
 from apps import ai_label, model_catalog, model_downloader
 from apps.app_version import APP_VERSION
 
@@ -93,12 +92,12 @@ DOCS_DESCRIPTION = """
 
 Hupesi TTS generates speech on the user's machine. The public API includes:
 - **Generate WAV/MP3 audio**, stream WAV PCM16, and generate audio with SRT subtitles.
-- **Available models**: VieNeu v3 Turbo (48 kHz), v3 Nano (24 kHz), Supertonic 3 (44.1 kHz, 31 languages), or Kokoro (24 kHz, 8 languages, no Vietnamese). Check `/health` and get voices from `/voices`; do not hard-code voices or sample rates.
-- **Use saved cloned voices** via `voice_id`. Create voices in the **Voice Cloning** tab using a microphone or an audio file with a usage-rights commitment; voices and commitments are stored only on this machine. There is no public file-based cloning API (`/api/tts/clone` has been removed). Supertonic 3 and Kokoro only provide built-in voices.
-- **Emotions**: VieNeu v3 Turbo uses `[cuoi]`, `[hang giong]`, `[tho dai]` (Vietnamese tags); Supertonic uses `<laugh>`, `<breath>`, `<sigh>`; Kokoro has no emotion tags. The pause tag `[nghi 2s]` (e.g. `[nghi 2s]` for a 2-second pause) works with every model.
+- **Available models**: Kokoro (Multilingual, default, 24 kHz) or Supertonic 3 (30 languages, 44.1 kHz). Check `/health` and get voices from `/voices`; do not hard-code voices or sample rates.
+- **Use saved cloned voices** via `voice_id`. Create voices in the **Voice Cloning** tab using a microphone or an audio file with a usage-rights commitment; voices and commitments are stored only on this machine. There is no public file-based cloning API. The currently installed models provide built-in preset voices only.
+- **Emotions**: Supertonic uses `<laugh>`, `<breath>`, `<sigh>`; Kokoro has no emotion tags. The pause tag `[pause 2s]` works with every model.
 - **Conversation & Podcast**: Automatically stitches turns between multiple speakers.
 
-Only send synthesis requests when `/health` returns `status: "ok"`. `/stream` returns data progressively; latency depends on the model and machine, and Supertonic and Kokoro return audio in segments. When Kokoro is running, Vietnamese text is rejected (400). Model management, voice creation/deletion, and history APIs are internal and not provided for external software.
+Only send synthesis requests when `/health` returns `status: "ok"`. `/stream` returns data progressively; latency depends on the model and machine, and Supertonic and Kokoro return audio in segments. Unsupported language input is rejected (400). Model management, voice creation/deletion, and history APIs are internal and not provided for external software.
 
 🔑 **Calling from other machines** (when enabled in the app's Settings): include the header `X-API-Key: <key>`. Calls from this machine do not require a key.
 
@@ -180,9 +179,9 @@ app.add_middleware(remote_access.RemoteAccessMiddleware)
 # Global State
 vieneu = None
 current_model_info = {
-    "name": "VieNeu-TTS-v3-Turbo (int8)",
+    "name": model_catalog.KOKORO_ID,
     "backend": "onnx",
-    "precision": "int8",
+    "precision": "fp32",
     "device": "cpu",
     "sample_rate": SAMPLE_RATE,
 }
@@ -311,10 +310,11 @@ def _load_kokoro(gpu: bool = False):
                      torch_config=config, device=device)
 
 
-def load_model_instance(model_name: str = "VieNeu-TTS-v3-Turbo (int8)", device: str = "auto"):
+def load_model_instance(model_name: str = model_catalog.KOKORO_ID, device: str = "auto"):
+    """Load a supported non-Vietnamese model: Kokoro (Multilingual, default) or Supertonic 3."""
     global vieneu, current_model_info
     with model_lock:
-        print(f"⏳ Loading model: {model_name} (Device: {device})...")
+        print(f"Loading model: {model_name} (Device: {device})...")
         t0 = time.time()
 
         if model_name == model_catalog.SUPERTONIC_ID:
@@ -326,12 +326,8 @@ def load_model_instance(model_name: str = "VieNeu-TTS-v3-Turbo (int8)", device: 
                 "languages": [{"code": k, "name": v} for k, v in LANGUAGES.items()],
             }
         elif model_catalog.is_kokoro(model_name):
-            # Before the "gpu" branch below: the Kokoro GPU id also contains the word "GPU".
             gpu = model_name == model_catalog.KOKORO_GPU_ID
             vieneu = _load_kokoro(gpu=gpu)
-            # Like Supertonic: list languages (only those with the phonemizer installed),
-            # so the API `language` field and the UI language selector share the same values.
-            # No "vi": the API rejects Vietnamese text (_require_language).
             current_model_info = {
                 "name": model_name, "backend": vieneu.backend, "precision": "fp32",
                 "device": vieneu.device, "sample_rate": vieneu.sample_rate,
@@ -343,80 +339,24 @@ def load_model_instance(model_name: str = "VieNeu-TTS-v3-Turbo (int8)", device: 
             }
             if gpu:
                 current_model_info["gpu_name"] = gpu_name()
-        elif model_name == "VieNeu-TTS-v3-Nano (preview)":
-            vieneu = Vieneu(mode="v3nano")
-            current_model_info = {
-                "name": model_name, "backend": "onnx", "precision": "fp32",
-                "device": "cpu", "sample_rate": 24_000,
-            }
-        elif "gpu" in model_name.lower():
-            # v3 Turbo runs on PyTorch/CUDA. This is the ONLY path that uses the GPU for v3:
-            # the ONNX engine hardcodes CPUExecutionProvider. It also enables static
-            # batching (vieneu.v3_turbo_serve) - where the GPU wins the most, used for
-            # multi-turn Conversation/Podcast mode.
-            if not cuda_is_available():
-                import sys
-                if getattr(sys, "frozen", False):
-                    raise RuntimeError(
-                        "No usable NVIDIA GPU was found, or PyTorch/CUDA has not finished loading. "
-                        "Click Download again on the GPU model so the app can install it automatically."
-                    )
-                raise RuntimeError(
-                    "No usable NVIDIA GPU was found. This installation is torch-free. "
-                    "Open Settings and choose Install GPU support to download the required libraries."
-                )
-            vieneu = Vieneu(mode="v3turbo", backend="pytorch", device="cuda")
-            # Prevent VRAM from growing with the number of CUDA graphs (4 GB cards can hang): apps/gpu_memory.py
-            gpu_memory.apply(vieneu)
-            current_model_info = {
-                "name": "VieNeu-TTS-v3-Turbo (GPU)",
-                "backend": "pytorch",
-                "precision": "fp32",
-                "device": "cuda",
-                "gpu_name": gpu_name(),
-                "sample_rate": 48_000,
-            }
-        elif "int8" in model_name.lower():
-            vieneu = Vieneu(mode="v3turbo", backend="onnx", precision="int8")
-            current_model_info = {
-                "name": "VieNeu-TTS-v3-Turbo (int8)",
-                "backend": "onnx",
-                "precision": "int8",
-                "device": "cpu",
-                "sample_rate": 48_000,
-            }
-        elif "fp32" in model_name.lower():
-            vieneu = Vieneu(mode="v3turbo", backend="onnx", precision="fp32")
-            current_model_info = {
-                "name": "VieNeu-TTS-v3-Turbo (fp32)",
-                "backend": "onnx",
-                "precision": "fp32",
-                "device": "cpu",
-                "sample_rate": 48_000,
-            }
         else:
-            vieneu = Vieneu(backend="onnx")
-            current_model_info = {
-                "name": "VieNeu-TTS-v3-Turbo (int8)",
-                "backend": "onnx",
-                "precision": "int8",
-                "device": "cpu",
-                "sample_rate": 48_000,
-            }
+            raise ValueError(
+                f"Unsupported model {model_name!r}; choose {model_catalog.KOKORO_ID} or {model_catalog.SUPERTONIC_ID}."
+            )
 
         elapsed = time.time() - t0
-        print(f"✅ Model is ready in {elapsed:.2f}s! Backbone: {current_model_info['name']}")
+        print(f"Model is ready in {elapsed:.2f}s! Backbone: {current_model_info['name']}")
         _remember_model(current_model_info["name"])
 
         # Reload custom voices saved by the user in a previous session (if the engine supports it).
         # This file is separate from built-in voices in the installation package, see _custom_voices_path().
         if hasattr(vieneu, "load_extra_voices"):
             try:
-                so_giong = vieneu.load_extra_voices(_custom_voices_path())
-                if so_giong:
-                    print(f"📢 Loaded {so_giong} previously saved custom voice(s).")
+                n_loaded = vieneu.load_extra_voices(_custom_voices_path())
+                if n_loaded:
+                    print(f"Loaded {n_loaded} previously saved custom voice(s).")
             except Exception as e:
-                print(f"⚠️ Could not load saved custom voices: {e}")
+                print(f"Could not load saved custom voices: {e}")
 
 
 def _last_model_path() -> Path:
@@ -501,11 +441,12 @@ def _startup_load() -> None:
     """Load the model into RAM on each app launch, reusing files already downloaded to disk."""
     global model_status
     model_status = {"state": "loading", "message": "Loading speech model..."}
-    # Model the user selected last time (fully downloaded). If none: use GPU when an NVIDIA GPU is usable,
-    # otherwise CPU int8 - default (torch-free) installations fall back to CPU.
-    # If the saved model fails to load, fall back to CPU int8 as below.
+    # Model the user selected last time (fully downloaded). If none: use the GPU build when an NVIDIA GPU
+    # is usable, otherwise the default Kokoro multilingual model - default (torch-free) installations fall
+    # back to the CPU Kokoro model.
+    # If the saved model fails to load, fall back to the default Kokoro model as below.
     name = _saved_model() or (
-        "VieNeu-TTS-v3-Turbo (GPU)" if cuda_is_available() else "VieNeu-TTS-v3-Turbo (int8)")
+        model_catalog.KOKORO_GPU_ID if cuda_is_available() else model_catalog.KOKORO_ID)
     def update_loading_message(model_name: str) -> None:
         spec = model_catalog.get(model_name)
         cached = spec is not None and model_catalog.is_downloaded(spec)
@@ -518,11 +459,11 @@ def _startup_load() -> None:
         update_loading_message(name)
         load_model_instance(name)
     except Exception as e:
-        if name != "VieNeu-TTS-v3-Turbo (int8)":
-            print(f"⚠️ Could not load {name} ({e}). Falling back to CPU int8.")
+        if name != model_catalog.KOKORO_ID:
+            print(f"⚠️ Could not load {name} ({e}). Falling back to the default Kokoro model.")
             try:
-                update_loading_message("VieNeu-TTS-v3-Turbo (int8)")
-                load_model_instance("VieNeu-TTS-v3-Turbo (int8)")
+                update_loading_message(model_catalog.KOKORO_ID)
+                load_model_instance(model_catalog.KOKORO_ID)
             except Exception as e2:
                 model_status = {"state": "error", "message": _friendly_load_error(e2)}
                 return
@@ -592,16 +533,13 @@ def _apply_speed(audio_f32: np.ndarray, speed: float) -> np.ndarray:
 
 
 def _reads_vietnamese() -> bool:
-    """Whether the running model can read Vietnamese. VieNeu (no language list) and
-    Supertonic (has "vi") can; Kokoro cannot."""
-    codes = {item["code"] for item in current_model_info.get("languages", [])}
-    return not codes or "vi" in codes
+    """No supported model reads Vietnamese; single capability switch for the current catalog."""
+    return False
 
 
 def _dict_applies() -> bool:
-    """The Pronunciation Dictionary writes readings using Vietnamese spelling ("KTX" -> "ky tuc xa").
-    Feeding that to a model that cannot read Vietnamese (Kokoro) produces strange sounds, so skip it."""
-    return _reads_vietnamese()
+    """The Pronunciation Dictionary is disabled; no supported model reads Vietnamese."""
+    return False
 
 
 # Characters unique to Vietnamese (a-breve, d-stroke, o-horn, u-horn, and vowels with Vietnamese tone marks).
@@ -627,26 +565,16 @@ def _looks_vietnamese(text: str) -> bool:
 
 
 def _require_language(text: str) -> None:
-    """Models that cannot read Vietnamese (Kokoro) receiving Vietnamese text -> 400.
-    Without this check, API clients would receive audio of a foreign voice misreading everything
-    with no error reported (the app is set to Kokoro while the client still sends Vietnamese).
-    Foreign text with Vietnamese proper names is still allowed (`_looks_vietnamese`)."""
-    if _reads_vietnamese():
-        return
+    """Reject Vietnamese instead of letting a non-Vietnamese model misread it."""
     if _looks_vietnamese(text):
         raise HTTPException(
             status_code=400,
-            detail="The current model (Kokoro) cannot read Vietnamese. Please switch to "
-                   "VieNeu-TTS v3 Turbo in Hupesi TTS Settings.",
+            detail="Vietnamese isn't supported. Use English or another listed supported language.",
         )
 
 
 def _text_segments(text: str, use_dict: bool = True) -> List[tuple]:
-    """Split text at ``[nghi 2s]`` pause tags -> ``[(segment, seconds_after), ...]``.
-
-    The Pronunciation Dictionary is applied AFTER splitting, on each segment: if applied before,
-    a dictionary entry could corrupt the word "nghi" inside the tag.
-    """
+    """Split text at ``[pause 2s]`` pause tags -> ``[(segment, seconds_after), ...]``."""
     _require_language(text)
     segments = split_pauses(text)
     if use_dict and _dict_applies():
@@ -659,7 +587,7 @@ def _text_segments(text: str, use_dict: bool = True) -> List[tuple]:
 def _synthesize(text: str, sr: int, infer_one, speed: float = 1.0, use_dict: bool = True) -> np.ndarray:
     """Synthesize each segment with ``infer_one(segment)`` then insert the exact silence duration from the pause tag.
 
-    Speed applies to speech segments, not silence: "[nghi 2s]" remains
+    Speed applies to speech segments, not silence: "[pause 2s]" remains
     2 seconds even at 1.5x speed.
     """
     parts = []
@@ -693,7 +621,7 @@ def _text_blocks(text: str, limit: int = LONG_TEXT_BLOCK_CHARS) -> List[tuple]:
     for pi, para in enumerate(p for p in _PARAGRAPH_SPLIT.split(text) if p.strip()):
         # split_into_sentences only knows Latin sentence punctuation: long Japanese/Chinese/Hindi text
         # (Kokoro) would become ONE huge chunk held entirely in RAM. Split first at
-        # CJK/Devanagari sentence marks - Vietnamese text does not contain these marks, so it splits as before.
+        # CJK/Devanagari sentence marks - non-Latin scripts do not contain these marks, so it splits as before.
         for piece in (x for x in _NON_LATIN_STOP.split(para) if x.strip()):
             for sent in split_into_sentences(piece) or [piece.strip()]:
                 units.append((pi, sent))
@@ -906,15 +834,14 @@ async def health():
         "status": model_status.get("state", "loading" if vieneu is None else "ok"),
         "message": model_status.get("message", ""),
         "sample_rate": current_model_info.get("sample_rate", SAMPLE_RATE),
-        "engine": current_model_info.get("name", "VieNeu-TTS v3 Turbo (ONNX int8 CPU)"),
+        "engine": current_model_info.get("name", model_catalog.KOKORO_ID),
         "backend": current_model_info.get("backend", "onnx"),
         "precision": current_model_info.get("precision", "int8"),
         "device": current_model_info.get("device", "cpu"),
-        # Multilingual models (Supertonic, Kokoro) list codes usable for `language`;
-        # VieNeu only reads Vietnamese (with some English) so the list is empty.
+        # Multilingual models (Supertonic, Kokoro) list codes usable for `language`.
         "languages": current_model_info.get("languages", []),
         "supports_cloning": vieneu is None or hasattr(vieneu, "add_voice"),
-        # Emotion tags: VieNeu [cuoi]..., Supertonic <laugh>...; Kokoro has none (tags are stripped).
+        # Emotion tags: Supertonic <laugh>/<breath>/<sigh>; Kokoro has none (tags are stripped).
         "supports_emotions": current_model_info.get("supports_emotions", True),
         # Each generation has different prosody, so a fixed seed ("Stable") is meaningful.
         "supports_seed": current_model_info.get("supports_seed", True),
@@ -926,7 +853,7 @@ async def voices():
     """Voices for the running model, including saved cloned voices if the model supports them.
 
     Use `id` as `voice_id`. The first voice is the default when `voice_id` is omitted.
-    Fetch the list again after switching models; do not use VieNeu voices with Supertonic/Kokoro.
+    Fetch the list again after switching models.
     Kokoro voices also include `language`: the language the voice was trained on.
     """
     require_model()
@@ -968,13 +895,13 @@ async def voices():
             if preset.get("language"):
                 region = None  # Kokoro voice: each voice is a single language, no regional accent
             elif str(current_model_info.get("name") or "") == model_catalog.SUPERTONIC_ID:
-                region = None  # Supertonic voice: no Vietnamese regional accent
+                region = None  # Supertonic voice: no regional accent
             elif vung in ("nam", "mi\u1ec1n nam"):
                 region = "South"
             elif vung in ("b\u1eafc", "mi\u1ec1n b\u1eafc"):
                 region = "North"
             elif vung == "\u0111a ng\u00f4n ng\u1eef":
-                region = None  # Supertonic voice: no Vietnamese regional accent
+                region = None  # Supertonic voice: no regional accent
             else:
                 name_lower = name_str.lower()
                 region = "South" if ("nam" in name_lower or "sg" in name_lower or "s\u00e0i g\u00f2n" in name_lower) else "North"
@@ -982,7 +909,7 @@ async def voices():
             entry = {
                 "id": v_id,
                 "isCloned": bool(preset.get("is_custom", False)),
-                # Voice selected by the VieNeu authors (listed first), marked with a star in the UI.
+                # Featured voice (listed first), marked with a star in the UI.
                 "featured": preset.get("featured") is not None,
                 "name": v_id,
                 "gender": gioi_tinh,
@@ -994,7 +921,7 @@ async def voices():
                 # The UI automatically selects that language when the user picks this voice.
                 entry["language"] = str(preset["language"])
             out.append(entry)
-        return out or [{"id": "Minh \u0110\u1ee9c", "name": "Minh \u0110\u1ee9c", "gender": "male", "region": "North", "description": "Standard Northern voice"}]
+        return out or [{"id": "af_heart", "name": "af_heart", "gender": "male", "region": "English", "description": "Default English voice"}]
     except Exception as e:
         return [{"id": "default", "name": f"⚠️ {e}", "gender": "neutral", "region": "North", "description": str(e)}]
 
@@ -1033,7 +960,7 @@ AUDIO_RESPONSE = {
 async def stream(text: str, voice_id: Optional[str] = None, language: Optional[str] = None):
     """Stream synthesized speech as WAV using a built-in or saved voice.
 
-    `language`: code from `/health` (Supertonic; Kokoro reads in the voice's language); VieNeu ignores it. Does not accept sample voice files.
+    `language`: code from `/health` (Supertonic; Kokoro reads in the voice's language). Does not accept sample voice files.
     This endpoint has no speed, temperature, or seed parameters.
     """
     require_model()
@@ -1080,9 +1007,9 @@ async def stream(text: str, voice_id: Optional[str] = None, language: Optional[s
 
 
 class StreamReq(BaseModel):
-    text: str = Field(description="Text to synthesize; supports pause tags like [nghi 2s].")
+    text: str = Field(description="Text to synthesize; supports pause tags like [pause 2s].")
     voice_id: Optional[str] = Field(default=None, description="id from GET /voices; omit to use the running model's default voice.")
-    language: Optional[str] = Field(default=None, description="Language code from GET /health for Supertonic; omit to auto-detect from text. Kokoro always reads in the voice's language, VieNeu ignores it.")
+    language: Optional[str] = Field(default=None, description="Language code from GET /health for Supertonic; omit to auto-detect from text. Kokoro always reads in the voice's language.")
 
 
 @app.post("/stream", response_class=StreamingResponse, responses=STREAM_RESPONSE)
@@ -1098,7 +1025,7 @@ class TtsGenerateReq(BaseModel):
     text: str = Field(description="Text to synthesize, must not be empty. Can include pause tags like [nghi 2s].")
     voice_id: Optional[str] = Field(default=None, description="id from GET /voices, including saved cloned voices. Omit for the default voice; does not accept sample files.")
     speed: float = Field(default=1.0, description="Speed factor, must be greater than 0; recommended 0.75-1.5. Does not stretch pause tags.")
-    temperature: float = Field(default=0.8, description="Randomness for VieNeu v3 Turbo; the UI allows 0.1-1.5. Nano, Supertonic, and Kokoro ignore it.")
+    temperature: float = Field(default=0.8, description="Randomness for the current model; the UI allows 0.1-1.5. Supertonic and Kokoro ignore it.")
     silence_duration: float = Field(default=0.2, description="Legacy compatibility parameter, has no effect in generate and generate-with-subtitles. Use pause tags like [nghi 2s].")
     format: str = Field(default="wav", description="wav or mp3. generate may return WAV if the machine cannot encode MP3; check Content-Type. With subtitles, read format from the JSON.")
     # False when text has already been replaced (Pronunciation Dictionary "Preview" button) - replacing
@@ -1108,13 +1035,13 @@ class TtsGenerateReq(BaseModel):
     # None: sample randomly as before, different prosody each time.
     seed: Optional[int] = Field(default=None, description="Fix randomness to reproduce results with the same text, voice, model, settings, and environment; does not improve quality by itself.")
     # Language code ("en", "ja"...) for multilingual models (Supertonic, Kokoro). If omitted,
-    # the model auto-detects from text; VieNeu ignores this parameter.
-    language: Optional[str] = Field(default=None, description="Language code from GET /health (Supertonic); omit to auto-detect from text. Kokoro always reads in the voice's language, VieNeu ignores it.")
+    # the model auto-detects from text.
+    language: Optional[str] = Field(default=None, description="Language code from GET /health (Supertonic); omit to auto-detect from text. Kokoro always reads in the voice's language.")
 
 
 def _language_kwargs(language: Optional[str]) -> dict:
     """``{"lang": ...}`` when the running model supports multiple languages, otherwise empty:
-    clients that already send ``language`` continue to work when the app switches back to VieNeu."""
+    clients that already send ``language`` continue to work when the app switches back to a supported model."""
     codes = {item["code"] for item in current_model_info.get("languages", [])}
     if not codes or not language:
         return {}
@@ -1377,7 +1304,7 @@ def _dub_srt_to_file(cues, sr: int, infer_one, path, speed: float = 1.0,
     """Dub according to subtitle timestamps, writing incrementally to a WAV file that matches the timeline.
 
     Returns ``(sample_count, DubStats)``. Each sentence is synthesized separately with silence trimmed on both
-    ends so it starts at the correct cue; frame alignment follows ``vieneu_utils.dubbing``."""
+    ends so it starts at the correct cue; frame alignment follows the dubbing module."""
     stats = dubbing.DubStats()
     cursor = 0  # number of samples written
     with _open_output(str(path), sr) as out:
@@ -1514,7 +1441,7 @@ REF_AUDIO_MAX_READ_SECONDS = 30.0
 def _normalize_ref_audio(file_bytes: bytes, original_filename: str = "sample.wav") -> str:
     """
     Convert arbitrary sample audio data (WAV, MP3, WebM, OGG, M4A, FLAC, AAC...)
-    into a normalized 16-bit PCM mono WAV file so Vieneu and SoundFile can always load it.
+    into a normalized 16-bit PCM mono WAV file so the audio backend and SoundFile can always load it.
     """
     tmp_out = tempfile.NamedTemporaryFile(delete=False, suffix=".wav")
     tmp_out_path = tmp_out.name
@@ -1596,7 +1523,7 @@ async def add_custom_voice(
     if not hasattr(vieneu, "add_voice"):
         raise HTTPException(
             status_code=400,
-            detail="The current model does not support voice cloning. Please switch to VieNeu-TTS v3 Turbo.",
+            detail="The current model does not support voice cloning. Voice cloning requires a cloning-capable model.",
         )
     if ten in getattr(vieneu, "_preset_voices", {}):
         raise HTTPException(status_code=409, detail="A voice with this name already exists. Please choose a different name.")
@@ -1675,8 +1602,7 @@ async def remove_custom_voice(name: str):
 # Voice preview before selection
 # -------------------------------------------------------------
 VOICE_PREVIEW_TEXT = (
-    "Xin ch\u00e0o, \u0111\u00e2y l\u00e0 gi\u1ecdng \u0111\u1ecdc m\u1eabu c\u1ee7a Hupesi TTS. "
-    "Ch\u00fac b\u1ea1n m\u1ed9t ng\u00e0y l\u00e0m vi\u1ec7c th\u1eadt hi\u1ec7u qu\u1ea3."
+    "Hello, this is a sample voice of Hupesi TTS. Have a wonderful day."
 )
 
 
@@ -1723,8 +1649,9 @@ def _voice_fingerprint(voice_id: str) -> str:
 
 
 def _voice_preview_path(voice_id: str, text: str = VOICE_PREVIEW_TEXT) -> Path:
-    """One file per (model, voice, voice data, sample sentence): Turbo and Nano share voice names but
-    sound different, and changing voice data or the sample sentence automatically invalidates the old cache."""
+    """One file per (model, voice, voice data, sample sentence): Kokoro and Supertonic share voice
+    names but sound different, and changing voice data or the sample sentence automatically
+    invalidates the old cache."""
     import hashlib
 
     key = "\n".join([
@@ -1733,7 +1660,7 @@ def _voice_preview_path(voice_id: str, text: str = VOICE_PREVIEW_TEXT) -> Path:
         voice_id,
         _voice_fingerprint(voice_id),
         # When the engine changes, reading/pausing behavior changes too: old cached samples become stale.
-        "engine vieneu 3.8.3",
+        "engine hupesi-tts",
         text,
     ])
     return voice_preview_dir() / f"{hashlib.sha1(key.encode('utf-8')).hexdigest()}.wav"
@@ -1790,10 +1717,10 @@ class ConversationReq(BaseModel):
     speaker_mapping: Optional[Dict[str, str]] = Field(default=None, description="Map speaker names to voice ids from /voices.")
     silence_duration: float = Field(default=0.4, description="Pause between turns in seconds; effective minimum is 0.05 seconds.")
     speed: float = Field(default=1.0, description="Speed factor greater than 0; recommended 0.75-1.5. Does not stretch pauses between turns or pause tags.")
-    temperature: float = Field(default=0.8, description="Randomness for VieNeu v3 Turbo; Nano, Supertonic, and Kokoro ignore it.")
+    temperature: float = Field(default=0.8, description="Randomness for the current model; Supertonic and Kokoro ignore it.")
     seed: Optional[int] = Field(default=None, description="Fix randomness as in /api/tts/generate.")
     format: str = Field(default="wav", description="wav or mp3.")
-    language: Optional[str] = Field(default=None, description="Code from /health, applied to all turns on Supertonic. Kokoro: each voice reads in its own language. VieNeu ignores it.")
+    language: Optional[str] = Field(default=None, description="Code from /health, applied to all turns on Supertonic. Kokoro: each voice reads in its own language.")
 
 
 @app.post("/api/tts/conversation", response_class=Response, responses=AUDIO_RESPONSE)

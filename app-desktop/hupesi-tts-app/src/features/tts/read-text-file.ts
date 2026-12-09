@@ -1,4 +1,4 @@
-/** Doc file TXT/SRT: UTF-8, hong thi thu Windows-1258 (file Word/Notepad cu cua Viet Nam). */
+/** Read TXT/SRT as UTF-8; fallback to Windows-1252 when decoding fails. */
 export async function readTextFile(file: File): Promise<string> {
   const bytes = await file.arrayBuffer();
   try {

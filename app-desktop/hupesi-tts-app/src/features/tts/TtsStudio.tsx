@@ -1,6 +1,5 @@
 import {
   AlertCircle,
-  BookOpen,
   FileText,
   History,
   Info,
@@ -52,7 +51,6 @@ import { HistoryStorageNote } from "./components/HistoryStorageNote";
 import { InfoTip } from "./components/InfoTip";
 import { LoadingScreen } from "./components/LoadingScreen";
 import { PdfReaderTab } from "./components/PdfReaderTab";
-import { PronunciationDictionaryModal } from "./components/PronunciationDictionary";
 import { SavedFileToast } from "./components/SavedFileToast";
 import { SettingsModal } from "./components/SettingsModal";
 import { TermsGate } from "./components/TermsGate";
@@ -102,7 +100,7 @@ const DEFAULT_SETTINGS: AppSettings = {
 };
 
 const DEFAULT_TEXT =
-  "Welcome to Hupesi TTS. Convert Vietnamese or another supported language into natural speech, clone permitted voices, dub subtitles, or make podcasts. Choose a voice and press Generate speech.";
+  "Welcome to Hupesi TTS. Convert English or another supported language into natural speech, dub subtitles, or make podcasts. Choose a voice and press Generate speech.";
 // Doan mau khi dang dung mo hinh giong nuoc ngoai (Supertonic, mac dinh tieng Anh).
 const DEFAULT_TEXT_FOREIGN =
   "Hello and welcome to Hupesi TTS. This voice runs entirely on your computer, with no internet connection needed. Choose a language and a voice, then press the button to listen.";
@@ -143,12 +141,10 @@ export const TtsStudio: React.FC = () => {
   const [settingsSection, setSettingsSection] = useState<
     "models" | undefined
   >();
-  const [isDictionaryOpen, setIsDictionaryOpen] = useState(false);
-
   // Server status and startup screen
   const [connectionStatus, setConnectionStatus] =
     useState<ConnectionStatus>("connecting");
-  const [engineName, setEngineName] = useState<string>("VieNeu-TTS v3 Turbo");
+  const [engineName, setEngineName] = useState<string>("Kokoro-82M (Multilingual)");
   const [isInitialLoading, setIsInitialLoading] = useState<boolean>(true);
   const [loadingMessage, setLoadingMessage] = useState<string>(
     "Starting backend and loading model..."
@@ -405,7 +401,7 @@ export const TtsStudio: React.FC = () => {
           return "failed";
         }
         setErrorMessage(null);
-        setEngineName(health.engine || "VieNeu-TTS v3 Turbo");
+        setEngineName(health.engine || "Kokoro-82M (Multilingual)");
         setConnectionStatus("connecting");
 
         if (health.status === "loading") {
@@ -793,17 +789,12 @@ export const TtsStudio: React.FC = () => {
                       icon: FileText,
                     },
                     { tab: "batch", label: "Batch", icon: ListOrdered },
-                    { tab: "clone", label: "Voice Cloning", icon: Sparkles },
+                    { tab: "clone", label: "Voice", icon: Sparkles },
                   ],
                 },
                 {
                   title: "Library",
                   items: [
-                    {
-                      tab: "dictionary",
-                      label: "Pronunciation Dictionary",
-                      icon: BookOpen,
-                    },
                     { tab: "history", label: "History", icon: History },
                   ],
                 },
@@ -827,9 +818,7 @@ export const TtsStudio: React.FC = () => {
                       className="studio-nav-item"
                       key={item.tab}
                       onClick={() => {
-                        if (item.tab === "dictionary") {
-                          setIsDictionaryOpen(true);
-                        } else if (item.tab === "settings") {
+                        if (item.tab === "settings") {
                           setSettingsSection(undefined);
                           setIsSettingsOpen(true);
                         } else {
@@ -869,7 +858,6 @@ export const TtsStudio: React.FC = () => {
                     <TextEditor
                       disabled={isGenerating}
                       onChange={setText}
-                      onOpenDictionary={() => setIsDictionaryOpen(true)}
                       text={text}
                     />
                   </div>
@@ -1183,12 +1171,6 @@ export const TtsStudio: React.FC = () => {
             </footer>
           </div>
         </div>
-
-        <PronunciationDictionaryModal
-          apiUrl={settings.apiUrl}
-          isOpen={isDictionaryOpen}
-          onClose={() => setIsDictionaryOpen(false)}
-        />
 
         {/* "New version available" dialog. */}
         {updateDialogOpen && appUpdate?.newer && (

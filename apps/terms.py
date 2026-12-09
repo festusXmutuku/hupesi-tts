@@ -14,7 +14,7 @@ from pathlib import Path
 
 from fastapi import APIRouter
 
-TERMS_VERSION = "1.3"
+TERMS_VERSION = "1.4"
 
 VOICE_RIGHTS_STATEMENT = (
     "I will only use my own voice or a voice for which I have permission from the owner "

@@ -1,7 +1,6 @@
-"""Catalog mô hình: khai báo file, cờ tương thích, và cờ đã-tải.
+"""Catalog tests: verify declared models, compatibility flags, and download detection.
 
-Không test nào ở đây chạm mạng. `is_downloaded` được test bằng cách vá
-`huggingface_hub.hf_hub_download`.
+No network access. `is_downloaded` is tested by patching `huggingface_hub.hf_hub_download`.
 """
 from __future__ import annotations
 
@@ -20,7 +19,9 @@ def test_moi_model_co_id_duy_nhat():
 
 
 def test_get_tra_ve_dung_spec_va_none_khi_khong_co():
-    assert mc.get("VieNeu-TTS-v3-Turbo (int8)").precision == "int8"
+    supertonic = mc.get(mc.SUPERTONIC_ID)
+    assert supertonic is not None
+    assert supertonic.sample_rate == 44_100
     assert mc.get("khong-ton-tai") is None
 
 
@@ -54,7 +55,7 @@ def test_marker_paths_dung_markers_khi_nguon_kieu_patterns():
 @pytest.mark.parametrize(
     "requires, has_torch, has_cuda, mong_doi",
     [
-        ((), False, False, True),               # ONNX CPU chạy mọi máy
+        ((), False, False, True),
         ((), True, True, True),
         (("torch",), False, False, False),
         (("torch",), True, False, True),
@@ -78,7 +79,8 @@ def test_compatible_theo_tung_to_hop(requires, has_torch, has_cuda, mong_doi):
 
 
 def test_ly_do_thieu_torch_khac_ly_do_thieu_gpu():
-    spec = mc.get("VieNeu-TTS-v3-Turbo (GPU)")
+    spec = mc.get(mc.KOKORO_GPU_ID)
+    assert spec is not None
     _, thieu_torch = mc.compatible(spec, has_torch=False, has_cuda=False)
     _, thieu_gpu = mc.compatible(spec, has_torch=True, has_cuda=False)
     assert thieu_torch != thieu_gpu
@@ -87,20 +89,18 @@ def test_ly_do_thieu_torch_khac_ly_do_thieu_gpu():
 
 
 def test_can_autoinstall_torch_bo_qua_thieu_torch_nhung_van_doi_cuda():
-    """Bản .exe có `uv`: thiếu torch không còn chặn — nhưng thiếu GPU thật vẫn chặn."""
-    spec = mc.get("VieNeu-TTS-v3-Turbo (GPU)")
-    ok, ly_do = mc.compatible(spec, has_torch=False, has_cuda=False, can_autoinstall_torch=True)
+    spec = mc.get(mc.KOKORO_GPU_ID)
+    ok, ly_do = mc.compatible(spec, has_torch=False, has_cuda=False, can_autoinstall_torch=True, has_kokoro_deps=True)
     assert ok is False
-    assert "NVIDIA GPU" in ly_do  # blocked by missing CUDA, not missing torch
+    assert "NVIDIA GPU" in ly_do
 
-    ok, ly_do = mc.compatible(spec, has_torch=False, has_cuda=True, can_autoinstall_torch=True)
+    ok, ly_do = mc.compatible(spec, has_torch=False, has_cuda=True, can_autoinstall_torch=True, has_kokoro_deps=True)
     assert ok is True
     assert ly_do is None
 
 
 def test_can_autoinstall_torch_mac_dinh_tat_khong_doi_hanh_vi_cu():
-    spec = mc.get("VieNeu-TTS-v3-Turbo (GPU)")
-    # Co GPU nhung thieu torch: mac dinh khong tu cai torch -> van chan.
+    spec = mc.get(mc.KOKORO_GPU_ID)
     ok, _ = mc.compatible(spec, has_torch=False, has_cuda=True)
     assert ok is False
 
@@ -112,30 +112,30 @@ def test_python_backend_autoinstall_uses_available_installer(uv, possible):
 
 
 def test_check_has_physical_nvidia_gpu_khong_nem_loi():
-    """Chỉ cần chạy không vỡ; kết quả tuỳ máy nên không khẳng định True/False."""
     assert isinstance(mc.check_has_physical_nvidia_gpu(), bool)
 
 
 def test_is_downloaded_true_khi_moi_marker_resolve_duoc():
+    spec = mc.get(mc.SUPERTONIC_ID)
     with patch("huggingface_hub.hf_hub_download", return_value="/cache/x") as m:
-        assert mc.is_downloaded(mc.get("VieNeu-TTS-v3-Turbo (int8)")) is True
+        assert mc.is_downloaded(spec) is True
     assert m.called
-    # Bắt buộc offline: dò cache không được ra mạng.
     assert all(c.kwargs.get("local_files_only") is True for c in m.call_args_list)
 
 
 def test_is_downloaded_false_khi_mot_marker_thieu():
+    spec = mc.get(mc.SUPERTONIC_ID)
+
     def gia_lap(repo_id, filename, **kw):
-        if filename.endswith("tokenizer.json"):
+        if filename == "config.json":
             raise OSError("thiếu file")
         return "/cache/x"
 
     with patch("huggingface_hub.hf_hub_download", side_effect=gia_lap):
-        assert mc.is_downloaded(mc.get("VieNeu-TTS-v3-Turbo (int8)")) is False
+        assert mc.is_downloaded(spec) is False
 
 
 def test_catalog_khong_keo_theo_torch():
-    """Chạy trong tiến trình con: test_factory.py nhét torch giả vào sys.modules."""
     ma = (
         "import sys; import apps.model_catalog; "
         "assert 'torch' not in sys.modules, 'model_catalog keo theo torch'; "
@@ -145,24 +145,6 @@ def test_catalog_khong_keo_theo_torch():
     assert r.returncode == 0, r.stderr
 
 
-def test_khong_lech_voi_ban_chep_vendored():
-    """`_v3_turbo_engine/onnx_runtime_lite.py` giữ bản chép riêng vì thuộc upstream.
-
-    Nó phải khớp với catalog, nếu không thì tải trước một đằng, engine đọc một nẻo.
-    """
-    from vieneu._v3_turbo_engine import onnx_runtime_lite as orl
-
-    assert tuple(orl._GRAPH_FILES) == mc.GRAPH_FILES
-    assert tuple(orl._CODEC_FILES) == mc.CODEC_FILES
-    assert orl._V3_REPO == mc.V3_REPO
-    assert orl._CODEC_REPO == mc.CODEC_REPO
-
-
-def test_fetch_models_dung_chung_danh_sach_voi_catalog():
-    import fetch_models
-
-    assert fetch_models.GRAPH_FILES is mc.GRAPH_FILES
-    assert fetch_models.CODEC_FILES is mc.CODEC_FILES
-    assert fetch_models.ROOT_FILES is mc.ROOT_FILES
-
-
+def test_models_only_include_kokoro_and_supertonic():
+    ids = {s.id for s in mc.MODELS}
+    assert ids == {mc.SUPERTONIC_ID, mc.KOKORO_ID, mc.KOKORO_GPU_ID}

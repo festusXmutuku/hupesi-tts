@@ -8,7 +8,7 @@ file in other software may remove the tags, which is a limitation of this approa
 (an embedded audio watermark would require torch).
 
 Use ASCII only: WAV INFO chunks and ID3 tags written by LAME are Latin-1, so accented
-Vietnamese characters would become garbled in tag readers.
+non-Latin-script characters would become garbled in tag readers.
 """
 from __future__ import annotations
 

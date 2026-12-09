@@ -154,7 +154,7 @@ export const VoiceSelector: React.FC<VoiceSelectorProps> = ({
   // Supertonic voices read every language: voice cards show the selected language.
   const { language, languageName, languages, setLanguage } = useModelCaps();
   // Selecting a language in "Text language" shows only Kokoro voices for that language. Voices
-  // without an assigned language (VieNeu, Supertonic, cloned voices) are always shown.
+  // without an assigned language (Supertonic + other preset voices) are always shown.
   const matchesLanguage = (voice: VoiceOption) =>
     !(language && voice.language) || voice.language === language;
   // Voice and language must match. Whichever one changes, the other follows:
@@ -474,7 +474,7 @@ export const VoiceSelector: React.FC<VoiceSelectorProps> = ({
                         {/* Region is already shown below; a separate "Male" label can be misread as gender. */}
                         {voice.featured && (
                           <Star
-                            aria-label="Voice selected by the VieNeu-TTS author"
+                            aria-label="Featured voice"
                             className="h-3 w-3 shrink-0 fill-amber-400 text-amber-400"
                           />
                         )}
